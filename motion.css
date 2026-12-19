@@ -21,7 +21,11 @@ html.lenis, html.lenis body { height: auto; }
 
 /* GSAP owns these transforms when motion is on, so CSS transitions must not fight it */
 .motion .st-big, .motion .st-in, .motion .pol, .motion .label, .motion .entry, .motion .claim { transition-property: opacity, color, background-color, border-color; }
-.motion .st-big { translate: 0 var(--py, 0px); }
+.motion .st-big { translate: 0 var(--py, 0px); rotate: var(--pr, 0deg); }
+
+/* On load the column lines draw down the page */
+.motion body.is-landing::before { animation: cols-in 1.4s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes cols-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 
 /* Threads draw themselves: progress comes from CSS variables that motion.js scrubs */
 .motion .map .thread { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--tp, 1)); }

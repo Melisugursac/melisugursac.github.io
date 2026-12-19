@@ -33,21 +33,19 @@
     /* ---------- Landing ---------- */
     const stage = $('.steps');
     if (stage) {
+      // All on load, nothing on scroll: the lines slide in from alternate sides as they rise,
+      // the stickers are thrown onto the page, then the intro and button settle
       const ws = $$('.w', stage);
-      // On load: each line rises from a line below it, one after another
-      gsap.fromTo(ws, { yPercent: 70, clipPath: 'inset(0% 0% 100% 0%)' },
-        { yPercent: 0, clipPath: 'inset(-20% -5% -20% -5%)', duration: 1.2, ease, stagger: 0.14, delay: 0.05 });
-      gsap.from(['.hi', '.hero__lead', '.hero .actions'], { y: 24, opacity: 0, duration: 1, ease, stagger: 0.1, delay: 0.45 });
-
-      // Scrolling away: the lines slide apart, the stickers drift up at their own speeds
-      const out = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
-      out.to('.step.s1', { x: () => -innerWidth * 0.14, ease: 'none' }, 0)
-        .to('.step.s2', { x: () => innerWidth * 0.12, ease: 'none' }, 0)
-        .to('.step.s3', { x: () => -innerWidth * 0.08, ease: 'none' }, 0)
-        .to('#k1', { '--py': '-180px', rotate: -14, ease: 'none' }, 0)
-        .to('#k2', { '--py': '-300px', rotate: 18, ease: 'none' }, 0)
-        .to('#k3', { '--py': '-110px', rotate: -6, ease: 'none' }, 0)
-        .to(['.hi', '.hero__lead', '.hero .actions'], { y: -60, opacity: 0, ease: 'none' }, 0);
+      const from = [-0.1, 0.1, -0.06];
+      const tl = gsap.timeline({ delay: 0.1 });
+      tl.fromTo('.hi', { clipPath: 'inset(-30% 100% -30% -5%)' }, { clipPath: 'inset(-30% -5% -30% -5%)', duration: 1, ease: 'power2.inOut' }, 0)
+        .fromTo(ws, { x: (i) => innerWidth * from[i], yPercent: 60, clipPath: 'inset(0% 0% 100% 0%)' },
+          { x: 0, yPercent: 0, clipPath: 'inset(-20% -5% -20% -5%)', duration: 1.4, ease: 'power4.out', stagger: 0.12 }, 0.15)
+        .from(['.hero__lead', '.hero .actions'], { y: 24, opacity: 0, duration: 1, ease, stagger: 0.1 }, 0.9);
+      // Same rhythm as the sticker pop (150 ms, then every 260 ms)
+      [['#k1', -26], ['#k2', 32], ['#k3', -14]].forEach(([k, r], i) => {
+        gsap.fromTo(k, { '--py': '-55vh', '--pr': `${r}deg` }, { '--py': '0vh', '--pr': '0deg', duration: 1, ease: 'back.out(1.5)', delay: 0.15 + i * 0.26 });
+      });
     }
 
     /* Projects: claims appear in turn and their threads draw across to the projects */
