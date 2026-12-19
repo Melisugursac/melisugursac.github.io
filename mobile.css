@@ -15,13 +15,13 @@
   .actions .btn { min-height: 52px; }
 
   /* work map: one column, tighter rhythm, claims read as a short list */
-  .map { margin-top: 0; padding-block: var(--space-2xl) var(--space-3xl); }
+  .map { margin-top: 0; padding-block: var(--space-2xl); }
   .map__title { margin-bottom: var(--space-lg); }
   .claims { gap: 0; align-content: start; border-top: 1px solid var(--color-rule); }
   .claim { gap: var(--space-2xs); padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule); border-radius: 0; }
   .claim h3 { font-size: var(--text-2xl); }
   .claim__w { font-size: var(--text-md); }
-  .claim__p a { display: inline-block; min-width: 24px; padding-block: 4px; }
+  .claim__p a { padding-block: 10px; }
   .entries { margin-top: var(--space-2xl); }
   .group__h { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-xs); }
   .group__h b { margin-right: 0; }
@@ -30,7 +30,7 @@
   .entry__t { font-size: var(--text-lg); }
 
   /* hello collage: polaroids up in the corners, portrait in front, labels beside what they point to */
-  .hello { padding-block: var(--space-2xl) var(--space-3xl); }
+  .hello { padding-block: var(--space-xl) var(--space-lg); }
   .hello__grid { margin-top: var(--space-md); }
   .hello__grid .hello__stage { height: 132vw; }
   .hello__grid .pol { width: 40%; padding: 6px 6px 0; }
