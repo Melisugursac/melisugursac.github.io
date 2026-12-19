@@ -1,0 +1,78 @@
+/* Phones (Mel, 19 Dec: "the mobile version is not good").
+   Loaded after style.css and case.css on every page, so it only overrides.
+   Desktop is untouched: every rule sits inside a phone or small-tablet query. */
+
+@media (max-width: 640px) {
+  /* header: name on the left, the three links on the right, nothing overlaps */
+  .nav { display: flex; align-items: center; gap: var(--space-md); min-height: 64px; }
+  .wordmark { order: -1; margin-right: auto; font-size: 1.375rem; }
+  .nav__right { gap: var(--space-md); }
+  .nav__link { font-size: var(--text-md); }
+
+  /* hero: no empty screen-height box, the claim starts right under the header */
+  .hero, .hero:has(.steps) { min-height: 0; padding-block: var(--space-2xl) var(--space-3xl); gap: var(--space-md); }
+  .hero:has(.steps) .hero__lead { margin-top: var(--space-xs); font-size: var(--text-lg); }
+  .actions .btn { min-height: 52px; }
+
+  /* work map: one column, tighter rhythm, claims read as a short list */
+  .map { margin-top: 0; padding-block: var(--space-2xl) var(--space-3xl); }
+  .map__title { margin-bottom: var(--space-lg); }
+  .claims { gap: 0; align-content: start; border-top: 1px solid var(--color-rule); }
+  .claim { gap: var(--space-2xs); padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule); border-radius: 0; }
+  .claim h3 { font-size: var(--text-2xl); }
+  .claim__w { font-size: var(--text-md); }
+  .claim__p a { display: inline-block; min-width: 24px; padding-block: 4px; }
+  .entries { margin-top: var(--space-2xl); }
+  .group__h { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-xs); }
+  .group__h b { margin-right: 0; }
+  .entry { grid-template-columns: 2.25rem minmax(0, 1fr); padding: var(--space-md) 0; }
+  .group--ch .entry__t { font-size: var(--text-lg); }
+  .entry__t { font-size: var(--text-lg); }
+
+  /* hello collage: polaroids up in the corners, portrait in front, labels beside what they point to */
+  .hello { padding-block: var(--space-2xl) var(--space-3xl); }
+  .hello__grid { margin-top: var(--space-md); }
+  .hello__grid .hello__stage { height: 132vw; }
+  .hello__grid .pol { width: 40%; padding: 6px 6px 0; }
+  .hello__grid .pol figcaption { font-size: var(--text-md); padding: .25em 0 .6em; }
+  .hello__grid .pol--l { left: 1%; top: 6%; transform: rotate(-6deg); }
+  .hello__grid .pol--r { right: 1%; top: 1%; transform: rotate(5deg); }
+  .hello__grid .hello__me { width: 64%; }
+  .hello__grid .label { font-size: var(--text-sm); padding: .2em .55em; }
+  .hello__grid .label--a { left: 0; right: auto; top: 58%; bottom: auto; }
+  .hello__grid .label--c { left: auto; right: 0; top: 50%; bottom: auto; }
+  .hello__grid .me__facts { grid-template-columns: 6.5em minmax(0, 1fr); }
+  .hello__grid .me__facts dt, .hello__grid .me__facts dd { padding-block: var(--space-sm); }
+  .me__acts { gap: var(--space-md); }
+  .me__acts li:first-child { flex-basis: 100%; }
+  .me__acts .link, .foot__links .link { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* footer */
+  .foot { gap: var(--space-md); padding-block: var(--space-2xl) var(--space-xl); }
+  .foot__links { flex-direction: column; align-items: center; gap: 0; }
+  .foot__credit { max-width: 34ch; }
+
+  /* case pages */
+  .case__hero { padding-block: var(--space-xl) var(--space-lg); }
+  .case__hero h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
+  .case__lead { font-size: var(--text-lg); }
+  .case__cover { margin: var(--space-md) auto var(--space-xl); }
+  .slot--wide { aspect-ratio: 4 / 3; }
+  .case__body { width: calc(100% - 2 * var(--space-xs)); padding: var(--space-xl) var(--space-md) var(--space-2xl); gap: var(--space-lg); }
+  .part > p, .part > ul, .part > dl { font-size: var(--text-md); line-height: 1.55; }
+  .part__sub { margin-top: var(--space-md); }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+  .levels__row { grid-template-columns: minmax(0, 1fr); }
+  .sw { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sw code { overflow-wrap: anywhere; }
+  .code { font-size: var(--text-xs); margin-inline: calc(-1 * var(--space-xs)); }
+  .case__next { gap: var(--space-lg); }
+  .case__next .next, .case__next .next:last-child { justify-items: start; text-align: left; }
+  .case__next .next__t { font-size: var(--text-xl); }
+  .is-case .foot { padding-block: var(--space-lg) var(--space-xl); }
+}
+
+@media (max-width: 380px) {
+  .wordmark { font-size: 1.2rem; }
+  .nav, .nav__right { gap: var(--space-sm); }
+}
