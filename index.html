@@ -225,9 +225,12 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
   const fit = () => {
     const W = stage.clientWidth, mob = innerWidth < 640;
     steps.forEach((st) => { st.style.fontSize = '100px'; });
-    const extra = mob ? [1.2, 0.7, 0] : [1.5, 0.75, 0];
-    const need = Math.max(...steps.map((st, i) => st.querySelector('.w').offsetWidth / 100 + extra[i]));
-    const fs = Math.floor(Math.min(W * 0.98 / need, Math.max(320, innerHeight * 0.5) / (steps.length * 1.02)));
+    // On the landing's column grid, line 2 starts on a column line (a fixed width, not em) and line 3 leaves room for the computer
+    const cols = !mob && document.body.classList.contains('is-landing');
+    const extra = mob ? [1.2, 0.7, 0] : cols ? [1.5, 0, 1.3] : [1.5, 0.75, 0];
+    const px = steps.map((st, i) => (cols && i === 1 ? parseFloat(getComputedStyle(st).marginLeft) : 0));
+    const byW = Math.min(...steps.map((st, i) => (W * 0.98 - px[i]) / (st.querySelector('.w').offsetWidth / 100 + extra[i])));
+    const fs = Math.floor(Math.min(byW, Math.max(320, innerHeight * 0.5) / (steps.length * 1.02)));
     steps.forEach((st) => { st.style.fontSize = `${fs}px`; });
     const hi = document.querySelector('.hi');
     if (hi) hi.style.marginLeft = `${steps[0].querySelector('.w').getBoundingClientRect().left - stage.getBoundingClientRect().left}px`;

@@ -41,3 +41,11 @@ html.lenis, html.lenis body { height: auto; }
 
 /* The hero lines are already split: hide them until fonts are in and they rise */
 .motion .steps:not(.is-sewn) .w { visibility: hidden; }
+
+/* Hero snapped to the column lines: lines 1 and 3 start on the first line, line 2 on the second column line */
+@media (min-width: 40.01rem) { body.is-landing .steps { container-type: inline-size; } }
+body.is-landing .steps h1 { margin-inline: 0; }
+body.is-landing .s2 { margin-left: calc(100cqw / var(--cols)); }
+@media (max-width: 40rem) { body.is-landing .s2 { margin-left: 0.78em; } }
+/* with line 2 on the column, the computer moves right so it clears "to product" */
+@media (min-width: 40.01rem) { body.is-landing .s3 .st-computer { right: -1.2em; bottom: calc(100% - 0.3em); } }
