@@ -367,3 +367,5 @@ body { background-color: var(--color-paper); background-image: linear-gradient(v
 @media (max-width: 640px) { .s3 .st-computer { height: 1.1em; right: 0; } }
 .hero:has(.steps) .hero__lead, .hero:has(.steps) .actions { justify-self: start; text-align: left; justify-content: flex-start; }
 .hero:has(.steps) .hero__lead { max-width: 56ch; }
+
+.group__logo { display: inline-block; height: 1.6em; width: auto; margin-right: 0.4em; vertical-align: -0.45em; }
