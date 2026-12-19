@@ -1,0 +1,42 @@
+/* Version 4 case pages: additions on top of style.css. Coffeehouse's own colours appear only as swatches of its design system. */
+:root {
+  --ch-pumpkin: #FB8751; --ch-iris: #0092CA; --ch-red: #F06769; --ch-jet: #3B3A40; --ch-page: #F1F3F5; --ch-cream: #F8EEE4;
+}
+.case__proves { font-size: var(--text-md); color: var(--color-muted); }
+.case__proves a { color: var(--color-accent); }
+.case__cover > figure, .case__cover > .part--fig { margin: 0; }
+.case__cover .slot--wide { background: var(--color-white); }
+.cards { margin: var(--space-sm) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-md); }
+.cards li { padding: var(--space-md); border: 1px solid var(--color-ink); border-radius: 12px; background: var(--color-paper-2); display: grid; gap: var(--space-2xs); align-content: start; }
+.cards h3 { font-size: var(--text-lg); font-weight: 400; line-height: 1.15; }
+.cards p { font-size: var(--text-md); line-height: 1.45; color: var(--color-ink-2); }
+.shot { margin: 0; gap: var(--space-xs); }
+.shot img { width: 100%; height: auto; border: 1px solid var(--color-rule); }
+.shot figcaption, .levels figcaption, .tokens figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+.levels { margin: 0; display: grid; gap: var(--space-sm); }
+.levels__row { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); counter-reset: lv; }
+.levels__row li { position: relative; padding: var(--space-lg) var(--space-md); background: var(--color-white); border: 1px solid var(--color-ink); border-radius: 12px; display: grid; gap: var(--space-xs); align-content: start; }
+.levels__row li:last-child { border-color: var(--color-accent); }
+.levels__row b { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); line-height: 1; }
+.levels__row span { font-size: var(--text-md); color: var(--color-ink-2); line-height: 1.4; }
+.levels__row li + li::before { content: ""; position: absolute; left: calc(-1 * var(--space-sm) - 1px); top: 50%; width: var(--space-sm); height: 2px; background: var(--color-accent); }
+.tokens { margin: 0; display: grid; gap: var(--space-md); padding: var(--space-lg); background: var(--color-white); border: 1px solid var(--color-rule); }
+.sw { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-sm); }
+.sw li { display: grid; gap: var(--space-3xs); font-size: var(--text-sm); }
+.sw i { display: block; aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--color-line); }
+.sw b { font-weight: 600; }
+.sw code { font-size: var(--text-xs); color: var(--color-muted); }
+.sw--pumpkin { background: var(--ch-pumpkin); } .sw--iris { background: var(--ch-iris); } .sw--red { background: var(--ch-red); }
+.sw--jet { background: var(--ch-jet); } .sw--page { background: var(--ch-page); } .sw--cream { background: var(--ch-cream); }
+.code { margin: 0; padding: var(--space-md); overflow-x: auto; background: var(--color-ink); color: var(--color-paper); border-radius: 10px; font-size: var(--text-sm); line-height: 1.55; }
+.case__next { display: flex; justify-content: space-between; gap: var(--space-xl); }
+.next--prev { justify-items: start; text-align: left; }
+.case__next .next:last-child { justify-items: end; text-align: right; }
+.case__next .next__t { font-size: var(--text-2xl); }
+@media (max-width: 60rem) {
+  .levels__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .levels__row li + li::before { display: none; }
+  .sw { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case__next { flex-direction: column; }
+}
+.part__sub { margin: var(--space-xl) 0 var(--space-sm); font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); }

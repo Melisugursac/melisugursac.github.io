@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indaco, Melis Uğursaç</title>
+<meta name="description" content="A live shopping app that had forgotten the shopping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="case.css">
+</head>
+<body class="is-case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav container">
+  <a class="nav__link" href="index.html#map">Work</a>
+  <a class="wordmark" href="index.html">Melis Uğursaç</a>
+  <span class="nav__right"><a class="nav__link" href="index.html#about">About</a><a class="nav__link" href="index.html#cv">CV</a></span>
+</header>
+<main id="main" class="case">
+  <section class="case__hero container" aria-labelledby="case-title">
+    <p class="case__lens"><span class="case__n">04</span> Live shopping app, 2021</p>
+    <h1 id="case-title">Indaco</h1>
+    <p class="case__lead">A live shopping app that had forgotten the shopping.</p>
+    <p class="case__proves">Proves <a href="index.html#map">understanding people</a></p>
+  </section>
+  <div class="case__cover container"><figure class="part part--fig shot"><img src="img/indaco/final.jpg" alt="Indaco app screens on phones: profile, store, home and two live streams" width="1111" height="785" loading="lazy"><figcaption>The redesigned app</figcaption></figure></div>
+  <article class="case__body">
+    <section class="part"><h2>The question</h2><p>How do you redesign a live shopping app so people stay, and actually shop?</p></section>
+    <section class="part"><h2>The context</h2><p>Indaco is a marketplace app for live stream shopping in Europe, focused on fashion, cosmetics and accessories: sellers present products on video, and people buy while they watch. The redesign was needed because the experience was confusing, people didn’t stick around, and the brand was not consistent. My role: branding, UX and UI, and web design, in March and April 2021.</p></section>
+    <section class="part"><h2>The tension</h2><ul class="pulls"><li>A cohesive interface for familiar and unfamiliar users.</li><li>A minimal UI that keeps the products as the focus.</li><li>A smooth, linear purchase, with little time and budget.</li></ul></section>
+    <section class="part"><h2>The decision</h2><p>I compared the leading live shopping apps, Whatnot, Popshoplive and Shopshops, and watched people use Indaco. They found only a few products, saw no reason to stay, and one couldn’t find the order he had just placed. Three pain points came out: poor navigation, a lack of a simple and intuitive interface, and a poor shopping experience.</p><p>The key call: this app is for shopping. All its leading features were for live streams, not for shopping itself, so the shopping experience had to be built first. I plotted every change by priority and effort, and started with the bottom navigation, the product list on videos, filtering and discovery.</p><figure class="part part--fig shot"><img src="img/indaco/before.jpg" alt="The old Indaco home screen with notes on what was wrong" width="1400" height="871" loading="lazy"><figcaption>Home, before</figcaption></figure></section>
+    <section class="part"><h2>The result</h2><p>A simple interface with a bottom bar: Home, Store, Cart, Profile. A new Store with four main categories, shown with pictures, for people who want to search. On a live stream, the products being shown sit in a list people can browse while the video keeps playing, and suggested replies with emoji invite them into the chat. I also designed the website.</p><figure class="part part--fig shot"><img src="img/indaco/store.jpg" alt="Indaco Store and Search screens with picture categories" width="1400" height="871" loading="lazy"><figcaption>Store and search</figcaption></figure><figure class="part part--fig shot"><img src="img/indaco/live.jpg" alt="Indaco live stream screens with the product list open over the video" width="1400" height="871" loading="lazy"><figcaption>Live streams and replay</figcaption></figure></section>
+    <figure class="part part--fig shot"><img src="img/indaco/sketches.jpg" alt="Pencil wireframe sketches of the Indaco screens" width="1400" height="871" loading="lazy"><figcaption>First sketches</figcaption></figure>
+    <section class="part"><h2>My contribution</h2><dl class="contrib"><div><dt>Defined</dt><dd>The research and the priorities</dd></div><div><dt>Designed</dt><dd>The brand, the app UX and UI, and the website</dd></div><div><dt>Tools</dt><dd>Figma, Miro, Illustrator, Photoshop, WordPress with Elementor</dd></div></dl></section>
+  </article>
+  <nav class="case__next container" aria-label="More entries">
+    <a class="next next--prev" href="case-03.html"><span class="next__n">03</span><span class="next__t">From design system to working app</span></a>
+    <a class="next" href="case-05.html"><span class="next__n">05</span><span class="next__t">Beautyline Tivoli</span></a>
+  </nav>
+</main>
+<footer class="foot container">
+  <p class="foot__credit">Melis Uğursaç, product designer. <a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></p>
+</footer>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
+</body>
+</html>

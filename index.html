@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melis Uğursaç, product designer</title>
+<meta name="claude:search" content="A product designer portfolio: a graph-paper homepage with a big serif claim, a work map whose red threads tie three claims to the projects that prove them, case study pages, and a collage about section with taped polaroids. Personal website, case studies, CV.">
+<meta name="description" content="Melis Uğursaç designs products and builds them: Coffeehouse, brand work, logos and analogue photography, sorted by product, direction and craft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav container">
+  <a class="nav__link" href="#map">Work</a>
+  <a class="wordmark" href="./">Melis Uğursaç</a>
+  <span class="nav__right"><a class="nav__link" href="#about">About</a><a class="nav__link" href="#cv">CV</a></span>
+</header>
+
+<main id="main">
+  <section class="hero container" aria-labelledby="hero-title">
+    <p class="hi">hi, I'm Melis, a product designer</p>
+    <div class="stage steps" data-threads>
+      <h1 id="hero-title">
+        <span class="step s1"><span class="w">From idea</span><img class="st-big st-hand" id="k1" src="img/st-hand.png" alt="" width="455" height="411"></span>
+        <span class="step s2"><img class="st-big st-pin" id="k2" src="img/st-pin.png" alt="" width="139" height="272"><span class="w">to product</span></span>
+        <span class="step s3"><span class="w">to people using it.</span><img class="st-big st-computer" id="k3" src="img/st-computer.png" alt="" width="1061" height="739"></span>
+      </h1>
+    </div>
+    <p class="hero__lead">Co-founder of Coffeehouse. Anyone can design a screen with AI. A product a business can trust takes more: I do the research, the design and the frontend code, and the way I use AI makes it all 10x faster.</p>
+    <div class="actions">
+      <a class="btn" href="#map">See the work</a>
+    </div>
+  </section>
+
+  <section class="map container" id="map" aria-labelledby="map-title">
+    <h2 id="map-title" class="map__title">The work, and what it proves</h2>
+    <svg class="threads" aria-hidden="true"></svg>
+
+    <ul class="claims" role="list">
+      <li class="claim" data-claim="people" tabindex="0">
+        <h3>Understanding people</h3>
+        <p class="claim__w">Curiosity, psychology, behaviour.</p>
+        <p class="claim__p">Shown in <a href="case-02.html">02</a>, <a href="case-04.html">04</a> and 07</p>
+      </li>
+      <li class="claim" data-claim="problems" tabindex="0">
+        <h3>Uncovering problems</h3>
+        <p class="claim__w">Strategic thinking, questioning assumptions.</p>
+        <p class="claim__p">Shown in <a href="case-01.html">01</a> and <a href="case-02.html">02</a></p>
+      </li>
+      <li class="claim" data-claim="works" tabindex="0">
+        <h3>Building what works</h3>
+        <p class="claim__w">Creative direction, design, execution, technical understanding.</p>
+        <p class="claim__p">Shown in <a href="case-01.html">01</a>, <a href="case-03.html">03</a>, <a href="case-05.html">05</a> and 06</p>
+      </li>
+    </ul>
+
+    <div class="entries">
+      <p class="group__h"><b>Coffeehouse</b> co-founder, 2022 to now</p>
+      <ol class="group group--ch" role="list">
+        <li><a class="entry" href="case-01.html" data-proves="problems works"><span class="entry__n">01</span><span class="entry__t">Idea: deciding what the product is</span></a></li>
+        <li><a class="entry" href="case-02.html" data-proves="people problems"><span class="entry__n">02</span><span class="entry__t">Interface: how people join and take part</span></a></li>
+        <li><a class="entry" href="case-03.html" data-proves="works"><span class="entry__n">03</span><span class="entry__t">Implementation: from design system to working app</span></a></li>
+      </ol>
+      <p class="group__h">Other projects</p>
+      <ol class="group" role="list">
+        <li><a class="entry" href="case-04.html" data-proves="people"><span class="entry__n">04</span><span class="entry__t">Indaco, a live shopping app</span></a></li>
+        <li><a class="entry" href="case-05.html" data-proves="works"><span class="entry__n">05</span><span class="entry__t">Beautyline Tivoli, website and brand</span></a></li>
+        <li><span class="entry" data-proves="works"><span class="entry__n">06</span><span class="entry__t">Marks and logos</span></span></li>
+        <li><span class="entry" data-proves="people"><span class="entry__n">07</span><span class="entry__t">Analogue photography</span></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="hello container" id="about" aria-labelledby="about-title">
+    <h2 id="about-title" class="hello__title"><span class="hello__script">hello,</span> nice to meet you.</h2>
+    <div class="hello__grid">
+    <div class="hello__stage" data-threads>
+      <svg class="tlayer" aria-hidden="true"></svg>
+      <figure class="pol pol--l" id="pol-l"><img src="img/pol-fisheye.jpg" alt="Melis laughing into a fisheye lens, black and white film" width="800" height="800" loading="lazy"><figcaption>fisheye</figcaption></figure>
+      <figure class="pol pol--r" id="pol-r"><img src="img/pol-lights.jpg" alt="Melis smiling behind streaks of coloured light, a long exposure on film" width="800" height="800" loading="lazy"><figcaption>long exposure</figcaption></figure>
+      <img class="hello__me" id="me" src="img/about-mel-red.webp" alt="Melis smiling at the camera, long dark hair, cream knit top, cut out in halftone" width="1152" height="1224" loading="lazy">
+      <p class="label label--a" data-to="me" data-at=".42,.22">product designer</p>
+      <p class="label label--c" data-to="pol-l" data-at=".5,.5">film photography</p>
+      <p class="label label--d" data-to="me" data-at=".7,.8">painter</p>
+    </div>
+      <div class="hello__side">
+        <dl class="me__facts">
+          <dt>Studied</dt><dd>Bachelor's in industrial design, Kadir Has University, Istanbul<br>Erasmus, Politecnico di Bari, Italy, 2014 to 2015</dd>
+          <dt>Speaks</dt><dd>Turkish (native), Italian (near-native), English (C1)</dd>
+          <dt>Designs with</dt><dd>Figma, FigJam, Miro, Canva, Notion, Adobe Illustrator and Photoshop</dd>
+          <dt>Builds with</dt><dd>React Native, Expo and TypeScript, with AI-assisted coding in Claude Code</dd>
+          <dt>Works with</dt><dd>Lean UX, user interviews, usability testing and design sprints</dd>
+          <dt>Also</dt><dd>Volunteering with people with disabilities in Portugal, and painting</dd>
+        </dl>
+        <ul class="me__acts" role="list" id="cv">
+          <li><a class="btn" href="#cv">Download CV</a> <span class="fill">CV file</span></li>
+          <li><a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></li>
+          <li><a class="link" href="#about">LinkedIn</a> <span class="fill">profile link</span></li>
+        </ul>
+      </div>
+    </div>
+    <ul class="hello__strip" role="list">
+      <li>Melis Uğursaç</li><li>From Turkey</li><li>Tivoli, Rome</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot container" data-threads>
+  <svg class="tlayer" aria-hidden="true"></svg>
+  <p class="foot__over">I turn bold ideas into products people actually use: I design them, test them with real people, and build them.</p>
+  <p class="foot__big"><span id="w-hello">Say hello.</span><img id="st-letter" class="st-in st-letter" src="img/st-letter.png" alt="" width="388" height="374" loading="lazy"></p>
+  <ul class="foot__links" role="list">
+    <li><a class="link" href="mailto:melisugursac@gmail.com" data-to="st-letter" data-at=".3,.85">melisugursac@gmail.com</a></li>
+    <li><a class="link" href="#">LinkedIn</a> <span class="fill">profile link</span></li>
+    <li><a class="link" href="https://coffeehouse.world">coffeehouse.world</a></li>
+  </ul>
+  <p class="foot__credit">Photographs by Melis Uğursaç, on film. Computer photo by Museums Victoria on Unsplash. Halftone stickers: <span class="fill">pack name and licence</span></p>
+</footer>
+
+<script>
+(() => {
+  const map = document.querySelector('.map');
+  const svg = map.querySelector('.threads');
+  const claims = [...map.querySelectorAll('.claim')];
+  const entries = [...map.querySelectorAll('.entry')];
+  const NS = 'http://www.w3.org/2000/svg';
+  const wide = matchMedia('(min-width: 60.01rem)');
+  const draw = () => {
+    svg.replaceChildren();
+    if (!wide.matches) return;
+    const box = map.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+    entries.forEach((e) => {
+      const er = e.getBoundingClientRect();
+      const ex = er.left - box.left - 12, ey = er.top - box.top + er.height / 2;
+      e.dataset.proves.split(' ').forEach((k) => {
+        const c = map.querySelector(`.claim[data-claim="${k}"] h3`);
+        const cr = c.getBoundingClientRect();
+        const cx = cr.right - box.left + 16, cy = cr.top - box.top + cr.height / 2;
+        const mid = (cx + ex) / 2;
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', `M${cx} ${cy} C ${mid} ${cy}, ${mid} ${ey}, ${ex} ${ey}`);
+        p.setAttribute('class', 'thread');
+        p.dataset.claim = k; p.dataset.entry = e.querySelector('.entry__n').textContent;
+        svg.append(p);
+      });
+      const pin = document.createElementNS(NS, 'circle');
+      pin.setAttribute('cx', ex); pin.setAttribute('cy', ey); pin.setAttribute('r', 4); pin.setAttribute('class', 'knot');
+      svg.append(pin);
+    });
+    claims.forEach((c) => {
+      const cr = c.querySelector('h3').getBoundingClientRect();
+      const pin = document.createElementNS(NS, 'circle');
+      pin.setAttribute('cx', cr.right - box.left + 16); pin.setAttribute('cy', cr.top - box.top + cr.height / 2); pin.setAttribute('r', 6); pin.setAttribute('class', 'knot knot--claim');
+      svg.append(pin);
+    });
+  };
+  const focus = (claimKeys, entryN) => {
+    map.classList.toggle('is-focus', !!(claimKeys || entryN));
+    svg.querySelectorAll('.thread').forEach((p) => p.classList.toggle('is-on', claimKeys ? claimKeys.includes(p.dataset.claim) && (!entryN || p.dataset.entry === entryN) : false));
+    claims.forEach((c) => c.classList.toggle('is-on', !!claimKeys && claimKeys.includes(c.dataset.claim)));
+    entries.forEach((e) => e.classList.toggle('is-on', entryN ? e.querySelector('.entry__n').textContent === entryN : !!claimKeys && e.dataset.proves.split(' ').some((k) => claimKeys.includes(k))));
+  };
+  claims.forEach((c) => {
+    const on = () => focus([c.dataset.claim]);
+    c.addEventListener('pointerenter', on); c.addEventListener('focusin', on);
+    c.addEventListener('pointerleave', () => focus()); c.addEventListener('focusout', () => focus());
+  });
+  entries.forEach((e) => {
+    const n = e.querySelector('.entry__n').textContent;
+    const on = () => focus(e.dataset.proves.split(' '), n);
+    e.addEventListener('pointerenter', on); e.addEventListener('focus', on);
+    e.addEventListener('pointerleave', () => focus()); e.addEventListener('blur', () => focus());
+  });
+  draw();
+  addEventListener('resize', draw);
+  document.fonts && document.fonts.ready.then(draw);
+})();
+</script>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const boxes = [...document.querySelectorAll('[data-threads]')];
+  const draw = () => boxes.forEach((box) => {
+    const svg = box.querySelector(':scope > .tlayer'); if (!svg) return;
+    svg.replaceChildren();
+    const b = box.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
+    box.querySelectorAll('[data-to]').forEach((src) => {
+      const t = document.getElementById(src.dataset.to); if (!t || !src.offsetParent || !t.offsetParent) return;
+      const s = src.getBoundingClientRect(), r = t.getBoundingClientRect();
+      const [fx, fy] = (src.dataset.at || '.5,.5').split(',').map(Number);
+      const tx = r.left - b.left + r.width * fx, ty = r.top - b.top + r.height * fy;
+      const scx = s.left - b.left + s.width / 2, scy = s.top - b.top + s.height / 2;
+      const vertical = Math.abs(ty - scy) > Math.abs(tx - scx) * 1.4;
+      let sx, sy;
+      if (vertical) { sx = scx; sy = ty > scy ? s.bottom - b.top : s.top - b.top; }
+      else { sx = tx > scx ? s.right - b.left : s.left - b.left; sy = scy; }
+      const p = document.createElementNS(NS, 'path');
+      const d = vertical ? `M${sx} ${sy} C ${sx} ${(sy + ty) / 2}, ${tx} ${(sy + ty) / 2}, ${tx} ${ty}` : `M${sx} ${sy} C ${(sx + tx) / 2} ${sy}, ${(sx + tx) / 2} ${ty}, ${tx} ${ty}`;
+      p.setAttribute('d', d); p.setAttribute('class', 'tline'); svg.append(p);
+      [[sx, sy, 3.5], [tx, ty, 5]].forEach(([x, y, rr]) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', rr); c.setAttribute('class', 'tknot'); svg.append(c); });
+    });
+  });
+  draw(); addEventListener('resize', draw); addEventListener('load', draw);
+  document.fonts && document.fonts.ready.then(draw);
+  document.querySelectorAll('[data-threads] img').forEach((i) => i.addEventListener('load', draw));
+})();
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+
+
+<script>
+/* Hero: one even size for the three lines, as big as the width and height allow; stickers pop in one by one */
+(() => {
+  const stage = document.querySelector('.steps'); if (!stage) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const steps = [...stage.querySelectorAll('.step')];
+  const ks = ['k1', 'k2', 'k3'].map((id) => document.getElementById(id));
+  const fit = () => {
+    const W = stage.clientWidth, mob = innerWidth < 640;
+    steps.forEach((st) => { st.style.fontSize = '100px'; });
+    const extra = mob ? [1.2, 0.7, 0] : [1.5, 0.75, 0];
+    const need = Math.max(...steps.map((st, i) => st.querySelector('.w').offsetWidth / 100 + extra[i]));
+    const fs = Math.floor(Math.min(W * 0.98 / need, Math.max(320, innerHeight * 0.5) / (steps.length * 1.02)));
+    steps.forEach((st) => { st.style.fontSize = `${fs}px`; });
+    const hi = document.querySelector('.hi');
+    if (hi) hi.style.marginLeft = `${steps[0].querySelector('.w').getBoundingClientRect().left - stage.getBoundingClientRect().left}px`;
+  };
+  fit(); addEventListener('resize', fit);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    fit(); stage.classList.add('is-sewn');
+    ks.forEach((k, i) => setTimeout(() => k.classList.add('is-hit'), reduce ? 0 : 150 + i * 260));
+  });
+  steps.forEach((st, i) => {
+    st.addEventListener('pointerenter', () => { stage.dataset.on = i + 1; });
+    st.addEventListener('pointerleave', () => { delete stage.dataset.on; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beautyline Tivoli, Melis Uğursaç</title>
+<meta name="description" content="One line on Beautyline, in your words">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="case.css">
+</head>
+<body class="is-case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav container">
+  <a class="nav__link" href="index.html#map">Work</a>
+  <a class="wordmark" href="index.html">Melis Uğursaç</a>
+  <span class="nav__right"><a class="nav__link" href="index.html#about">About</a><a class="nav__link" href="index.html#cv">CV</a></span>
+</header>
+<main id="main" class="case">
+  <section class="case__hero container" aria-labelledby="case-title">
+    <p class="case__lens"><span class="case__n">05</span> Website and brand design</p>
+    <h1 id="case-title">Beautyline Tivoli</h1>
+    <p class="case__lead"><span class="fill">One line on Beautyline, in your words</span></p>
+    <p class="case__proves">Proves <a href="index.html#map">building what works</a></p>
+  </section>
+  <div class="case__cover container"><figure class="part part--fig"><div class="slot slot--wide" data-slot="c07-cover"><span>The Beautyline brand and website, from the deck</span></div></figure></div>
+  <article class="case__body">
+    <section class="part"><h2>The question</h2><p><span class="fill">The question this project answered</span></p></section>
+    <section class="part"><h2>The context</h2><p>A local beauty studio in Tivoli. I designed its brand and its website. <span class="fill">Year, and what the studio needed</span></p></section>
+    <section class="part"><h2>The tension</h2><p><span class="fill">What made it difficult</span></p></section>
+    <section class="part"><h2>The decision</h2><p><span class="fill">What you explored and what you chose</span></p></section>
+    <section class="part"><h2>The result</h2><p><span class="fill">What you designed and built</span></p></section>
+    <figure class="part part--fig"><div class="slot slot--wide" data-slot="c07-site"><span>The website, page by page</span></div></figure>
+    <section class="part"><h2>My contribution</h2><dl class="contrib"><div><dt>Designed</dt><dd>The brand and the website <span class="fill">confirm</span></dd></div><div><dt>Built</dt><dd><span class="fill">confirm</span></dd></div></dl></section>
+  </article>
+  <nav class="case__next container" aria-label="More entries">
+    <a class="next next--prev" href="case-04.html"><span class="next__n">04</span><span class="next__t">Indaco</span></a>
+    <a class="next" href="case-01.html"><span class="next__n">01</span><span class="next__t">Coffeehouse: deciding what the product is</span></a>
+  </nav>
+</main>
+<footer class="foot container">
+  <p class="foot__credit">Melis Uğursaç, product designer. <a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></p>
+</footer>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
+</body>
+</html>

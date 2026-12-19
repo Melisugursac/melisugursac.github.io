@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffeehouse: deciding what the product is, Melis Uğursaç</title>
+<meta name="description" content="Not a new payment screen, but a new relationship between a host and their members.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="case.css">
+</head>
+<body class="is-case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav container">
+  <a class="nav__link" href="index.html#map">Work</a>
+  <a class="wordmark" href="index.html">Melis Uğursaç</a>
+  <span class="nav__right"><a class="nav__link" href="index.html#about">About</a><a class="nav__link" href="index.html#cv">CV</a></span>
+</header>
+<main id="main" class="case">
+  <section class="case__hero container" aria-labelledby="case-title">
+    <p class="case__lens"><span class="case__n">01</span> Idea, Coffeehouse</p>
+    <h1 id="case-title">Coffeehouse: deciding what the product is</h1>
+    <p class="case__lead">Not a new payment screen, but a new relationship between a host and their members.</p>
+    <p class="case__proves">Proves <a href="index.html#map">uncovering problems</a> and <a href="index.html#map">building what works</a></p>
+  </section>
+  <div class="case__cover container"><figure class="part part--fig"><div class="slot slot--wide" data-slot="c00-cover"><span>One strategy visual: the empty space between following someone and paying for them</span></div></figure></div>
+  <article class="case__body">
+    <section class="part"><h2>The question</h2><p>What would it take for people to get closer to the creators and communities they love, one small step at a time?</p></section>
+    <section class="part"><h2>The context</h2><p>Coffeehouse is a social app inspired by the coffee houses of the 18th century. People follow feeds they shape themselves, and every host has their own Coffeehouse, with a Channel, Series, Members and a Shop. People join a Coffeehouse by holding its Token, collected with Coins.</p><p>I co-founded it with Fede in 2022. It is a mobile app, the same on iOS and Android.</p></section>
+    <section class="part"><h2>The tension</h2><p>For most followers the only door into a community is a monthly subscription, and most never go through it. A new door has to be small to enter, safe to leave, and still feel like belonging rather than paying.</p><ul class="pulls"><li>A Token has to feel like belonging, never like a financial product.</li><li>Leaving has to be easy, but still feel like leaving a place.</li><li>Coins, Tokens and access have to make sense without a lesson.</li></ul></section>
+    <section class="part"><h2>The decision</h2><p>We built the product around one idea: a subscription is rent, a Coffeehouse is yours. Four parts carry it:</p><ul class="cards" role="list"><li><h3>Feeds you shape</h3><p>Shaped by people’s interests, not one central algorithm.</p></li><li><h3>A Coffeehouse per host</h3><p>Each host has their own place, with its own Channel, Series and Shop.</p></li><li><h3>Membership through Tokens</h3><p>Holding a host’s Token is what makes you a member.</p></li><li><h3>Ways to take part</h3><p>Different ways to access and take part in what a host makes.</p></li></ul><p><span class="fill">How these four connect back to your original insight, in your words</span></p><h3 class="part__sub">Joining with a Token</h3><p>The words carry the decision. We say join, back, support and collection, and never invest, portfolio or trading. A member’s Tokens are shown as a collection of the places they love.</p><p><span class="fill">What you explored (was the Token there from the start?) and what you chose: how a Token is shown, what joining and leaving look like</span></p></section>
+    <section class="part"><h2>The result</h2><p>Two audiences, weighted equally: fans, who discover hosts and join their Coffeehouses, and hosts, who open a Coffeehouse and grow it. <span class="fill">Who it is for, in your words</span></p><p><span class="fill">What you designed and built, and what testers understood or got wrong</span></p></section>
+    <figure class="part part--fig"><div class="slot slot--wide" data-slot="c02-flow"><span>Joining and leaving, as screens in order</span></div></figure>
+    <section class="part"><h2>My contribution</h2><dl class="contrib"><div><dt>Defined</dt><dd>The concept, mechanics, structure and direction, with Fede, including the Token mechanic</dd></div><div><dt>Designed</dt><dd>UX and product architecture, visual and interaction design, the Token experience</dd></div><div><dt>Built</dt><dd>The frontend. The backend was built by another developer.</dd></div></dl></section>
+  </article>
+  <nav class="case__next container" aria-label="More entries">
+    <a class="next next--prev" href="case-05.html"><span class="next__n">05</span><span class="next__t">Beautyline Tivoli</span></a>
+    <a class="next" href="case-02.html"><span class="next__n">02</span><span class="next__t">How people join and take part</span></a>
+  </nav>
+</main>
+<footer class="foot container">
+  <p class="foot__credit">Melis Uğursaç, product designer. <a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></p>
+</footer>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
+</body>
+</html>
