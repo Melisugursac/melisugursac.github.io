@@ -11,9 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="motion.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="is-landing">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav container">
@@ -78,7 +79,7 @@
   </section>
 
   <section class="hello container" id="about" aria-labelledby="about-title">
-    <h2 id="about-title" class="hello__title"><span class="hello__script">hello,</span> nice to meet you.</h2>
+    <h2 id="about-title" class="hello__title"><span class="hello__script">hello,</span> <span class="hello__rest">nice to meet you.</span></h2>
     <div class="hello__grid">
     <div class="hello__stage" data-threads>
       <svg class="tlayer" aria-hidden="true"></svg>
@@ -142,18 +143,19 @@
         const mid = (cx + ex) / 2;
         const p = document.createElementNS(NS, 'path');
         p.setAttribute('d', `M${cx} ${cy} C ${mid} ${cy}, ${mid} ${ey}, ${ex} ${ey}`);
-        p.setAttribute('class', 'thread');
+        p.setAttribute('class', 'thread'); p.setAttribute('pathLength', '1');
         p.dataset.claim = k; p.dataset.entry = e.querySelector('.entry__n').textContent;
         svg.append(p);
       });
       const pin = document.createElementNS(NS, 'circle');
       pin.setAttribute('cx', ex); pin.setAttribute('cy', ey); pin.setAttribute('r', 4); pin.setAttribute('class', 'knot');
+      pin.dataset.claim = ['people', 'problems', 'works'].find((k) => e.dataset.proves.split(' ').includes(k));
       svg.append(pin);
     });
     claims.forEach((c) => {
       const cr = c.querySelector('h3').getBoundingClientRect();
       const pin = document.createElementNS(NS, 'circle');
-      pin.setAttribute('cx', cr.right - box.left + 16); pin.setAttribute('cy', cr.top - box.top + cr.height / 2); pin.setAttribute('r', 6); pin.setAttribute('class', 'knot knot--claim');
+      pin.setAttribute('cx', cr.right - box.left + 16); pin.setAttribute('cy', cr.top - box.top + cr.height / 2); pin.setAttribute('r', 6); pin.setAttribute('class', 'knot knot--claim'); pin.dataset.claim = c.dataset.claim;
       svg.append(pin);
     });
   };
@@ -200,7 +202,7 @@
       else { sx = tx > scx ? s.right - b.left : s.left - b.left; sy = scy; }
       const p = document.createElementNS(NS, 'path');
       const d = vertical ? `M${sx} ${sy} C ${sx} ${(sy + ty) / 2}, ${tx} ${(sy + ty) / 2}, ${tx} ${ty}` : `M${sx} ${sy} C ${(sx + tx) / 2} ${sy}, ${(sx + tx) / 2} ${ty}, ${tx} ${ty}`;
-      p.setAttribute('d', d); p.setAttribute('class', 'tline'); svg.append(p);
+      p.setAttribute('d', d); p.setAttribute('class', 'tline'); p.setAttribute('pathLength', '1'); svg.append(p);
       [[sx, sy, 3.5], [tx, ty, 5]].forEach(([x, y, rr]) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', rr); c.setAttribute('class', 'tknot'); svg.append(c); });
     });
   });
@@ -241,5 +243,10 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
   });
 })();
 </script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/SplitText.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

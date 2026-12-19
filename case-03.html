@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="case.css">
 <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body class="is-case">
 <a class="skip" href="#main">Skip to content</a>
@@ -62,5 +63,10 @@ sheetGroup: '#ECF0F4',</code></pre>
   <p class="foot__credit">Melis Uğursaç, product designer. <a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></p>
 </footer>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/SplitText.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
