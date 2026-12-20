@@ -53,3 +53,10 @@
 }
 .cards:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 640px) { .cards:has(> li:nth-child(4):last-child) { grid-template-columns: 1fr; } }
+
+/* Mel (20 Dec): Beautyline visuals full screen, little text */
+.part--full { margin: var(--space-lg) 0; width: 100vw; margin-left: calc(50% - 50vw); }
+.part--full .slot { width: 100%; height: 100vh; min-height: 32rem; border-radius: 0; display: grid; place-items: center; }
+.part--full .slot img { width: 100%; height: 100%; object-fit: cover; }
+.part__q { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.2; }
+@media (max-width: 640px) { .part--full .slot { height: 70vh; min-height: 0; } }
