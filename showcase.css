@@ -41,3 +41,9 @@
   .pj__stick { position: relative; height: 80vh; }
   .pj__cap { opacity: 1; transform: none; pointer-events: auto; transition: none; }
 }
+
+/* A picture that already carries the project's name (a logo): dark small text, no big title over it */
+.pj__frame--logo::after { background: linear-gradient(to bottom, rgb(0 0 0 / 0) 60%, rgb(0 0 0 / 0.4)); }
+.pj__frame--logo .pj__over { color: var(--color-ink); }
+.pj__frame--logo .pj__pre { text-shadow: none; }
+.pj__frame--logo .pj__t { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
