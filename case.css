@@ -60,3 +60,51 @@
 .part--full .slot img { width: 100%; height: 100%; object-fit: cover; }
 .part__q { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.2; }
 @media (max-width: 640px) { .part--full .slot { height: 70vh; min-height: 0; } }
+
+/* Mel (20 Dec, round 2): calm case pages. A cover a third of the screen high with the nav over it,
+   a compact title block, plain white page: no graph paper, no taped sheet, no red thread. */
+body.is-case { position: relative; background: var(--color-white); background-image: none; }
+.is-case .case__cover { position: relative; height: 33vh; min-height: 240px; max-height: 420px; overflow: hidden; background: var(--color-ink); }
+.is-case .case__cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.is-case .case__cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, oklch(18% 0 0 / 0.62) 0%, oklch(18% 0 0 / 0.18) 45%, oklch(18% 0 0 / 0) 70%); pointer-events: none; }
+.is-case .case__cover--ch { background: linear-gradient(120deg, #3B3A40 0%, #5a4a44 55%, #FB8751 140%); }
+.is-case .case__cover--bl { background: linear-gradient(120deg, #5D3B37 0%, #B5705C 55%, #EE967B 100%); }
+.is-case .nav { position: absolute; top: 0; left: 0; right: 0; z-index: var(--z-sticky-nav); margin-inline: auto; color: var(--color-white); }
+.is-case .nav a { color: inherit; }
+.is-case .nav__link:hover, .is-case .wordmark:hover { color: var(--color-white); opacity: .75; }
+.is-case .nav a:focus-visible { outline-color: var(--color-white); }
+
+.is-case .case__hero { justify-items: start; text-align: left; gap: var(--space-xs); max-width: 880px; padding-block: var(--space-xl) var(--space-2xl); }
+.case__meta { font-size: var(--text-sm); color: var(--color-muted); letter-spacing: .01em; }
+.is-case .case__hero h1 { font-size: var(--text-display-s); line-height: 1.02; letter-spacing: -0.02em; max-width: 26ch; }
+.is-case .case__lead { font-size: var(--text-lg); line-height: 1.45; color: var(--color-ink-2); max-width: 60ch; text-wrap: pretty; }
+
+.is-case .case__body { padding: 0 0 var(--space-3xl); margin-bottom: var(--space-2xl); background: none; box-shadow: none; gap: var(--space-2xl); }
+.is-case .case__body::before, .is-case .case__body::after, .is-case .case__body > .part > h2::before { display: none; }
+.is-case .part h2 { font-size: var(--text-2xl); line-height: 1.15; letter-spacing: -0.01em; }
+.is-case .part > p, .is-case .part > ul, .is-case .part > dl { font-size: var(--text-md); line-height: 1.6; color: var(--color-ink-2); }
+.is-case .part__q { font-size: var(--text-lg); }
+.is-case .pulls li { border-color: var(--color-rule); border-radius: 8px; font-size: var(--text-md); }
+.is-case .cards li { border-color: var(--color-rule); background: var(--color-paper-2); }
+.is-case .cards h3 { font-size: var(--text-md); font-weight: 600; font-family: var(--font-body); }
+.is-case .cards p { font-size: var(--text-sm); }
+.is-case .levels__row li { border-color: var(--color-rule); }
+.is-case .levels__row b { font-size: var(--text-xl); }
+.is-case .contrib { gap: 0; font-size: var(--text-sm); }
+.is-case .contrib div { grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-xs); }
+.is-case .contrib dt { font-weight: 500; color: var(--color-muted); }
+.is-case .part--full .slot { height: 80vh; }
+.is-case .case__next { border-top: 1px solid var(--color-rule); padding-top: var(--space-xl); max-width: 880px; }
+.is-case .case__next .next__t { font-size: var(--text-xl); }
+@media (max-width: 640px) {
+  .is-case .case__cover { height: 33vh; min-height: 200px; }
+  .is-case .case__hero h1 { font-size: clamp(2rem, 8vw, 2.5rem); }
+  .is-case .case__lead { font-size: var(--text-md); }
+  .is-case .case__body { width: calc(100% - 2 * var(--space-md)); padding: 0 0 var(--space-2xl); gap: var(--space-xl); }
+  .is-case .part h2 { font-size: var(--text-xl); }
+  .is-case .contrib div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .is-case .part--full .slot { height: 60vh; }
+}
+.is-case .case__cover { max-width: none; width: 100%; margin: 0; }
+.is-case .case__hero, .is-case .case__next { width: calc(100% - 2 * var(--gutter)); max-width: 880px; margin-inline: auto; padding-inline: 0; }
+@media (max-width: 640px) { .is-case .case__hero, .is-case .case__next { width: calc(100% - 2 * var(--space-md)); } }

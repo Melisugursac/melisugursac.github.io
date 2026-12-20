@@ -15,6 +15,7 @@
 </head>
 <body class="is-case">
 <a class="skip" href="#main">Skip to content</a>
+<div class="case__cover case__cover--ch" aria-hidden="true"></div>
 <header class="nav container">
   <a class="nav__link" href="index.html#map">Work</a>
   <a class="wordmark" href="index.html">Melis Uğursaç</a>
@@ -22,12 +23,12 @@
 </header>
 <main id="main" class="case">
   <section class="case__hero container" aria-labelledby="case-title">
-    <p class="case__lens"><span class="case__n">03</span> Implementation, Coffeehouse</p>
+    <p class="case__meta">Implementation · Coffeehouse</p>
     <h1 id="case-title">From design system to working app</h1>
     <p class="case__lead">When the design system and the code disagree, the code is what ships.</p>
-    <p class="case__proves">Proves <a href="index.html#map">building what works</a></p>
   </section>
-  <div class="case__cover container"><figure class="part part--fig tokens" aria-label="Coffeehouse design tokens, from the app's theme files">
+  <article class="case__body">
+    <figure class="part part--fig tokens" aria-label="Coffeehouse design tokens, from the app's theme files">
   <ul class="sw" role="list">
     <li><i class="sw--pumpkin"></i><b>Pumpkin</b><code>content.brand</code></li>
     <li><i class="sw--iris"></i><b>Iris</b><code>content.brand2</code></li>
@@ -44,8 +45,7 @@ card:       '#FFFFFF',
 sheet:      '#FFFFFF',
 sheetGroup: '#ECF0F4',</code></pre>
   <figcaption>Exported from the Figma design system into the app, and read by every screen.</figcaption>
-</figure></div>
-  <article class="case__body">
+</figure>
     <section class="part"><h2>Designing what I build</h2><p>I design Coffeehouse and I build it. Live now: the mobile app, in React Native, Expo and TypeScript, one design that ships the same on iOS and Android. <span class="fill">In progress: the web version, confirm</span></p></section>
     <section class="part"><h2>Why one-off screens cost more</h2><p class="part__q">How do you make design and interaction patterns that turn into working interfaces?</p><p>Moving fast as a small team pushes you to build each screen one off, and every one-off screen makes the next one slower and the product less consistent.</p></section>
     <section class="part"><h2>The code is the source of truth</h2><p>Design tokens come from the code. Colours, type and motion were exported from the Figma design system into the app, and every screen reads them. Before anything new, we reuse: a new piece is proposed as a shared component, never a parallel version. And when the design system and the code disagree, the code is what ships; the difference gets flagged instead of a new value.</p><p>Some rules are small and decide a lot. Screens are grey and hold white cards; sheets are white and hold grey groups.</p></section>
