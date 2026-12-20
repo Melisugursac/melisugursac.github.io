@@ -59,7 +59,7 @@
   const cover = document.querySelector('.cover');
   if (cover && !reduce && cover.animate) {
     const pic = cover.querySelector('.cover__img > *');
-    const card = cover.querySelector('.cover__card');
+    const card = document.querySelector('.cover__info');
     const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
     if (pic) pic.animate([{ transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 1600, easing: ease });
     if (card) card.animate([{ transform: 'translateY(40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1000, delay: 250, easing: ease, fill: 'backwards' });
