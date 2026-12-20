@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="case.css">
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="showcase.css">
 </head>
 <body class="is-case">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,13 +22,16 @@
   <span class="nav__right"><a class="nav__link" href="index.html#about">About</a><a class="nav__link" href="index.html#cv">CV</a></span>
 </header>
 <main id="main" class="case">
-  <section class="case__hero container" aria-labelledby="case-title">
-    <p class="case__lens"><span class="case__n">02</span> Interface, Coffeehouse</p>
-    <h1 id="case-title">How people join and take part</h1>
-    <p class="case__lead">Something alive to read, something easy to do, and the feeling that someone is there.</p>
-    <p class="case__proves">Proves <a href="index.html#map">understanding people</a> and <a href="index.html#map">uncovering problems</a></p>
-  </section>
-  <div class="case__cover container"><figure class="part part--fig"><div class="slot slot--wide" data-slot="c01-cover"><span>The first-run journey, screen by screen</span></div></figure></div>
+  <header class="cover" style="--bgc:var(--color-paper-2);--fit:cover;--pos:center 55%" aria-labelledby="case-title">
+    <div class="cover__img"><img src="img/showcase/ch-bonfire.jpg" alt="A Coffeehouse scene from coffeehouse.world: friends around a bonfire on the beach at sunset"></div>
+    <div class="cover__card">
+      <p class="cover__lens"><b>02</b> Coffeehouse, Interface</p>
+      <h1 id="case-title">How people join and take part</h1>
+      <dl class="cover__meta"><div><dt>Date</dt><dd>2022 to now</dd></div><div><dt>My role</dt><dd>Co-founder and product designer <span class="fill">confirm</span></dd></div></dl>
+      <p class="cover__desc">Something alive to read, something easy to do, and the feeling that someone is there.</p>
+      <a class="cover__cta" href="https://www.coffeehouse.world">Visit coffeehouse.world →</a>
+    </div>
+  </header>
   <article class="case__body">
     <section class="part"><h2>A quiet app full of new words</h2><p class="part__q">How do people understand an unfamiliar product through the experience itself, not an explanation upfront?</p><p>Coffeehouse asks people to learn several new things at once: feeds they shape, Coffeehouses, Coins and Tokens. And at launch the app is quiet: few hosts, few posts per topic, and an empty Following feed. Most people decide in seconds whether a new social app is for them.</p><p>Explaining everything upfront loses people before they see anything worth staying for. Explaining nothing leaves them facing words like Token with no idea why they matter.</p></section>
     <section class="part"><h2>What we tried, and dropped</h2><p>We first explored ways to let newcomers try Coins and Tokens without real money: practice Coins, a practice Coffeehouse, free passes, a front room. Every version either created a second economy to build and explain, or bent the rule that joining a Coffeehouse means holding its Token.</p><p>Free entry and welcome passes went too. They teach that joining is free, the wrong lesson for a place where joining means holding a Token.</p></section>
@@ -59,5 +63,6 @@
 <script src="js/vendor/SplitText.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="motion.js"></script>
+<script src="showcase.js"></script>
 </body>
 </html>

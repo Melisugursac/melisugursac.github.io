@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="case.css">
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="showcase.css">
 </head>
 <body class="is-case">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,13 +22,16 @@
   <span class="nav__right"><a class="nav__link" href="index.html#about">About</a><a class="nav__link" href="index.html#cv">CV</a></span>
 </header>
 <main id="main" class="case">
-  <section class="case__hero container" aria-labelledby="case-title">
-    <p class="case__lens"><span class="case__n">01</span> Idea, Coffeehouse</p>
-    <h1 id="case-title">Coffeehouse: deciding what the product is</h1>
-    <p class="case__lead">Not a new payment screen, but a new relationship between a host and their members.</p>
-    <p class="case__proves">Proves <a href="index.html#map">uncovering problems</a> and <a href="index.html#map">building what works</a></p>
-  </section>
-  <div class="case__cover container"><figure class="part part--fig"><div class="slot slot--wide" data-slot="c00-cover"><span>One strategy visual: the empty space between following someone and paying for them</span></div></figure></div>
+  <header class="cover" style="--bgc:var(--color-paper-2);--fit:cover;--pos:center 40%" aria-labelledby="case-title">
+    <div class="cover__img"><img src="img/showcase/ch-library.jpg" alt="A Coffeehouse scene from coffeehouse.world: a woman reading in a cosy library"></div>
+    <div class="cover__card">
+      <p class="cover__lens"><b>01</b> Coffeehouse, Idea</p>
+      <h1 id="case-title">Coffeehouse: deciding what the product is</h1>
+      <dl class="cover__meta"><div><dt>Date</dt><dd>2022 to now</dd></div><div><dt>My role</dt><dd>Co-founder and product designer <span class="fill">confirm</span></dd></div></dl>
+      <p class="cover__desc">Not a new payment screen, but a new relationship between a host and their members.</p>
+      <a class="cover__cta" href="https://www.coffeehouse.world">Visit coffeehouse.world →</a>
+    </div>
+  </header>
   <article class="case__body">
     <section class="part"><h2>Where it started</h2><p>Coffeehouse is a social app inspired by the coffee houses of the 18th century. People follow feeds they shape themselves, and every host has their own Coffeehouse, with a Channel, Series, Members and a Shop. People join a Coffeehouse by holding its Token, collected with Coins.</p><p>I co-founded it with Fede in 2022. It is a mobile app, the same on iOS and Android.</p></section>
     <section class="part"><h2>The gap between following and paying</h2><p class="part__q">What would it take for people to get closer to the creators and communities they love, one small step at a time?</p><p>For most followers the only door into a community is a monthly subscription, and most never go through it. A new door has to be small to enter, safe to leave, and still feel like belonging rather than paying.</p></section>
@@ -50,5 +54,6 @@
 <script src="js/vendor/SplitText.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="motion.js"></script>
+<script src="showcase.js"></script>
 </body>
 </html>

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="showcase.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="is-landing">
@@ -39,43 +40,40 @@
     </div>
   </section>
 
-  <section class="map container" id="map" aria-labelledby="map-title">
-    <h2 id="map-title" class="map__title">Projects</h2>
-    <svg class="threads" aria-hidden="true"></svg>
-
-    <ul class="claims" role="list">
-      <li class="claim" data-claim="people" tabindex="0">
-        <h3>Understanding people</h3>
-        <p class="claim__w">Curiosity, psychology, behaviour.</p>
-        <p class="claim__p">Shown in <a href="case-02.html">02</a>, <a href="case-04.html">04</a> and <a href="case-06.html">06</a></p>
-      </li>
-      <li class="claim" data-claim="problems" tabindex="0">
-        <h3>Uncovering problems</h3>
-        <p class="claim__w">Strategic thinking, questioning assumptions.</p>
-        <p class="claim__p">Shown in <a href="case-01.html">01</a> and <a href="case-02.html">02</a></p>
-      </li>
-      <li class="claim" data-claim="works" tabindex="0">
-        <h3>Building what works</h3>
-        <p class="claim__w">Creative direction, design, execution, technical understanding.</p>
-        <p class="claim__p">Shown in <a href="case-01.html">01</a>, <a href="case-03.html">03</a>, <a href="case-05.html">05</a> and 07</p>
-      </li>
-    </ul>
-
-    <div class="entries">
-      <p class="group__h"><img class="group__logo" src="img/coffeehouse-mark.svg" alt="" width="430" height="316"><b>Coffeehouse</b> co-founder, 2022 to now</p>
-      <ol class="group group--ch" role="list">
-        <li><a class="entry" href="case-01.html" data-proves="problems works"><span class="entry__n">01</span><span class="entry__t">Idea: deciding what the product is</span></a></li>
-        <li><a class="entry" href="case-02.html" data-proves="people problems"><span class="entry__n">02</span><span class="entry__t">Interface: how people join and take part</span></a></li>
-        <li><a class="entry" href="case-03.html" data-proves="works"><span class="entry__n">03</span><span class="entry__t">Implementation: from design system to working app</span></a></li>
-      </ol>
-      <p class="group__h">Other projects</p>
-      <ol class="group" role="list">
-        <li><a class="entry" href="case-04.html" data-proves="people"><span class="entry__n">04</span><span class="entry__t">Indaco, a live shopping app</span></a></li>
-        <li><a class="entry" href="case-05.html" data-proves="works"><span class="entry__n">05</span><span class="entry__t">Beautyline Tivoli, brand refresh and campaigns</span></a></li>
-        <li><a class="entry" href="case-06.html" data-proves="people"><span class="entry__n">06</span><span class="entry__t">Useless, a swap app concept</span></a></li>
-        <li><span class="entry" data-proves="works"><span class="entry__n">07</span><span class="entry__t">Marks and logos</span></span></li>
-      </ol>
-    </div>
+  <section class="show" id="map" aria-labelledby="map-title">
+    <div class="show__head container"><h2 id="map-title">Projects</h2><p>Coffeehouse, Indaco, Beautyline, Useless</p></div>
+    <article class="pj" data-from="22 30 22 30" aria-label="Coffeehouse">
+      <div class="pj__stick">
+        <a class="pj__frame" href="case-01.html" style="--pos:center 40%" aria-label="Open Coffeehouse"><img src="img/showcase/ch-library.jpg" alt="A Coffeehouse scene: a woman reading in a cosy library" loading="lazy"></a>
+        <p class="pj__pre"><b>01</b>Ongoing project, 2022 to now</p>
+        <h3 class="pj__t"><span>Coffee</span><span>house</span></h3>
+        <div class="pj__cap"><p><small>Ongoing project, 2022 to now</small>A home for creators to host their own communities.</p><a class="pj__go" href="case-01.html">Open the project →</a></div>
+      </div>
+    </article>
+    <article class="pj" data-from="34 8 26 52" aria-label="Indaco">
+      <div class="pj__stick">
+        <a class="pj__frame" href="case-04.html" aria-label="Open Indaco"><img src="img/showcase/in-live.jpg" alt="Indaco live stream screens" loading="lazy"></a>
+        <p class="pj__pre"><b>04</b>2021, live shopping app</p>
+        <h3 class="pj__t"><span>Ind</span><span>aco</span></h3>
+        <div class="pj__cap"><p><small>2021, live shopping app</small>A live shopping app where you could not really shop.</p><a class="pj__go" href="case-04.html">Open the project →</a></div>
+      </div>
+    </article>
+    <article class="pj" data-from="26 52 30 10" aria-label="Beautyline">
+      <div class="pj__stick">
+        <a class="pj__frame" href="case-05.html" style="" aria-label="Open Beautyline"><div class="slot" data-slot="show-beautyline"><span>Beautyline picture to come</span></div></a>
+        <p class="pj__pre"><b>05</b>2019 and 2026, brand and campaigns</p>
+        <h3 class="pj__t"><span>Beauty</span><span>line</span></h3>
+        <div class="pj__cap"><p><small>2019 and 2026, brand and campaigns</small>A brand refresh for a beauty studio in Tivoli.</p><a class="pj__go" href="case-05.html">Open the project →</a></div>
+      </div>
+    </article>
+    <article class="pj" data-from="30 14 22 44" aria-label="Useless">
+      <div class="pj__stick">
+        <a class="pj__frame" href="case-06.html" style="--bgc:#f3f3f3" aria-label="Open Useless"><img src="img/useless/cover.jpg" alt="Three phones showing the Useless app" loading="lazy"></a>
+        <p class="pj__pre"><b>06</b>2020, swap app concept</p>
+        <h3 class="pj__t"><span>Use</span><span>less</span></h3>
+        <div class="pj__cap"><p><small>2020, swap app concept</small>Swapping with strangers is a trust problem.</p><a class="pj__go" href="case-06.html">Open the project →</a></div>
+      </div>
+    </article>
   </section>
 
   <section class="hello container" id="about" aria-labelledby="about-title">
@@ -115,67 +113,6 @@
   <p class="foot__credit">Photographs by Melis Uğursaç, on film. Computer photo by Museums Victoria on Unsplash. Halftone stickers: <span class="fill">pack name and licence</span></p>
 </footer>
 
-<script>
-(() => {
-  const map = document.querySelector('.map');
-  const svg = map.querySelector('.threads');
-  const claims = [...map.querySelectorAll('.claim')];
-  const entries = [...map.querySelectorAll('.entry')];
-  const NS = 'http://www.w3.org/2000/svg';
-  const wide = matchMedia('(min-width: 60.01rem)');
-  const draw = () => {
-    svg.replaceChildren();
-    if (!wide.matches) return;
-    const box = map.getBoundingClientRect();
-    svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-    entries.forEach((e) => {
-      const er = e.getBoundingClientRect();
-      const ex = er.left - box.left - 12, ey = er.top - box.top + er.height / 2;
-      e.dataset.proves.split(' ').forEach((k) => {
-        const c = map.querySelector(`.claim[data-claim="${k}"] h3`);
-        const cr = c.getBoundingClientRect();
-        const cx = cr.right - box.left + 16, cy = cr.top - box.top + cr.height / 2;
-        const mid = (cx + ex) / 2;
-        const p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', `M${cx} ${cy} C ${mid} ${cy}, ${mid} ${ey}, ${ex} ${ey}`);
-        p.setAttribute('class', 'thread'); p.setAttribute('pathLength', '1');
-        p.dataset.claim = k; p.dataset.entry = e.querySelector('.entry__n').textContent;
-        svg.append(p);
-      });
-      const pin = document.createElementNS(NS, 'circle');
-      pin.setAttribute('cx', ex); pin.setAttribute('cy', ey); pin.setAttribute('r', 4); pin.setAttribute('class', 'knot');
-      pin.dataset.claim = ['people', 'problems', 'works'].find((k) => e.dataset.proves.split(' ').includes(k));
-      svg.append(pin);
-    });
-    claims.forEach((c) => {
-      const cr = c.querySelector('h3').getBoundingClientRect();
-      const pin = document.createElementNS(NS, 'circle');
-      pin.setAttribute('cx', cr.right - box.left + 16); pin.setAttribute('cy', cr.top - box.top + cr.height / 2); pin.setAttribute('r', 6); pin.setAttribute('class', 'knot knot--claim'); pin.dataset.claim = c.dataset.claim;
-      svg.append(pin);
-    });
-  };
-  const focus = (claimKeys, entryN) => {
-    map.classList.toggle('is-focus', !!(claimKeys || entryN));
-    svg.querySelectorAll('.thread').forEach((p) => p.classList.toggle('is-on', claimKeys ? claimKeys.includes(p.dataset.claim) && (!entryN || p.dataset.entry === entryN) : false));
-    claims.forEach((c) => c.classList.toggle('is-on', !!claimKeys && claimKeys.includes(c.dataset.claim)));
-    entries.forEach((e) => e.classList.toggle('is-on', entryN ? e.querySelector('.entry__n').textContent === entryN : !!claimKeys && e.dataset.proves.split(' ').some((k) => claimKeys.includes(k))));
-  };
-  claims.forEach((c) => {
-    const on = () => focus([c.dataset.claim]);
-    c.addEventListener('pointerenter', on); c.addEventListener('focusin', on);
-    c.addEventListener('pointerleave', () => focus()); c.addEventListener('focusout', () => focus());
-  });
-  entries.forEach((e) => {
-    const n = e.querySelector('.entry__n').textContent;
-    const on = () => focus(e.dataset.proves.split(' '), n);
-    e.addEventListener('pointerenter', on); e.addEventListener('focus', on);
-    e.addEventListener('pointerleave', () => focus()); e.addEventListener('blur', () => focus());
-  });
-  draw();
-  addEventListener('resize', draw);
-  document.fonts && document.fonts.ready.then(draw);
-})();
-</script>
 <script>
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
@@ -246,5 +183,6 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
 <script src="js/vendor/SplitText.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="motion.js"></script>
+<script src="showcase.js"></script>
 </body>
 </html>

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="case.css">
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="showcase.css">
 </head>
 <body class="is-case">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,13 +22,16 @@
   <span class="nav__right"><a class="nav__link" href="index.html#about">About</a><a class="nav__link" href="index.html#cv">CV</a></span>
 </header>
 <main id="main" class="case">
-  <section class="case__hero container" aria-labelledby="case-title">
-    <p class="case__lens"><span class="case__n">04</span> Live shopping app, 2021</p>
-    <h1 id="case-title">Indaco</h1>
-    <p class="case__lead">A live shopping app that had forgotten the shopping.</p>
-    <p class="case__proves">Proves <a href="index.html#map">understanding people</a></p>
-  </section>
-  <div class="case__cover container"><figure class="part part--fig shot"><img src="img/indaco/final.jpg" alt="Indaco app screens on phones: profile, store, home and two live streams" width="1111" height="785" loading="lazy"><figcaption>The redesigned app</figcaption></figure></div>
+  <header class="cover" style="--bgc:#ffffff;--fit:cover;--pos:center" aria-labelledby="case-title">
+    <div class="cover__img"><img src="img/showcase/in-live.jpg" alt="Indaco live stream screens: live, products on video and replays"></div>
+    <div class="cover__card">
+      <p class="cover__lens"><b>04</b> Live shopping app, 2021</p>
+      <h1 id="case-title">Indaco</h1>
+      <dl class="cover__meta"><div><dt>Date</dt><dd>2021</dd></div><div><dt>My role</dt><dd>Freelance product designer</dd></div></dl>
+      <p class="cover__desc">A live shopping app that had forgotten the shopping.</p>
+      <span class="fill">Link to the full Indaco deck</span>
+    </div>
+  </header>
   <article class="case__body">
     <section class="part"><h2>The brief</h2><p>Indaco is a marketplace app for live stream shopping in Europe, focused on fashion, cosmetics and accessories: sellers present products on video, and people buy while they watch. The redesign was needed because the experience was confusing, people didn’t stick around, and the brand was not consistent. My role: branding, UX and UI, and web design, in March and April 2021.</p></section>
     <section class="part"><h2>Watching people shop</h2><p>I compared the leading live shopping apps, Whatnot, Popshoplive and Shopshops, and watched people use Indaco. They found only a few products, saw no reason to stay, and one couldn’t find the order he had just placed. Three pain points came out: poor navigation, a lack of a simple and intuitive interface, and a poor shopping experience.</p><figure class="part part--fig shot"><img src="img/indaco/before.jpg" alt="The old Indaco home screen with notes on what was wrong" width="1400" height="871" loading="lazy"><figcaption>Home, before</figcaption></figure></section>
@@ -49,5 +53,6 @@
 <script src="js/vendor/SplitText.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="motion.js"></script>
+<script src="showcase.js"></script>
 </body>
 </html>

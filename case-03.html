@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="case.css">
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="showcase.css">
 </head>
 <body class="is-case">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,30 +22,16 @@
   <span class="nav__right"><a class="nav__link" href="index.html#about">About</a><a class="nav__link" href="index.html#cv">CV</a></span>
 </header>
 <main id="main" class="case">
-  <section class="case__hero container" aria-labelledby="case-title">
-    <p class="case__lens"><span class="case__n">03</span> Implementation, Coffeehouse</p>
-    <h1 id="case-title">From design system to working app</h1>
-    <p class="case__lead">When the design system and the code disagree, the code is what ships.</p>
-    <p class="case__proves">Proves <a href="index.html#map">building what works</a></p>
-  </section>
-  <div class="case__cover container"><figure class="part part--fig tokens" aria-label="Coffeehouse design tokens, from the app's theme files">
-  <ul class="sw" role="list">
-    <li><i class="sw--pumpkin"></i><b>Pumpkin</b><code>content.brand</code></li>
-    <li><i class="sw--iris"></i><b>Iris</b><code>content.brand2</code></li>
-    <li><i class="sw--red"></i><b>CCRed</b><code>content.brand3</code></li>
-    <li><i class="sw--jet"></i><b>Jet</b><code>content.primary</code></li>
-    <li><i class="sw--page"></i><b>Page</b><code>background.page</code></li>
-    <li><i class="sw--cream"></i><b>Cream</b><code>background.warm</code></li>
-  </ul>
-<pre class="code"><code>// src/core/theme/ch_colors.ts
-// Surfaces: the one rule for "grey or white?"
-// Screens are grey and hold white cards. Sheets are white and hold grey groups.
-page:       '#F1F3F5',
-card:       '#FFFFFF',
-sheet:      '#FFFFFF',
-sheetGroup: '#ECF0F4',</code></pre>
-  <figcaption>Exported from the Figma design system into the app, and read by every screen.</figcaption>
-</figure></div>
+  <header class="cover" style="--bgc:var(--color-paper-2);--fit:cover;--pos:center" aria-labelledby="case-title">
+    <div class="cover__img"><div class="slot" data-slot="c03-cover"><span>Cover: the design system next to the app screens</span></div></div>
+    <div class="cover__card">
+      <p class="cover__lens"><b>03</b> Coffeehouse, Implementation</p>
+      <h1 id="case-title">From design system to working app</h1>
+      <dl class="cover__meta"><div><dt>Date</dt><dd>2022 to now</dd></div><div><dt>My role</dt><dd>Co-founder and product designer <span class="fill">confirm</span></dd></div></dl>
+      <p class="cover__desc">When the design system and the code disagree, the code is what ships.</p>
+      <a class="cover__cta" href="https://www.coffeehouse.world">Visit coffeehouse.world →</a>
+    </div>
+  </header>
   <article class="case__body">
     <section class="part"><h2>Designing what I build</h2><p>I design Coffeehouse and I build it. Live now: the mobile app, in React Native, Expo and TypeScript, one design that ships the same on iOS and Android. <span class="fill">In progress: the web version, confirm</span></p></section>
     <section class="part"><h2>Why one-off screens cost more</h2><p class="part__q">How do you make design and interaction patterns that turn into working interfaces?</p><p>Moving fast as a small team pushes you to build each screen one off, and every one-off screen makes the next one slower and the product less consistent.</p></section>
@@ -66,5 +53,6 @@ sheetGroup: '#ECF0F4',</code></pre>
 <script src="js/vendor/SplitText.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="motion.js"></script>
+<script src="showcase.js"></script>
 </body>
 </html>
