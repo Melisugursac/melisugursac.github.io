@@ -40,3 +40,16 @@
   .case__next { flex-direction: column; }
 }
 .part__sub { margin: var(--space-xl) 0 var(--space-sm); font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); }
+
+/* Beautyline (20 Dec): 8-colour palette and tone rows */
+.sw--8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.tone__rows { margin: 0; display: grid; gap: var(--space-sm); }
+.tone__rows div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+.tone__rows dt { font-size: var(--text-sm); color: var(--color-muted); }
+.tone__rows dd { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.2; }
+@media (max-width: 640px) {
+  .sw--8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tone__rows div { grid-template-columns: 1fr; gap: var(--space-3xs); }
+}
+.cards:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .cards:has(> li:nth-child(4):last-child) { grid-template-columns: 1fr; } }
