@@ -108,3 +108,10 @@ body.is-case { position: relative; background: var(--color-white); background-im
 .is-case .case__cover { max-width: none; width: 100%; margin: 0; }
 .is-case .case__hero, .is-case .case__next { width: calc(100% - 2 * var(--gutter)); max-width: 880px; margin-inline: auto; padding-inline: 0; }
 @media (max-width: 640px) { .is-case .case__hero, .is-case .case__next { width: calc(100% - 2 * var(--space-md)); } }
+
+/* Beautyline pictures (20 Dec): full-width boards keep their whole frame; photos come in pairs */
+.is-case .part--full img { display: block; width: 100%; height: auto; max-height: 100vh; object-fit: cover; }
+.bl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-md) 0; }
+.bl-fig { margin: 0; }
+.bl-fig img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+@media (max-width: 640px) { .bl-pair { grid-template-columns: 1fr; } }
