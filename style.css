@@ -375,3 +375,14 @@ body { background-color: var(--color-paper); background-image: linear-gradient(v
 .hello__grid .hello__me { position: relative; left: auto; bottom: auto; transform: none; display: block; margin: 0 auto; width: 23%; }
 @media (max-width: 900px) { .hello__grid .hello__stage { height: auto; } }
 @media (max-width: 640px) { .hello__grid .hello__stage { height: auto; } .hello__grid .hello__me { width: 29%; } }
+
+/* About (Mel, 20 Dec): small portrait beside the facts, one tidy centred block */
+.hello__grid { grid-template-columns: 9rem minmax(0, 1fr); column-gap: var(--space-xl); align-items: start; max-width: 52rem; margin-inline: auto; }
+.hello__grid .hello__stage { height: auto; padding-top: 0; }
+.hello__grid .hello__me { width: 100%; margin: 0; }
+.hello__grid .label--a { position: static; display: inline-block; margin-top: var(--space-sm); transform: rotate(-3deg); }
+.hello__grid .tlayer { display: none; }
+@media (max-width: 900px) { .hello__grid { grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-lg); } }
+@media (max-width: 640px) { .hello__grid { grid-template-columns: minmax(0, 1fr); } .hello__grid .hello__stage { width: 7rem; } .hello__grid .hello__me { width: 100%; } }
+.hello__grid .label--a { white-space: nowrap; }
+@media (max-width: 640px) { .hello__grid { row-gap: var(--space-lg); } }

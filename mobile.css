@@ -79,3 +79,4 @@
 
 /* About (Mel, 20 Dec): one photo only, half size */
 @media (max-width: 640px) { .hello__grid .hello__stage { height: auto; padding-top: var(--space-xl); } .hello__grid .hello__me { width: 32%; } .hello__grid .label--a { top: 0; } }
+@media (max-width: 640px) { .hello__grid .hello__stage { width: 7rem; padding-top: 0; } .hello__grid .hello__me { width: 100%; } .hello__grid .label--a { position: static; top: auto; } }
