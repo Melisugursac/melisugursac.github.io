@@ -121,12 +121,12 @@
     /* ---------- Case pages ---------- */
     const caseHero = $('.case__hero');
     if (caseHero) {
-      gsap.from('.case__lens', { y: 16, opacity: 0, duration: 0.8, ease });
+      gsap.from('.case__meta', { y: 12, opacity: 0, duration: 0.8, ease });
       rise($('.case__hero h1'), { now: true, delay: 0.1 });
-      gsap.from(['.case__lead', '.case__proves'], { y: 20, opacity: 0, duration: 1, ease, stagger: 0.1, delay: 0.4 });
-      // The cover grows to full width as you scroll
-      const cover = $('.case__cover .slot, .case__cover img');
-      if (cover) gsap.fromTo(cover, { scale: 0.72 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.case__cover', start: 'top 95%', end: 'top 25%', scrub: 0.5 } });
+      gsap.from('.case__lead', { y: 20, opacity: 0, duration: 1, ease, stagger: 0.1, delay: 0.4 });
+      // The cover drifts slowly as the page scrolls away from it
+      const cover = $('.case__cover img');
+      if (cover) gsap.fromTo(cover, { yPercent: 0, scale: 1.06 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.case__cover', start: 'top top', end: 'bottom top', scrub: 0.5 } });
       $$('.case__body .part > h2').forEach((h) => rise(h));
       // Other images: uncovered from the bottom while they settle from a slight zoom
       $$('.case__body .part--fig').forEach((f) => {
