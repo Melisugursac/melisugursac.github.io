@@ -22,7 +22,10 @@
         ['--t', '--r', '--b', '--l'].forEach((k, j) => frame.style.setProperty(k, (from[i][j] * (1 - e)).toFixed(2) + '%'));
         frame.style.setProperty('--py', (-6 * p).toFixed(2) + '%');
         frame.style.setProperty('--sc', (1.12 - 0.06 * e).toFixed(3));
-        stick.style.setProperty('--tx', (e * 4).toFixed(2) + 'vw');
+        const [ft, fr2, fb, fl] = from[i].map((v) => v * (1 - e));
+        stick.style.setProperty('--cx', ((fl + 100 - fr2) / 2).toFixed(2) + '%');
+        stick.style.setProperty('--cy', ((ft + 100 - fb) / 2).toFixed(2) + '%');
+        stick.style.setProperty('--ts', (1 + e * 0.9).toFixed(3));
         stick.style.setProperty('--co', clamp((p - 0.62) / 0.16, 0, 1).toFixed(3));
       });
     };
