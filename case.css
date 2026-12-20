@@ -125,3 +125,7 @@ body.is-case { position: relative; background: var(--color-white); background-im
 @media (max-width: 640px) { .in-pair { grid-template-columns: 1fr; } .in-fig--screen img { max-height: 70vh; } }
 /* Covers that should show the top of their picture (Indaco) */
 .is-case .case__cover--top img { object-position: center 44%; transform-origin: center top; }
+/* Coffeehouse cover: a wide picture shown whole on its own cream, under the menu */
+.is-case .case__cover--ch:has(img) { background: #f7f5f0; padding-top: 72px; }
+.is-case .case__cover--ch img { object-fit: contain; }
+.is-case .case__cover--ch:has(img)::after { background: linear-gradient(to bottom, oklch(18% 0 0 / 0.55) 0, oklch(18% 0 0 / 0) 72px); }
