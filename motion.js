@@ -92,8 +92,6 @@
       gsap.set(st, { '--tl': 0 });
       const tl = gsap.timeline({ scrollTrigger: { trigger: st, start: 'top 80%', end: 'center 45%', scrub: 0.7 } });
       tl.fromTo('#me', { clipPath: 'inset(100% -15% -15% -15%)' }, { clipPath: 'inset(-15% -15% -15% -15%)', ease: 'power2.out', duration: 1 }, 0)
-        .from('#pol-l', { xPercent: 85, yPercent: 10, rotate: 0, ease: 'power2.out', duration: 1 }, 0.35)
-        .from('#pol-r', { xPercent: -85, yPercent: 10, rotate: 0, ease: 'power2.out', duration: 1 }, 0.35)
         .from('.hello__stage .label', { scale: 0, opacity: 0, ease: 'back.out(2)', duration: 0.35, stagger: 0.12 }, 1.1)
         .to(st, { '--tl': 1, ease: 'none', duration: 0.6 }, 1.25);
 

@@ -76,3 +76,6 @@
   .wordmark { font-size: 1.2rem; }
   .nav, .nav__right { gap: var(--space-sm); }
 }
+
+/* About (Mel, 20 Dec): one photo only, half size */
+@media (max-width: 640px) { .hello__grid .hello__stage { height: auto; padding-top: var(--space-xl); } .hello__grid .hello__me { width: 32%; } .hello__grid .label--a { top: 0; } }

@@ -369,3 +369,9 @@ body { background-color: var(--color-paper); background-image: linear-gradient(v
 .hero:has(.steps) .hero__lead { max-width: 56ch; }
 
 .group__logo { display: inline-block; height: 1.6em; width: auto; margin-right: 0.4em; vertical-align: -0.45em; }
+
+/* About (Mel, 20 Dec): one photo only, the portrait at half its earlier size */
+.hello__grid .hello__stage { height: auto; padding-top: var(--space-xl); }
+.hello__grid .hello__me { position: relative; left: auto; bottom: auto; transform: none; display: block; margin: 0 auto; width: 23%; }
+@media (max-width: 900px) { .hello__grid .hello__stage { height: auto; } }
+@media (max-width: 640px) { .hello__grid .hello__stage { height: auto; } .hello__grid .hello__me { width: 29%; } }
