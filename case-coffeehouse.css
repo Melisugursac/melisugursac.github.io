@@ -35,3 +35,16 @@ h2{font-size:clamp(44px,5.600vw,76px);line-height:1;max-width:17ch;text-wrap:bal
 .end,.leave__page>footer,body>footer{background:#fb8751;color:var(--ink)}
 .end .lead{color:var(--ink)}
 @media (max-width:600px){.build{grid-template-columns:1fr}.build .btn{justify-self:start}}
+/* one header everywhere: a title, one line under it, and the phones on the same left and right edges */
+h2{font-size:clamp(44px,5vw,68px);max-width:none}
+h2+.lead{margin-top:18px;max-width:34em}
+.stats h2{max-width:none}
+@media (min-width:981px){.two .gallery{justify-content:flex-end}.before{margin-right:0}.two{grid-template-columns:1.25fr 1fr}}
+.gallery .item,.ob-row .item{align-items:flex-start;text-align:left}
+@media (min-width:981px){
+  .gallery:has(.item),.ob-row{display:grid;grid-template-columns:repeat(3,300px);justify-content:space-between;gap:0}
+  .gallery .item .phone,.ob-row .phone{width:300px;border-radius:46px;padding:10px}
+  .gallery .item .screen,.ob-row .screen{border-radius:37px}
+  .ob-row .item{max-width:none}
+  .scrolly{grid-template-columns:1fr 300px;margin-top:0}
+}
