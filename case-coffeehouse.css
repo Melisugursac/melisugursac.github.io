@@ -184,3 +184,5 @@ h3,.scrolly .step h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
   .ba>div{grid-column:1/-1}
 }
 @media (min-width:981px){.meta{gap:20px;font-size:14px}.meta dd{white-space:nowrap}}
+@media (max-width:980px){.spec .abc{font-size:22px;overflow-wrap:anywhere}.cols.small{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:380px){.cols.small{grid-template-columns:repeat(3,minmax(0,1fr))}}
