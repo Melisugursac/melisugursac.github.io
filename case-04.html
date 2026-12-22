@@ -4,40 +4,287 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indaco, Melis Uğursaç</title>
-<meta name="description" content="A live shopping app that had forgotten the shopping.">
+<meta name="description" content="Indaco is a live shopping app built around the video. I redesigned it around the shopping. Branding, UX/UI and web design case study, 2021.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Indaco: a live shopping app, redesigned around the shopping">
+<meta property="og:description" content="Branding, UX/UI and web design for a live shopping app. Case study, 2021.">
+<meta property="og:image" content="https://melisugursac.github.io/img/indaco/main.jpg">
+<meta name="theme-color" content="#613dc1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
-<link rel="stylesheet" href="case.css?v=9">
-<link rel="stylesheet" href="mobile.css?v=9">
-<link rel="stylesheet" href="motion.css?v=9">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Nunito+Sans:opsz,wght@6..12,400..800&family=Palanquin+Dark:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case-study.css?v=9">
+<link rel="stylesheet" href="case-indaco.css?v=1">
 <link rel="stylesheet" href="nav.css?v=9">
 <link rel="stylesheet" href="ending.css?v=10">
 <link rel="prefetch" href="index.html">
 <link rel="prefetch" href="home.js?v=10">
+<link rel="prefetch" href="js/vendor/gsap.min.js">
 </head>
-<body class="is-case">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="case__cover case__cover--top" aria-hidden="false"><img src="img/indaco/main.jpg" alt="The Indaco logo, live shopping experience, between two app screens: a profile and an invite-a-friend offer" width="2400" height="1284"></div>
-<header class="top wrap"><a class="top__name" href="./">Melis Uğursaç</a></header>
-<main id="main" class="case" data-ending="indaco">
-  <section class="case__hero container" aria-labelledby="case-title">
-    <p class="case__meta">Live shopping app · 2021</p>
-    <h1 id="case-title">Indaco</h1>
-    <p class="case__lead">A live shopping app that had forgotten the shopping.</p>
-  </section>
-  <article class="case__body">
-    <section class="part"><h2>The brief</h2><p>Indaco is a marketplace app for live stream shopping in Europe, focused on fashion, cosmetics and accessories: sellers present products on video, and people buy while they watch. The redesign was needed because the experience was confusing, people didn’t stick around, and the brand was not consistent. My role: branding, UX and UI, and web design, in March and April 2021.</p></section>
-    <section class="part"><h2>Watching people shop</h2><p>I compared the leading live shopping apps, Whatnot, Popshoplive and Shopshops, and watched people use Indaco. They found only a few products, saw no reason to stay, and one couldn’t find the order he had just placed. Three pain points came out: poor navigation, a lack of a simple and intuitive interface, and a poor shopping experience.</p><figure class="part part--fig shot"><img src="img/indaco/before.jpg" alt="The old Indaco home screen with notes on what was wrong" width="1400" height="871" loading="lazy"><figcaption>Home, before</figcaption></figure></section>
-    <section class="part"><h2>Shopping first</h2><p>All of the app’s leading features were for live streams, not for shopping itself. This app is for shopping, so the shopping experience had to be built first.</p><ul class="pulls"><li>A cohesive interface for familiar and unfamiliar users.</li><li>A minimal UI that keeps the products as the focus.</li><li>A smooth, linear purchase, with little time and budget.</li></ul><p>I plotted every change by priority and effort, and started with the bottom navigation, the product list on videos, filtering and discovery.</p><figure class="part part--fig shot"><img src="img/indaco/sketches.jpg" alt="Pencil wireframe sketches of the Indaco screens" width="1400" height="871" loading="lazy"><figcaption>First sketches</figcaption></figure></section>
-    <section class="part"><h2>The redesign</h2><p>A simple interface with a bottom bar: Home, Store, Cart, Profile. A new Store with four main categories, shown with pictures, for people who want to search. On a live stream, the products being shown sit in a list people can browse while the video keeps playing, and suggested replies with emoji invite them into the chat. I also designed the website.</p><figure class="part--full"><img src="img/indaco/screens.jpg" alt="Indaco screens laid out on a dark blue background: suggestions, store, a live stream with its product list, a seller page and the referral offer" width="2000" height="1785" loading="lazy"></figure><figure class="part part--fig shot"><img src="img/indaco/store.jpg" alt="Indaco Store and Search screens with picture categories" width="1400" height="871" loading="lazy"><figcaption>Store and search</figcaption></figure><figure class="part part--fig shot"><img src="img/indaco/live.jpg" alt="Indaco live stream screens with the product list open over the video" width="1400" height="871" loading="lazy"><figcaption>Live streams and replay</figcaption></figure><p>To bring new people in, members get €3 when a friend they invite makes a purchase. The website sends people to the app.</p><div class="in-pair"><figure class="in-fig in-fig--screen"><img src="img/indaco/referral.jpg" alt="Indaco referral screen: get €3 when your friends buy, with a personal code and an invite button" width="750" height="1458" loading="lazy"><figcaption>Invite a friend</figcaption></figure><figure class="in-fig"><img src="img/indaco/website.jpg" alt="The Indaco website on a laptop: discover a new way of shopping, with app store buttons" width="1800" height="1309" loading="lazy"><figcaption>The website</figcaption></figure></div></section>
-    <section class="part"><h2>My part</h2><dl class="contrib"><div><dt>Defined</dt><dd>The research and the priorities</dd></div><div><dt>Designed</dt><dd>The brand, the app UX and UI, and the website</dd></div><div><dt>Tools</dt><dd>Figma, Miro, Illustrator, Photoshop, WordPress with Elementor</dd></div></dl></section>
-  </article>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar"><a class="back" href="index.html#map">← All work</a><span>Branding · UX/UI · Web design</span></div>
+    <div class="hero-grid">
+      <div>
+        <img class="brand" src="img/indaco/logo-white.webp" width="1081" height="283" alt="Indaco, live shopping experience">
+        <h1>Shopping comes first.</h1>
+        <p class="lead">Indaco is a marketplace app for live shopping: sellers show fashion, cosmetics and accessories on video, and people buy while they watch.</p>
+        <dl class="meta">
+          <div><dt>Year</dt><dd>2021</dd></div>
+          <div><dt>Duration</dt><dd>March to April</dd></div>
+          <div><dt>My role</dt><dd>Branding, UX/UI,<br>web design</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Miro, Illustrator,<br>Photoshop, WordPress</dd></div>
+        </dl>
+      </div>
+      <div class="hero-phones" aria-hidden="true">
+        <div class="phone p1" data-par="0.06"><div class="screen"><img src="img/work/indaco-store.webp" alt=""></div></div>
+        <div class="phone p2" data-par="-0.04"><div class="screen"><img src="img/work/indaco-home.webp" alt=""></div></div>
+        <div class="phone p3" data-par="0.1"><div class="screen"><img src="img/indaco/app-products.webp" alt=""></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" data-ending="indaco">
+
+<!-- ================= BRIEF ================= -->
+<section id="brief">
+  <div class="wrap two">
+    <div class="rv">
+      <p class="eyebrow">The brief</p>
+      <h2>An app made by developers, without any designer.</h2>
+    </div>
+    <div class="rv d1">
+      <p class="pullquote">The experience was confusing, people didn’t stick around, and the brand was not consistent.</p>
+      <p class="lead" style="font-size:18px">I joined Indaco as its first designer. It was a startup with limited funding, so there was no chance to run usability tests on the new design. The goal was to find intuitive solutions and a consistent brand with minimum time and budget, which meant choosing carefully what to change.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE OLD APP ================= -->
+<section class="stats" id="before">
+  <div class="wrap">
+    <p class="eyebrow rv">The app I found</p>
+    <h2 class="rv d1" style="max-width:20ch">Everything was built around the video. Nothing around the shopping.</h2>
+    <p class="lead rv d2">I watched people use the app. They found only a few products, so they saw no reason to stay. Then I went through it screen by screen.</p>
+    <div class="old">
+      <figure class="home rv"><img src="img/indaco/old-home.webp" width="600" height="1763" alt="The old Home: a purple block with a live video, a row of round brand logos and a few products" loading="lazy"><i class="pin-n" style="left:47%;top:27%" aria-hidden="true">1</i><i class="pin-n" style="left:92%;top:60%" aria-hidden="true">2</i><i class="pin-n" style="left:47%;top:88%" aria-hidden="true">3</i><figcaption>Home</figcaption></figure>
+      <ol class="rv d1">
+        <li><b aria-hidden="true">1</b>Little information about the live, and an app that seems more focused on videos than on the whole shopping experience.</li>
+        <li><b aria-hidden="true">2</b>The brands look like Instagram stories, which misleads people. They also sit higher than they should.</li>
+        <li><b aria-hidden="true">3</b>A sideways scroll with a few new products. No categories, and nothing chosen for you.</li>
+      </ol>
+      <div class="rv d2">
+        <figure><img src="img/indaco/old-search.webp" width="600" height="1055" alt="The old Search, open on the Video tab, with a small Chiudi link to close it" loading="lazy"><i class="pin-n" style="left:78%;top:8%" aria-hidden="true">4</i><i class="pin-n" style="left:36%;top:18%" aria-hidden="true">5</i><figcaption>Search</figcaption></figure>
+        <ol start="4">
+          <li><b aria-hidden="true">4</b>The only way out is a small “Chiudi” (close) link.</li>
+          <li><b aria-hidden="true">5</b>Search opens on videos. It should have been on the products.</li>
+        </ol>
+      </div>
+      <div class="rv d3">
+        <figure><img src="img/indaco/old-live.webp" width="600" height="1071" alt="The old live stream: white titles over the video and a column of small icons" loading="lazy"><i class="pin-n" style="left:73%;top:13%" aria-hidden="true">6</i><i class="pin-n" style="left:73%;top:83%" aria-hidden="true">7</i><figcaption>Live</figcaption></figure>
+        <ol start="6">
+          <li><b aria-hidden="true">6</b>Titles are difficult to read when the video behind them is light.</li>
+          <li><b aria-hidden="true">7</b>The icon for the products is hard to notice, and looks like the logo of the app.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="cards3">
+      <div class="card rv"><h3>Poor navigation</h3><p>There is no menu, and moving between the screens is not seamless.</p></div>
+      <div class="card rv d1"><h3>No simple interface</h3><p>The colours are very intense for the eyes, and the elements change from screen to screen.</p></div>
+      <div class="card rv d2"><h3>Poor shopping</h3><p>Home has live streams and a few product categories, and nothing more to help you shop.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRIORITIES ================= -->
+<section id="priorities">
+  <div class="wrap">
+    <p class="eyebrow rv">Choosing what to change</p>
+    <h2 class="rv d1" style="max-width:18ch">Little time, so the order mattered most.</h2>
+    <p class="lead rv d2">I plotted every possible change by priority and effort, to see what was crucial and what could wait.</p>
+    <div class="matrix rv">
+      <span></span><span class="ax x">Low effort</span><span class="ax x">High effort</span>
+      <span class="ax y">High priority</span>
+      <div class="quad first"><h3>First</h3><ul><li>Navigation bar</li><li>Product list on videos</li><li>Discover</li></ul></div>
+      <div class="quad"><h3>Next</h3><ul><li>Advanced filters</li><li>Moving between lives with a gesture</li></ul></div>
+      <span class="ax y">Low priority</span>
+      <div class="quad later"><h3>Small extras</h3><ul><li>Favourites</li><li>Push notifications</li></ul></div>
+      <div class="quad later"><h3>Later</h3><ul><li>Ratings</li><li>Reviews</li><li>Messages</li><li>The sellers’ side</li></ul></div>
+    </div>
+    <p class="pullquote rv">This app is for shopping. So first we need to build the shopping experience, which is lost at the moment.</p>
+  </div>
+</section>
+
+<!-- ================= HOW PEOPLE LOOK FOR THINGS ================= -->
+<section id="needs" style="background:#fff">
+  <div class="wrap">
+    <p class="eyebrow rv">What a shop needs</p>
+    <h2 class="rv d1" style="max-width:18ch">Four ways to look for something.</h2>
+    <p class="lead rv d2">People don’t all shop in the same way. I grouped what they need from the app into four, and each one asks for a different feature.</p>
+    <div class="findings">
+      <div class="finding rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><p>Something I already know</p><small>Search that suggests as you type.</small></div>
+      <div class="finding rv d1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><p>Looking for inspiration</p><small>Suggested products.</small></div>
+      <div class="finding rv d2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><p>Extensive research</p><small>Advanced filters.</small></div>
+      <div class="finding rv d3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5"/><path d="M4 10h10a5 5 0 0 1 0 10h-3"/></svg><p>Finding it again</p><small>History and favourites.</small></div>
+    </div>
+    <div class="table-wrap rv">
+      <table>
+        <caption class="sr-only">Comparison of three live shopping apps</caption>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Whatnot</th><th scope="col">Popshoplive</th><th scope="col">Shopshops</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Saved products or favourites</th><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot n" aria-label="No"></i></td><td><i class="dot y" aria-label="Yes"></i></td></tr>
+          <tr><th scope="row">Discover screen</th><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot n" aria-label="No"></i></td><td><i class="dot n" aria-label="No"></i></td></tr>
+          <tr><th scope="row">Search categories</th><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot n" aria-label="No"></i></td><td><i class="dot y" aria-label="Yes"></i></td></tr>
+          <tr><th scope="row">Simple UI</th><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot n" aria-label="No"></i></td></tr>
+          <tr><th scope="row">Live product list</th><td><i class="dot n" aria-label="No"></i></td><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot y" aria-label="Yes"></i></td></tr>
+        </tbody>
+      </table>
+      <div class="legend"><span><i class="dot y"></i> Yes</span><span><i class="dot n"></i> No</span></div>
+    </div>
+    <p class="insight rv"><span><strong>Gap:</strong> none of the three leading live shopping apps had all five.</span></p>
+  </div>
+</section>
+
+<!-- ================= SKETCHES + STRUCTURE ================= -->
+<section id="structure">
+  <div class="wrap">
+    <p class="eyebrow rv">From paper to structure</p>
+    <h2 class="rv d1">One bottom bar, four places.</h2>
+    <p class="lead rv d2">The first sketches already hold the main decisions: a bar at the bottom, the products of a live under its video, and a bag that opens them while you watch.</p>
+    <div class="wf">
+      <figure class="rv"><img src="img/indaco/sketches.webp" width="2200" height="850" alt="Pencil sketches of Home, Live, the products on a live and Profile, with handwritten notes such as Follow button, Swipe and Products on the video" loading="lazy"><figcaption>Home, Live, products on the video and Profile.</figcaption></figure>
+    </div>
+    <div class="ia rv" style="margin-top:24px" role="img" aria-label="Structure of the app: login and register lead to Home. The bottom bar has Home, Store, Cart and Profile. A live and a product can be opened from Home and from the Store.">
+      <div class="ia-inner">
+        <div class="ia-row"><div class="node"><b>Login</b><small>or register</small></div></div>
+        <div class="ia-arrow"></div>
+        <div class="ia-row"><div class="node key"><b>Home</b><small>Lives · Products · Favourites</small></div><div class="node key"><b>Store</b><small>Search · Suggested products · Lives</small></div><div class="node key"><b>Cart</b><small>Products · Checkout</small></div><div class="node key"><b>Profile</b><small>My orders · Sell · Invite &amp; earn</small></div></div>
+        <div class="ia-arrow"></div>
+        <div class="ia-row"><div class="node hl"><b>Live</b><small>Chat · Products on the video</small></div><div class="node hl"><b>Product</b><small>Photos · Shop</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE REDESIGN ================= -->
+<section class="flow" id="flow">
+  <div class="wrap">
+    <p class="eyebrow rv">The redesign</p>
+    <h2 class="rv d1" style="max-width:18ch">Every screen answers something that was broken.</h2>
+    <p class="lead rv d2">A simple, clean interface that keeps the products as the focus.</p>
+    <div class="scrolly">
+      <div class="steps">
+        <div class="step" data-i="0"><span class="k">Home</span><h3>The next live and its products, together.</h3><p>Home opens on the live streams, with the products of each one right under the video. People can follow a shop and know when it goes live.</p><span class="chip">A bottom bar: Home, Store, Cart, Profile</span></div>
+        <div class="step" data-i="1"><span class="k">Store</span><h3>A new screen, only for the products.</h3><p>The Store is for people who want to look around without a video. Four main categories at the top, then new products, brands and lives.</p><span class="chip">Answers “there is no categorisation”</span></div>
+        <div class="step" data-i="2"><span class="k">Search</span><h3>Categories you can see.</h3><p>Pictures make the categories more interactive and create a desire to try more of them. Results are products, not videos. The same tiles can hold a theme later, like Halloween.</p><span class="chip">Answers “search is focused on videos”</span></div>
+        <div class="step" data-i="3"><span class="k">Live</span><h3>Easy to join, easy to leave.</h3><p>A clear close button, a shop you can follow from the video, and suggested replies with emoji to encourage people to join the chat.</p><span class="chip">Answers “the only way out is Chiudi”</span></div>
+        <div class="step" data-i="4"><span class="k">Products on the video</span><h3>Shop without leaving the live.</h3><p>The bag opens the products shown in the stream. People can browse them and keep watching at the same time.</p><span class="chip">Answers “the icon looks like the logo”</span></div>
+        <div class="step" data-i="5"><span class="k">Profile</span><h3>Your orders, one tap away.</h3><p>One of the people I observed couldn’t find the order he had just placed. Now “My orders” is the first thing in the Profile.</p><span class="chip">Answers “where is my order?”</span></div>
+      </div>
+      <div class="sticky" aria-hidden="true">
+        <div class="phone"><div class="screen" id="flowScreen">
+          <img class="on" src="img/work/indaco-home.webp" alt="">
+          <img src="img/indaco/app-store.webp" alt="" loading="lazy">
+          <img src="img/indaco/app-category.webp" alt="" loading="lazy">
+          <img src="img/indaco/app-live.webp" alt="" loading="lazy">
+          <img src="img/indaco/app-products.webp" alt="" loading="lazy">
+          <img src="img/indaco/app-profile.webp" alt="" loading="lazy">
+        </div></div>
+        <div class="progress" id="flowDots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="demo-grid" style="margin-top:48px">
+      <div class="demo rv" data-live>
+        <span class="label">Interaction · Products on the video</span>
+        <div class="stage"><div class="phone"><div class="screen"><div class="live" id="liveBag">
+          <img src="img/indaco/app-base.webp" alt="A live stream on Indaco" loading="lazy">
+          <img class="chips hides" src="img/indaco/app-chips.webp" alt="" loading="lazy">
+          <img class="panel" src="img/indaco/app-panel.webp" alt="" loading="lazy">
+          <button class="tap-bag" data-toggle aria-expanded="false" aria-label="Products in this live"></button>
+        </div></div></div></div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn sm" data-toggle data-open="Open the bag" data-close="Close the bag" aria-expanded="false">Open the bag</button><p class="note">The video keeps playing above the products.</p></div>
+      </div>
+      <div class="demo rv d1" data-live>
+        <span class="label">Interaction · Changing live</span>
+        <div class="stage"><div class="phone"><div class="screen"><div class="live">
+          <img src="img/indaco/app-base.webp" alt="A live stream on Indaco" loading="lazy">
+          <img class="chips" src="img/indaco/app-chips.webp" alt="" loading="lazy">
+          <img class="drawer" src="img/indaco/app-drawer.webp" alt="" loading="lazy">
+          <button class="tap-tab" data-toggle aria-expanded="false" aria-label="Other lives"></button>
+        </div></div></div></div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn sm" data-toggle data-open="Pull the handle" data-close="Push it back" aria-expanded="false">Pull the handle</button><p class="note">Other lives and replays, without going back to Home.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INVITE ================= -->
+<section class="invite" id="invite">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <p class="eyebrow rv">Invite a friend</p>
+      <h2 class="rv d1">€3 when your friend buys.</h2>
+      <p class="lead rv d2">The Profile holds your balance and an invitation to share. When a friend makes a purchase, you get €3. I gave it an illustration and a code that is easy to copy.</p>
+    </div>
+    <div class="gallery">
+      <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/indaco/app-profile.webp" alt="Profile with the balance, an Invite a friend button, My orders and Sell on Indaco" loading="lazy"></div></div><span>Profile</span></div>
+      <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/work/indaco-invite.webp" alt="Get 3 euros when your friends buy, with a personal code" loading="lazy"></div></div><span>Invitation</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BRAND ================= -->
+<section id="brand" style="background:#fff">
+  <div class="wrap">
+    <p class="eyebrow rv">Brand</p>
+    <h2 class="rv d1" style="max-width:18ch">One brand, in the app and on the website.</h2>
+    <p class="lead rv d2">The old purple was very intense. The new palette is softer, goes from a dark violet to a light blue, and leaves most of the screen white for the products.</p>
+    <div class="ds">
+      <div class="panel panel--logo rv"><img src="img/indaco/logo.webp" width="1081" height="283" alt="The Indaco logo: a winking smile and the name" loading="lazy"></div>
+      <div class="panel panel--art rv d1"><img src="img/indaco/illustration.webp" width="1000" height="808" alt="Illustration of a woman on a sofa watching a seller show a dress on a very large phone" loading="lazy"></div>
+      <div class="panel rv">
+        <span class="label">Colour</span>
+        <div class="swatches five">
+          <div class="sw" style="background:#291435;color:#fff">#291435</div>
+          <div class="sw" style="background:#4a2681;color:#fff">#4A2681</div>
+          <div class="sw" style="background:#613dc1;color:#fff">#613DC1</div>
+          <div class="sw" style="background:#8186c0;color:#291435">#8186C0</div>
+          <div class="sw" style="background:#9bd6f4;color:#291435">#9BD6F4</div>
+        </div>
+        <div class="comp-row" style="margin-top:28px"><span class="btn">Invita un amico</span><span class="btn sec">Contattaci</span><span class="btn sm">Segui</span></div>
+      </div>
+      <div class="panel rv d1">
+        <span class="label">Type · Palanquin Dark and Nunito Sans</span>
+        <div class="typescale" style="margin-top:12px">
+          <div><span class="type-h" style="font-size:40px;font-weight:500;letter-spacing:-.02em">Collezione Primavera</span></div>
+          <div><span class="type-h" style="font-size:22px">Suggeriti per te</span><small>Headings</small></div>
+          <div><span style="font-size:17px">Scarpa con tacco</span><small>Body</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="site">
+      <figure class="rv"><img src="img/indaco/website.jpg" width="1800" height="1309" alt="The Indaco website on a laptop: discover the new way of shopping, with the app store buttons" loading="lazy"></figure>
+      <figure class="rv d1"><img src="img/indaco/website-page.webp" width="697" height="1829" alt="The whole page of the Indaco website" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAKEAWAYS ================= -->
+<section class="end" id="takeaways">
+  <div class="wrap">
+    <p class="eyebrow rv">Takeaways</p>
+    <h2 class="rv d1" style="max-width:20ch">Budget, time and feasibility are part of the design.</h2>
+    <p class="lead rv d2">Working on Indaco was incredibly rewarding. Working in a startup made me push my boundaries to be more versatile, creative and flexible. I would have continued with iterations, usability and validation testing, to take it to another level.</p>
+    <div style="margin-top:56px" class="rv d3"><img src="img/indaco/logo-white.webp" width="1081" height="283" alt="Indaco" style="width:240px;height:auto;margin:auto" loading="lazy"></div>
+  </div>
+</section>
 </main>
-<footer class="foot container">
-  <p class="foot__credit">Melis Uğursaç, product designer. <a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></p>
-</footer>
+<footer>Thank you for your time.</footer>
 
 <nav class="dock" aria-label="Site">
   <div class="dock__float">
@@ -51,13 +298,9 @@
   </ul>
   </div>
 </nav>
-<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
 <script src="nav.js?v=9"></script>
 <script src="ending.js?v=10"></script>
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/vendor/SplitText.min.js"></script>
-<script src="js/vendor/lenis.min.js"></script>
-<script src="motion.js?v=9"></script>
+<script src="case-study.js?v=11"></script>
+<script src="indaco.js?v=1"></script>
 </body>
 </html>

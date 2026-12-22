@@ -1,0 +1,108 @@
+/* Indaco on the case study page: its own purples, Palanquin Dark headlines and Nunito Sans text. */
+:root{--ink:#291435;--ink-2:#5c5268;--line:#e6e2ee;--paper:#f6f4fb;--coral:#613dc1;--mint:#8186c0;--action:#613dc1;--mint-soft:#ece7fa;--sun:#9bd6f4;--font:'Nunito Sans',system-ui,sans-serif;--head:'Palanquin Dark',var(--font);
+  --shadow:0 2px 6px rgba(41,20,53,.06),0 18px 40px rgba(41,20,53,.12)}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.015em}
+h2,.hero h1,.scrolly .step h3{font-weight:600}
+h3{font-weight:500}
+.hero::before{background:linear-gradient(160deg,#8186c0,#6f52c6 70%)}
+.hero .brand{display:block;width:min(100%,330px);height:auto}
+.hero h1{max-width:11ch}
+.btn{box-shadow:0 8px 20px rgba(97,61,193,.28)}
+.scrolly .step .chip,.insight{color:#4a2681}
+.dot.y{background:var(--action)}
+.wrap>.pullquote{max-width:32em;margin-top:56px}
+
+/* the old app, with what was wrong marked on it */
+.stats .eyebrow{color:var(--sun)}
+.stats .lead{color:rgba(255,255,255,.8)}
+.old{display:grid;grid-template-columns:250px minmax(0,1fr) 250px 250px;gap:0 28px;margin-top:64px;align-items:start}
+.old figure{position:relative;margin:0}
+.old figure img{width:100%;height:auto;border-radius:18px}
+.old figcaption{margin-top:14px;font-weight:700;font-size:15px}
+.old ol{list-style:none;margin:0;padding:0;display:grid;gap:24px;font-size:16px;line-height:1.5;color:rgba(255,255,255,.82)}
+.old li{position:relative;padding-left:40px}
+.old div ol{margin-top:28px}
+.pin-n{font-style:normal}
+.pin-n,.old li b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);color:var(--ink);font-size:14px;font-weight:800;line-height:1}
+.old li b{position:absolute;left:0;top:-2px}
+.pin-n{position:absolute;translate:-50% -50%;box-shadow:0 0 0 4px rgba(41,20,53,.45)}
+.stats .cards3{margin-top:72px}
+.stats .card{background:rgba(255,255,255,.08);box-shadow:none}
+.stats .card p{color:rgba(255,255,255,.8)}
+.stats .card .num{background:var(--sun);color:var(--ink)}
+
+/* effort against priority */
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:16px;margin-top:56px}
+.matrix .ax{font-size:13px;font-weight:700;color:var(--ink-2)}
+.matrix .ax.x{text-align:center}
+.matrix .ax.y{writing-mode:vertical-rl;rotate:180deg;text-align:center}
+.quad{background:#fff;border-radius:var(--r-m);box-shadow:var(--shadow);padding:28px;min-height:210px}
+.quad ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0}
+.quad li{padding:8px 16px;border-radius:999px;background:var(--mint-soft);font-size:16px;font-weight:600}
+.quad.first{background:var(--action);color:#fff}
+.quad.first li{background:#fff;color:#4a2681}
+.quad.later{background:none;box-shadow:inset 0 0 0 1.5px #d6cfe6}
+.quad.later li{background:none;box-shadow:inset 0 0 0 1.5px #d6cfe6}
+
+.finding svg{width:32px;height:32px;margin-bottom:14px;color:var(--action);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* the live stream you can open */
+.demo .phone{width:280px;border-radius:44px}
+.live{position:absolute;inset:0}
+.live .panel,.live .chips,.live .drawer{transition:transform .6s var(--ease),opacity .4s}
+.live .panel{transform:translateY(10%);opacity:0}
+.open .live .panel{transform:none;opacity:1}
+.open .live .chips.hides{opacity:0}
+.live .drawer{transform:translateX(-42.6%)}
+.open .live .drawer{transform:none}
+.live button{position:absolute;border:0;padding:0;background:none;cursor:pointer;border-radius:50%}
+.live .tap-bag{left:2.5%;bottom:2.4%;width:14%;aspect-ratio:1}
+.live .tap-bag::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px #fff;animation:ring 1.8s var(--ease) infinite}
+.open .live .tap-bag::after{content:none}
+@keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.live .tap-tab{left:0;top:46%;width:14%;height:17%;border-radius:0 12px 12px 0;transition:translate .6s var(--ease)}
+.open .live .tap-tab{left:38%}
+
+.invite .gallery{margin-top:0;flex-wrap:nowrap}
+.invite .phone.sm{width:236px;border-radius:38px}.invite .phone.sm .screen{border-radius:31px}
+.swatches.five{grid-template-columns:repeat(5,1fr)}
+.wf img{height:auto}
+.panel--art{padding:24px!important;display:grid;place-items:center}
+.panel--art img{width:min(100%,400px);height:auto}
+.panel--logo{display:grid;place-items:center}
+.panel--logo img{width:min(78%,360px);height:auto}
+.label{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.type-h{font-family:var(--head)}
+.site{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:56px}
+.site figure{margin:0;border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow);background:#fff;min-width:0}
+.site img{width:100%;height:100%;object-fit:cover;object-position:top}
+.site figure{aspect-ratio:auto;height:540px}
+.site figure:first-child img{object-position:50% 30%}
+
+@media (max-width:1100px){
+  .old{grid-template-columns:1fr 1fr;gap:28px 24px}
+  .old .home+ol{align-self:center}
+}
+@media (max-width:980px){
+  .invite .gallery{margin-top:8px}
+  .site{grid-template-columns:1fr}
+  .site figure{height:auto;max-height:560px}
+}
+@media (max-width:600px){
+  .wf figure{overflow-x:auto}
+  .wf img{width:820px;max-width:none}
+  .old{gap:24px 16px;margin-top:44px}
+  .old .home+ol{grid-column:1/3}
+  .old div ol{margin-top:20px;font-size:15px}
+  .old div li{padding:34px 0 0}
+  .old .home{grid-column:1/3;width:min(100%,270px)}
+  .old ol{gap:18px}
+  .pin-n{width:24px;height:24px;font-size:12px;box-shadow:0 0 0 3px rgba(41,20,53,.45)}
+  .matrix{grid-template-columns:1fr;gap:14px;margin-top:40px}
+  .matrix .ax{display:none}
+  .quad{min-height:0;padding:22px}
+  .invite .gallery .phone.sm{width:210px}
+  .swatches.five{grid-template-columns:repeat(5,1fr);gap:8px}
+  .swatches.five .sw{height:110px;writing-mode:vertical-rl;padding:0 0 14px;align-items:center;justify-content:flex-end}
+  .demo .phone{width:min(260px,100%)}
+}
