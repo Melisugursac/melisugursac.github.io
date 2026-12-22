@@ -294,7 +294,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.addEventListener('pointerleave', () => { to.pull = 0; if (!frame) frame = requestAnimationFrame(tick); });
 })();
 
-/* Dock: marks the section on screen */
+/* Dock: marks the section on screen, and grows the pictures near the cursor */
 (() => {
   const links = [...document.querySelectorAll('.dock a')];
   const parts = links.map((a) => document.querySelector(a.hash));
@@ -308,4 +308,22 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
   mark();
+
+  if (!matchMedia('(hover: hover) and (min-width: 821px)').matches) return;
+  const bar = document.querySelector('.dock ul');
+  const REST = 50;
+  const GROW = 52;
+  const STEP = REST + 10;
+  bar.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    // measured against the resting positions, so the row doesn't shake while it widens
+    const box = bar.getBoundingClientRect();
+    const rest = STEP * links.length - 10;
+    const x = ((e.clientX - box.left) / box.width) * (rest + 32) - 16;
+    links.forEach((a, i) => {
+      const far = (x - (i * STEP + REST / 2)) / (STEP * 1.05);
+      a.style.setProperty('--size', `${(REST + GROW * Math.exp(-far * far)).toFixed(1)}px`);
+    });
+  });
+  bar.addEventListener('pointerleave', () => links.forEach((a) => a.style.removeProperty('--size')));
 })();
