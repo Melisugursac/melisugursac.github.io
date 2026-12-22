@@ -120,12 +120,29 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!page.contains('from-case')) return;
   const name = [...page].find((c) => c.startsWith('from-') && c !== 'from-case').slice(5);
   const work = document.querySelector(`[data-project="${name}"]`);
-  if (!work) { page.remove('is-landing'); page.add('is-home'); return; }
+  if (!work) { page.remove('is-landing', 'is-held'); page.add('is-home'); return; }
   const place = () => {
     const r = work.getBoundingClientRect();
     scrollTo({ top: scrollY + r.top - Math.max(24, (innerHeight - r.height) / 2), behavior: 'instant' });
   };
   place();
+  // The scroll that ended the case can still be running, above all on a trackpad. The page stays on the
+  // project, also while fonts and pictures arrive, until that scroll has stopped.
+  const start = performance.now();
+  let wheel = 0;
+  const onWheel = () => { wheel = performance.now(); };
+  const keep = new ResizeObserver(place);
+  const free = () => {
+    const now = performance.now();
+    if (now - start < 3000 && (now - start < 1350 || now - wheel < 180)) { setTimeout(free, 60); return; }
+    keep.disconnect();
+    removeEventListener('wheel', onWheel);
+    page.remove('is-held');
+    place();
+  };
+  addEventListener('wheel', onWheel, { passive: true });
+  keep.observe(document.body);
+  free();
   setTimeout(() => {
     place();
     const to = (work.querySelector('.logo') || work.querySelector('.phones')).getBoundingClientRect();
