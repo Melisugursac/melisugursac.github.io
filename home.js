@@ -1,4 +1,4 @@
-/* Landing page: the hero loop, the grid behind it, and the dock. */
+/* Landing page: the hero loop, the project screens and names, and the dock. */
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Hero loop. idea: the logo in pencil. product: the logo. people: the logo becomes the app, and someone joins. */
@@ -197,101 +197,13 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   run();
 })();
 
-/* Grid: thin lines that lean away from the cursor, fading out at the edges (the fade is a CSS mask). */
+/* Project screens: three phones that fan out the first time you reach them */
 (() => {
-  const hero = document.querySelector('.hero');
-  const canvas = hero.querySelector('.grid');
-  const ctx = canvas.getContext('2d');
-  const CELL = 62;
-  const REACH = 230;
-  let w = 0;
-  let h = 0;
-  let frame = 0;
-  const at = { x: 0, y: 0, pull: 0 };
-  const to = { x: 0, y: 0, pull: 0 };
-  const dice = (a, b) => Math.abs(Math.sin(a * 127.1 + b * 311.7) * 43758.5453) % 1;
-
-  const bend = (x, y) => {
-    const sx = x - ((at.x - w / 2) / w) * 22 * at.pull;
-    const sy = y - ((at.y - h / 2) / h) * 22 * at.pull;
-    const dx = sx - at.x;
-    const dy = sy - at.y;
-    const d = Math.hypot(dx, dy) || 1;
-    if (d > REACH) return [sx, sy];
-    const f = ((1 - d / REACH) ** 2) * (d / REACH) * 95 * at.pull;
-    return [sx + (dx / d) * f, sy + (dy / d) * f];
-  };
-  const line = (x0, y0, x1, y1) => {
-    const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 16);
-    for (let i = 0; i <= n; i += 1) {
-      const p = bend(x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n);
-      if (i) ctx.lineTo(...p); else ctx.moveTo(...p);
-    }
-  };
-  const draw = () => {
-    ctx.clearRect(0, 0, w, h);
-    const cols = Math.ceil(w / 2 / CELL) + 1;
-    const rows = Math.ceil(h / CELL) + 1;
-    ctx.beginPath();
-    for (let c = -cols; c <= cols; c += 1) {
-      const x = w / 2 + c * CELL;
-      line(x, -30, x, h + 30);
-      // some columns and rows are doubled for part of their length
-      if (dice(c, 3) > 0.55) { const y = Math.floor(dice(c, 5) * rows * 0.6) * CELL; line(x + CELL / 2, y, x + CELL / 2, y + CELL * 5); }
-    }
-    for (let r = -1; r <= rows; r += 1) {
-      const y = r * CELL;
-      line(-30, y, w + 30, y);
-      if (dice(r, 9) > 0.5) { const x = w / 2 + Math.floor((dice(r, 11) - 0.5) * cols * 1.4) * CELL; line(x, y + CELL / 2, x + CELL * 6, y + CELL / 2); }
-    }
-    ctx.strokeStyle = 'rgba(193, 30, 55, .2)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.fillStyle = 'rgba(193, 30, 55, .5)';
-    for (let c = -cols; c <= cols; c += 1) {
-      for (let r = 0; r <= rows; r += 1) {
-        if (dice(c, r) < 0.93) continue;
-        const [x, y] = bend(w / 2 + c * CELL, r * CELL);
-        ctx.beginPath();
-        ctx.arc(x, y, 2.6, 0, 7);
-        ctx.fill();
-      }
-    }
-  };
-  const tick = () => {
-    frame = 0;
-    let moving = false;
-    for (const k of ['x', 'y', 'pull']) {
-      const d = to[k] - at[k];
-      at[k] += d * 0.09;
-      if (Math.abs(d) > (k === 'pull' ? 0.004 : 0.3)) moving = true;
-    }
-    draw();
-    if (moving) frame = requestAnimationFrame(tick);
-  };
-  const size = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    w = canvas.clientWidth;
-    h = canvas.clientHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    draw();
-  };
-  new ResizeObserver(size).observe(canvas);
-  if (still || !matchMedia('(hover: hover)').matches) return;
-  const move = (e) => {
-    const box = canvas.getBoundingClientRect();
-    const x = e.clientX - box.left;
-    const y = e.clientY - box.top;
-    const inside = y > 0 && y < box.height && !e.target.closest?.('.dock');
-    if (at.pull < 0.02 && inside) { at.x = x; at.y = y; }
-    if (inside) { to.x = x; to.y = y; }
-    to.pull = inside ? 1 : 0;
-    if (!frame && (inside || at.pull > 0.01)) frame = requestAnimationFrame(tick);
-  };
-  addEventListener('pointermove', move, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { to.pull = 0; if (!frame) frame = requestAnimationFrame(tick); });
+  if (still) return;
+  const seen = new IntersectionObserver((list) => list.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.remove('is-shut'); seen.unobserve(e.target); }
+  }), { threshold: 0.35 });
+  document.querySelectorAll('.phones').forEach((p) => { p.classList.add('is-shut'); seen.observe(p); });
 })();
 
 /* Project names: the one you have scrolled to is selected, like the words in the hero */
