@@ -8,17 +8,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
-<link rel="stylesheet" href="case.css?v=7">
-<link rel="stylesheet" href="mobile.css?v=7">
-<link rel="stylesheet" href="motion.css?v=7">
-<link rel="stylesheet" href="nav.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="case.css?v=9">
+<link rel="stylesheet" href="mobile.css?v=9">
+<link rel="stylesheet" href="motion.css?v=9">
+<link rel="stylesheet" href="nav.css?v=9">
+<link rel="stylesheet" href="ending.css?v=10">
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="home.js?v=10">
 </head>
 <body class="is-case">
 <a class="skip" href="#main">Skip to content</a>
 <div class="case__cover case__cover--ch" aria-hidden="false"><img src="img/coffeehouse-cover.jpg" alt="Coffeehouse: a place to believe in people, beside a creator's page, members and a new-member message" width="2400" height="811"></div>
 <header class="top wrap"><a class="top__name" href="./">Melis Uğursaç</a></header>
-<main id="main" class="case">
+<main id="main" class="case" data-ending="coffeehouse">
   <section class="case__hero container" aria-labelledby="case-title">
     <p class="case__meta">Interface · Coffeehouse</p>
     <h1 id="case-title">How people join and take part</h1>
@@ -41,10 +44,6 @@
     <section class="part"><h2>Publishing, and who sees it</h2><p>Hosts publish public posts, journal posts that people collect one by one, and Series, stories told in entries. Long reads open on their own white page, with the header, the article and the comments together.</p><p><span class="fill">What hosts could publish before, and what the new format is</span></p><p>An editor flexible enough for many kinds of story gets complicated to write in, and every piece also needs a rule for who sees it, without publishing feeling like filling in a form.</p><p><span class="fill">What you explored and chose: the blocks, how content is grouped, where access is set</span></p><p><span class="fill">Shipped, in progress or tested. Honest status is fine</span></p></section>
     <section class="part"><h2>My part</h2><dl class="contrib"><div><dt>Defined</dt><dd>The experience and the levels, with Fede <span class="fill">confirm</span></dd></div><div><dt>Designed</dt><dd>The flows, the structure, the editor and the screens <span class="fill">confirm</span></dd></div><div><dt>Built</dt><dd>The frontend; access rules and storage on the backend by the backend developer <span class="fill">confirm</span></dd></div></dl></section>
   </article>
-  <nav class="case__next container" aria-label="More entries">
-    <a class="next next--prev" href="case-01.html"><span class="next__n">01</span><span class="next__t">Coffeehouse</span></a>
-    <a class="next" href="case-03.html"><span class="next__n">03</span><span class="next__t">From design system to working app</span></a>
-  </nav>
 </main>
 <footer class="foot container">
   <p class="foot__credit">Melis Uğursaç, product designer. <a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></p>
@@ -63,11 +62,12 @@
   </div>
 </nav>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
-<script src="nav.js?v=7"></script>
+<script src="nav.js?v=9"></script>
+<script src="ending.js?v=10"></script>
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/SplitText.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
-<script src="motion.js?v=7"></script>
+<script src="motion.js?v=9"></script>
 </body>
 </html>

@@ -8,17 +8,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
-<link rel="stylesheet" href="case.css?v=7">
-<link rel="stylesheet" href="mobile.css?v=7">
-<link rel="stylesheet" href="motion.css?v=7">
-<link rel="stylesheet" href="nav.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="case.css?v=9">
+<link rel="stylesheet" href="mobile.css?v=9">
+<link rel="stylesheet" href="motion.css?v=9">
+<link rel="stylesheet" href="nav.css?v=9">
+<link rel="stylesheet" href="ending.css?v=10">
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="home.js?v=10">
 </head>
 <body class="is-case">
 <a class="skip" href="#main">Skip to content</a>
 <div class="case__cover case__cover--top" aria-hidden="false"><img src="img/indaco/main.jpg" alt="The Indaco logo, live shopping experience, between two app screens: a profile and an invite-a-friend offer" width="2400" height="1284"></div>
 <header class="top wrap"><a class="top__name" href="./">Melis Uğursaç</a></header>
-<main id="main" class="case">
+<main id="main" class="case" data-ending="indaco">
   <section class="case__hero container" aria-labelledby="case-title">
     <p class="case__meta">Live shopping app · 2021</p>
     <h1 id="case-title">Indaco</h1>
@@ -31,10 +34,6 @@
     <section class="part"><h2>The redesign</h2><p>A simple interface with a bottom bar: Home, Store, Cart, Profile. A new Store with four main categories, shown with pictures, for people who want to search. On a live stream, the products being shown sit in a list people can browse while the video keeps playing, and suggested replies with emoji invite them into the chat. I also designed the website.</p><figure class="part--full"><img src="img/indaco/screens.jpg" alt="Indaco screens laid out on a dark blue background: suggestions, store, a live stream with its product list, a seller page and the referral offer" width="2000" height="1785" loading="lazy"></figure><figure class="part part--fig shot"><img src="img/indaco/store.jpg" alt="Indaco Store and Search screens with picture categories" width="1400" height="871" loading="lazy"><figcaption>Store and search</figcaption></figure><figure class="part part--fig shot"><img src="img/indaco/live.jpg" alt="Indaco live stream screens with the product list open over the video" width="1400" height="871" loading="lazy"><figcaption>Live streams and replay</figcaption></figure><p>To bring new people in, members get €3 when a friend they invite makes a purchase. The website sends people to the app.</p><div class="in-pair"><figure class="in-fig in-fig--screen"><img src="img/indaco/referral.jpg" alt="Indaco referral screen: get €3 when your friends buy, with a personal code and an invite button" width="750" height="1458" loading="lazy"><figcaption>Invite a friend</figcaption></figure><figure class="in-fig"><img src="img/indaco/website.jpg" alt="The Indaco website on a laptop: discover a new way of shopping, with app store buttons" width="1800" height="1309" loading="lazy"><figcaption>The website</figcaption></figure></div></section>
     <section class="part"><h2>My part</h2><dl class="contrib"><div><dt>Defined</dt><dd>The research and the priorities</dd></div><div><dt>Designed</dt><dd>The brand, the app UX and UI, and the website</dd></div><div><dt>Tools</dt><dd>Figma, Miro, Illustrator, Photoshop, WordPress with Elementor</dd></div></dl></section>
   </article>
-  <nav class="case__next container" aria-label="More entries">
-    <a class="next next--prev" href="case-01.html"><span class="next__n">01</span><span class="next__t">Coffeehouse</span></a>
-    <a class="next" href="case-05.html"><span class="next__n">05</span><span class="next__t">Beautyline Tivoli</span></a>
-  </nav>
 </main>
 <footer class="foot container">
   <p class="foot__credit">Melis Uğursaç, product designer. <a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></p>
@@ -53,11 +52,12 @@
   </div>
 </nav>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
-<script src="nav.js?v=7"></script>
+<script src="nav.js?v=9"></script>
+<script src="ending.js?v=10"></script>
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/SplitText.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
-<script src="motion.js?v=7"></script>
+<script src="motion.js?v=9"></script>
 </body>
 </html>

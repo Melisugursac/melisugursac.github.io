@@ -4,110 +4,416 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Useless, Melis Uğursaç</title>
-<meta name="description" content="Useless, a 2020 concept app for swapping things with people nearby: research, branding, UX and UI.">
+<meta name="description" content="Useless is a concept app for swapping and giving away things in your neighbourhood. UX research, branding and UI design case study, 2020.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Useless: a swap app for local communities">
+<meta property="og:description" content="UX research, branding and UI design for a concept app for swapping and giving away things locally. Case study, 2020.">
+<meta property="og:image" content="https://melisugursac.github.io/img/useless/home.webp">
+<meta name="theme-color" content="#E2695A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=7">
-<link rel="stylesheet" href="nav.css?v=7">
-<link rel="stylesheet" href="story.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case-study.css?v=9">
+<link rel="stylesheet" href="nav.css?v=9">
+<link rel="stylesheet" href="ending.css?v=10">
 <link rel="prefetch" href="index.html">
-<link rel="prefetch" href="home.js?v=7">
+<link rel="prefetch" href="home.js?v=10">
 <link rel="prefetch" href="js/vendor/gsap.min.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top top--fixed wrap"><a class="top__name" href="./">Melis Uğursaç</a></header>
 
-<main id="main" class="story story--useless" data-home="#arrive-useless">
-<div class="story__view"><div class="track">
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar"><a class="back" href="index.html#map">← All work</a><span>UX research · Branding · UX/UI</span></div>
+    <div class="hero-grid">
+      <div>
+        <div class="logo white anim" role="img" aria-label="Useless" style="font-size:clamp(64px,8vw,104px)"><span class="l1" aria-hidden="true">use<span class="bar"></span></span><span class="l2" aria-hidden="true">Le<span class="s2">s<span class="sg">s</span></span></span></div>
+        <h1>Find your stuff. Find your people.</h1>
+        <p class="lead">Useless is a concept app for swapping and giving away the things you no longer need, to people who live nearby, and for meeting people who love the same things you do.</p>
+        <dl class="meta">
+          <div><dt>Year</dt><dd>2020</dd></div>
+          <div><dt>Duration</dt><dd>3 months</dd></div>
+          <div><dt>My role</dt><dd>UX research, branding,<br>UX/UI design</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Sketch, Miro,<br>Illustrator, InVision</dd></div>
+        </dl>
+      </div>
+      <div class="hero-phones" aria-hidden="true">
+        <div class="phone p1" data-par="0.06"><div class="screen"><img src="img/useless/interests.webp" alt=""></div></div>
+        <div class="phone p2" data-par="-0.04"><div class="screen"><img src="img/useless/home.webp" alt=""></div></div>
+        <div class="phone p3" data-par="0.1"><div class="screen"><img src="img/useless/events.webp" alt=""></div></div>
+      </div>
+    </div>
+  </div>
+</header>
 
-  <section class="s full s--open">
-    <h1><img src="img/useless/logo.svg" width="540" height="420" alt="Useless"></h1>
-  </section>
+<main id="main" data-ending="useless">
 
-  <section class="s s--say">
-    <h2>Useless is an app for swapping things with people nearby.</h2>
-    <p>Give away what you no longer need, get something you do, and meet people with the same hobbies. The idea came from living in Portugal, around an artistic community that shared and swapped. I did the research, branding, UX and UI in 2020.</p>
-  </section>
+<!-- ================= OVERVIEW ================= -->
+<section id="overview">
+  <div class="wrap two">
+    <div class="rv">
+      <p class="eyebrow">The idea</p>
+      <h2>A community built on swapping, not shopping.</h2>
+    </div>
+    <div class="rv d1">
+      <p class="pullquote">When I lived in Portugal I got to know an artistic, alternative community of people who lived sustainably. Watching how they shared and swapped gave me the idea for Useless.</p>
+      <p class="lead" style="font-size:18px">There are freecycle groups, swap events and flea markets, but very few digital products built only for this. Outside big cities it is nearly impossible to find anything online. Useless is my answer: a social network for local swapping, built around hobbies and interests.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="cards3">
+      <div class="card rv"><div class="num">1</div><h3>Local, trusted swapping</h3><p>A friendly freecycle platform with local groups and communities, and reviews that build trust between strangers.</p></div>
+      <div class="card rv d1"><div class="num">2</div><h3>Social by design</h3><p>Profiles, posts, a feed and notifications, so swapping becomes a way to meet people with the same interests.</p></div>
+      <div class="card rv d2"><div class="num">3</div><h3>A currency of its own</h3><p>Points you earn by giving and spend by taking, plus achievements, so people are motivated to list valuable things too.</p></div>
+    </div>
+  </div>
+</section>
 
-  <section class="s chap">
-    <div><h2>Give, take and find your people.</h2>
-    <p>Three welcome screens introduce the app: list your unwanted things, pick what you’d like to get, and join groups that match your interests.</p></div>
-    <img class="ph" src="img/useless/onb1.webp" width="780" height="1688" alt="Welcome screen: Do you have old unwanted stuff? Don’t throw it away!">
-    <img class="ph" src="img/useless/onb2.webp" width="780" height="1688" alt="Welcome screen: An easy way to get whatever you need for free">
-    <img class="ph" src="img/useless/onb3.webp" width="780" height="1688" alt="Welcome screen: Find or create your network of swappers">
-  </section>
+<!-- ================= STATS ================= -->
+<section class="stats" id="why">
+  <div class="wrap">
+    <p class="eyebrow rv">Why freecycle?</p>
+    <h2 class="rv d1">Most of what we throw away still has a life ahead of it.</h2>
+    <div class="stat-grid">
+      <div class="stat rv"><div class="big"><span data-count="22">0</span>M</div><p>pieces of furniture are thrown away each year in the UK alone. Most of it goes straight to landfill.</p></div>
+      <div class="stat rv d1"><div class="big"><span data-count="51">0</span>%</div><p>of bulky waste could be reused, counting items that only need a small repair. 32% is reusable as it is.</p></div>
+      <div class="stat rv d2"><div class="big">16–24</div><p>Most people this age don’t actually know how to recycle or donate what they no longer need.</p></div>
+    </div>
+    <p class="source rv">Figures gathered during desk research, 2020.</p>
+  </div>
+</section>
 
-  <section class="s chap">
-    <div><h2>It starts with your interests.</h2>
-    <p>The interests you choose shape the content and the groups you see. Home shows what is within a short walk, and how many points you have.</p></div>
-    <img class="ph" src="img/useless/interests.webp" width="780" height="1688" alt="Choose your interests, with Outdoors and Photography selected">
-    <img class="ph" src="img/useless/home.webp" width="780" height="1688" alt="Home, with points, search and items to discover">
-  </section>
+<!-- ================= RESEARCH ================= -->
+<section id="research">
+  <div class="wrap">
+    <p class="eyebrow rv">Research</p>
+    <h2 class="rv d1">Nobody combines sharing things with sharing interests.</h2>
+    <p class="lead rv d2">I compared the places people already go to give things away with Couchsurfing, which proved that strangers will trust each other when a community and reviews stand behind them.</p>
+    <div class="table-wrap rv">
+      <table>
+        <caption class="sr-only">Competitor analysis: networking and sharing features</caption>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Facebook freecycle groups</th><th scope="col">Freecycle website</th><th scope="col">Trash Nothing app</th><th scope="col">Couchsurfing</th></tr></thead>
+        <tbody>
+          <tr><td class="grp" colspan="5">Networking</td></tr>
+          <tr><th scope="row">Common interests</th><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot n" aria-label="No"></i></td><td><i class="dot n" aria-label="No"></i></td><td><i class="dot y" aria-label="Yes"></i></td></tr>
+          <tr><th scope="row">Create a profile</th><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot n" aria-label="No"></i></td><td><i class="dot n" aria-label="No"></i></td><td><i class="dot y" aria-label="Yes"></i></td></tr>
+          <tr><th scope="row">Send a message</th><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot y" aria-label="Yes"></i></td></tr>
+          <tr><td class="grp" colspan="5">Listing an item</td></tr>
+          <tr><th scope="row">Create a post</th><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot p" aria-label="Partly"></i><small>for trips</small></td></tr>
+          <tr><td class="grp" colspan="5">Browsing an item</td></tr>
+          <tr><th scope="row">Browse posts</th><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot n" aria-label="No"></i></td><td><i class="dot n" aria-label="No"></i></td><td><i class="dot p" aria-label="Partly"></i><small>for trips</small></td></tr>
+          <tr><th scope="row">Search for an item</th><td><i class="dot n" aria-label="No"></i></td><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot y" aria-label="Yes"></i></td><td><i class="dot p" aria-label="Partly"></i><small>for trips</small></td></tr>
+          <tr><td class="grp" colspan="5">Building trust</td></tr>
+          <tr><th scope="row">Reviews</th><td><i class="dot n" aria-label="No"></i></td><td><i class="dot n" aria-label="No"></i></td><td><i class="dot n" aria-label="No"></i></td><td><i class="dot y" aria-label="Yes"></i></td></tr>
+        </tbody>
+      </table>
+      <div class="legend"><span><i class="dot y"></i> Yes</span><span><i class="dot p"></i> Partly</span><span><i class="dot n"></i> No</span></div>
+    </div>
+    <p class="insight rv"><strong>Gap:</strong>&nbsp;the freecycle tools have no reviews and no shared interests. Couchsurfing has both, but not for things.</p>
 
-  <section class="s chap">
-    <div><h2>One chat carries the whole swap.</h2>
-    <p>Each item shows the owner’s rating, their past swaps and the pickup area. Offer a swap, agree on a meetup, mark it as swapped and rate it, all in the same chat.</p></div>
-    <img class="ph" src="img/useless/search.webp" width="780" height="1688" alt="Search results with the distance to each item">
-    <img class="ph" src="img/useless/item.webp" width="780" height="1688" alt="A two-person tent, with its owner’s rating and a map">
-    <img class="ph" src="img/useless/meetup.webp" width="780" height="1688" alt="The chat, where Jane suggests a meetup at a café">
-    <img class="ph" src="img/useless/rated.webp" width="780" height="1688" alt="The same chat after the swap, with the rating">
-  </section>
+    <div class="personas">
+      <article class="persona rv">
+        <header><img src="img/useless/persona-james.webp" alt="Portrait of James Collins"><div><h3>James Collins</h3><p class="muted" style="font-size:15px">27 · Marketing graduate · Works remotely</p><div class="tags"><span class="tag">Photography</span><span class="tag">Travelling</span><span class="tag">Collecting</span></div></div></header>
+        <div class="body">
+          <h4>Goals</h4><p>Travels all the time and loves local markets and flea markets, collecting things from every trip.</p>
+          <h4>Frustrations</h4><p>“On my last trip to Portugal I wanted to try kite surfing, but the course and the rented gear cost so much.”</p>
+          <p style="margin-top:10px">“I’m on so many photography sites, but I don’t know anyone in my town who loves photography like me.”</p>
+          <blockquote>“The best way to travel is to live with locals.”</blockquote>
+        </div>
+      </article>
+      <article class="persona rv d1">
+        <header><img src="img/useless/persona-jane.webp" alt="Portrait of Jane Andrews"><div><h3>Jane Andrews</h3><p class="muted" style="font-size:15px">34 · Works at a supermarket · 2 kids</p><div class="tags"><span class="tag">Gardening</span><span class="tag">DIY</span><span class="tag">Decorating</span></div></div></header>
+        <div class="body">
+          <h4>Goals</h4><p>Balances work and two kids, and saves as much as she can for a bigger home one day.</p>
+          <h4>Frustrations</h4><p>“Living in a small house with plenty of stuff and two kids is hard!”</p>
+          <p style="margin-top:10px">“Searching local markets for materials for my hobbies takes so much time.”</p>
+          <blockquote>“No man is really happy or safe without a hobby.”</blockquote>
+        </div>
+      </article>
+    </div>
 
-  <section class="s chap">
-    <div><h2>SwapPoints are public places to meet.</h2>
-    <p>Cafés, campus spots and shops host the swaps, so nobody has to go to a stranger’s home. Nearby shows them on one map, with events and items.</p></div>
-  </section>
+    <div class="journey rv" id="journey">
+      <div class="journey-inner">
+        <p class="label" style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)">Scenario · James needs a tent for a camping trip, and Jane has one she never uses</p>
+        <svg class="curve" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+          <line class="mid" x1="0" y1="75" x2="1200" y2="75"></line>
+          <path class="line" d="M100 108 C 160 108, 220 40, 300 38 S 440 112, 500 112 S 640 30, 700 30 S 840 116, 900 116 S 1040 22, 1100 22"></path>
+          <circle cx="100" cy="108" r="7"></circle><circle cx="300" cy="38" r="7"></circle><circle cx="500" cy="112" r="7"></circle><circle cx="700" cy="30" r="7"></circle><circle cx="900" cy="116" r="7"></circle><circle cx="1100" cy="22" r="7"></circle>
+        </svg>
+        <div class="j-steps">
+          <div class="j-step"><div class="n">01</div><h3>Get the app</h3><p>Download, sign up, build a profile</p></div>
+          <div class="j-step"><div class="n">02</div><h3>Search “tent”</h3><p>Compare listings and camping groups</p></div>
+          <div class="j-step"><div class="n">03</div><h3>Contact the owner</h3><p>Explain why he needs it, check her profile</p></div>
+          <div class="j-step"><div class="n">04</div><h3>Set up a meeting</h3><p>Agree on a date and a place on the map</p></div>
+          <div class="j-step"><div class="n">05</div><h3>Go to the meeting</h3><p>Find the spot and meet the swapper</p></div>
+          <div class="j-step"><div class="n">06</div><h3>Leave a review</h3><p>Rate, share it in “Camping lovers”, add a friend</p></div>
+        </div>
+        <div class="feel" style="margin-top:14px">
+          <p>Setting up an account feels boring</p><p>Happy with what he found</p><p>Stressed: what should he say?</p><p>Happy to get the tent and meet someone new</p><p>Nervous about meeting a stranger</p><p>Satisfied, with new friends and tips</p>
+        </div>
+        <div class="opps">
+          <div class="opp"><span>Opportunity</span>Points for inviting friends and for listing</div>
+          <div class="opp"><span>Opportunity</span>Suggested first messages</div>
+          <div class="opp"><span>Opportunity</span>SwapPoints: local cafés and shops host the meetings</div>
+          <div class="opp"><span>Opportunity</span>Map and meeting place built into the chat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section class="s map">
-    <img class="ph" src="img/useless/events.webp" width="780" height="1688" alt="Nearby, showing events on the map">
-    <img class="ph" src="img/useless/swappoints.webp" width="780" height="1688" alt="Nearby, showing SwapPoints on the map">
-    <img class="ph" src="img/useless/items.webp" width="780" height="1688" alt="Nearby, showing items on the map">
-    <small>Map data © OpenStreetMap contributors, Overture Maps</small>
-  </section>
+<!-- ================= IA + WIREFRAMES ================= -->
+<section id="structure" style="padding-top:40px">
+  <div class="wrap">
+    <p class="eyebrow rv">Structure</p>
+    <h2 class="rv d1">Five places, one bottom bar.</h2>
+    <p class="lead rv d2">After the research I mapped the app around the three things people come to do: give, take and connect. Everything else hangs off those.</p>
+    <div class="ia rv" role="img" aria-label="Information architecture: Login and interest form lead to Home. Home connects to Groups and feed, Create a post, Nearby, Messages and My profile. Search and the product screen hang off Home.">
+      <div class="ia-inner">
+        <div class="ia-row"><div class="node"><b>Login</b><small>E-mail · Password</small></div><div class="node"><b>Interest form</b><small>Hobbies · Interests · Group info</small></div></div>
+        <div class="ia-arrow"></div>
+        <div class="ia-row"><div class="node"><b>Search</b><small>Discover · Product list</small></div><div class="node key"><b>Home</b><small>Discover · Notifications · Points</small></div><div class="node"><b>Product screen</b><small>Description · Map · Owner profile</small></div></div>
+        <div class="ia-arrow"></div>
+        <div class="ia-row"><div class="node hl"><b>Groups &amp; feed</b><small>Groups · Events · Posts</small></div><div class="node hl"><b>Create a post</b><small>Camera · Form</small></div><div class="node hl"><b>Nearby</b><small>Map · Events · SwapPoints</small></div><div class="node hl"><b>Messages</b><small>Chats · Contacts</small></div><div class="node hl"><b>My profile</b><small>Offers · Reviews · Swap history</small></div></div>
+      </div>
+    </div>
+    <div class="wf">
+      <figure class="rv"><img src="img/useless/wire1.webp" alt="Wireframes for interest form, home, nearby and messenger, with hand-drawn notes about notifications, points and events" loading="lazy"><figcaption>Wireframes and sketches. Brainstorming on top of them added notifications, the points scale and events to Nearby.</figcaption></figure>
+      <figure class="rv"><img src="img/useless/wire2.webp" alt="Wireframes for camera, search, item description, profile, notifications and groups" loading="lazy"><figcaption>The rest of the screens, from posting an item to groups.</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-  <section class="s chap">
-    <div><h2>Points keep it fair.</h2>
-    <p>Giving earns points and taking spends them. Levels and badges open up more valuable items, so nobody can only take.</p></div>
-    <img class="ph" src="img/useless/listing.webp" width="780" height="1688" alt="List your item, which earns 100 points">
-    <img class="ph" src="img/useless/badges.webp" width="780" height="1688" alt="Badges, with the Beginner, Silver and Gold Swapper levels">
-  </section>
+<!-- ================= ONBOARDING ================= -->
+<section id="onboarding" style="background:#fff">
+  <div class="wrap">
+    <p class="eyebrow rv">Onboarding</p>
+    <h2 class="rv d1">Three screens, three promises.</h2>
+    <p class="lead rv d2">The welcome screens explain what the app is for in one line each: give away, take for free, and find your people. Then people pick their interests so the feed is about them from the first minute.</p>
+    <div class="ob-row">
+      <div class="item rv"><div class="phone"><div class="screen"><img src="img/useless/onb1.webp" alt="Onboarding: Do you have old unwanted stuff? Don’t throw it away!" loading="lazy"></div></div><p><b>Give.</b> Snap a photo and list it.</p></div>
+      <div class="item rv d1"><div class="phone"><div class="screen"><img src="img/useless/onb2.webp" alt="Onboarding: An easy way to get whatever you need for free" loading="lazy"></div></div><p><b>Take.</b> Get what you need for free.</p></div>
+      <div class="item rv d2"><div class="phone"><div class="screen"><img src="img/useless/onb3.webp" alt="Onboarding: Find or create your network of swappers" loading="lazy"></div></div><p><b>Connect.</b> Join groups that share your interests.</p></div>
+      <div class="item rv d3"><div class="phone"><div class="screen"><img src="img/useless/interests.webp" alt="Choose your interests screen with Outdoors and Photography selected" loading="lazy"></div></div><p><b>Personalise.</b> Pick interests to tune the feed.</p></div>
+    </div>
+    <div class="demo-grid">
+      <div class="demo rv">
+        <span class="label">Interaction · Picking interests</span>
+        <div class="stage"><div class="int-grid" id="intGrid"></div></div>
+        <p class="note" id="intNote" aria-live="polite">Tap a few to try it. 2 selected.</p>
+      </div>
+      <div class="demo rv d1 sheetdemo" id="sheetDemo">
+        <span class="label">Interaction · How swapping works</span>
+        <div class="stage">
+          <div class="phone"><div class="screen">
+            <img src="img/useless/home.webp" alt="Home screen">
+            <div class="scrim"></div>
+            <img class="sheet" src="img/useless/how.webp" alt="Bottom sheet explaining the three steps: find it, meet up, swap and rate">
+          </div></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center"><button class="btn sm" id="sheetBtn" aria-expanded="false">Show the sheet</button><p class="note">First visit to Home: three steps, then “Got it”.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section class="s chap">
-    <div><h2>Groups bring hobbies together.</h2>
-    <p>People share tips, posts and events in groups. Profiles show swaps, references and friends, which helps when the next swap is with someone new.</p></div>
-    <img class="ph" src="img/useless/groups.webp" width="780" height="1688" alt="Your groups and their feed">
-    <img class="ph" src="img/useless/discover.webp" width="780" height="1688" alt="Groups suggested for you">
-    <img class="ph" src="img/useless/profile.webp" width="780" height="1688" alt="A profile with swaps, references and friends">
-  </section>
+<!-- ================= CORE FLOW ================= -->
+<section class="flow" id="flow" style="padding-top:40px">
+  <div class="wrap">
+    <p class="eyebrow rv">The core flow</p>
+    <h2 class="rv d1">From “I need a tent” to “thanks, neighbour” in five steps.</h2>
+    <p class="lead rv d2">Swapping with someone nearby is what makes the app worth opening. So the whole flow, from finding the item to rating the swap, happens in one place: the chat.</p>
+    <div class="scrolly">
+      <div class="steps">
+        <div class="step" data-i="0"><span class="k">Step 1 · Find it</span><h3>Search what’s around you.</h3><p>Quick filters for each interest, and every result shows how far away it is. Everything listed is a short walk away.</p><span class="chip">9 items within a 10-minute walk</span></div>
+        <div class="step" data-i="1"><span class="k">Step 2 · Check it</span><h3>See the item, the owner and where to pick it up.</h3><p>Photos, a short description, the owner’s rating and number of swaps, and a map of the pickup area. Before anyone talks, there is already a reason to trust them.</p><span class="chip">Jane Andrews · ★ 5.0 · 31 swaps</span></div>
+        <div class="step" data-i="2"><span class="k">Step 3 · Offer a swap</span><h3>One tap starts the conversation.</h3><p>“Offer a swap” opens the chat with a first message already written, which takes away the worry of what to say. The owner replies and suggests a SwapPoint.</p><span class="chip">Requested → Meetup set → Swapped</span></div>
+        <div class="step" data-i="3"><span class="k">Step 4 · Meet up</span><h3>Meet at a SwapPoint, not a stranger’s door.</h3><p>SwapPoints are cafés, campus spots and shops that host swaps. Accept the meetup and the place, time and directions stay pinned at the top of the chat.</p><span class="chip">Step Up Café · tomorrow 15:00</span></div>
+        <div class="step" data-i="4"><span class="k">Step 5 · Swap &amp; rate</span><h3>Mark it as swapped and rate each other.</h3><p>Points move from taker to giver, and the rating makes the next swap with this person easier to trust.</p><span class="chip">You rated Jane 5★</span></div>
+      </div>
+      <div class="sticky" aria-hidden="true">
+        <div class="phone"><div class="screen" id="flowScreen">
+          <img class="on" src="img/useless/search.webp" alt="">
+          <img src="img/useless/item.webp" alt="" loading="lazy">
+          <img src="img/useless/meetup.webp" alt="" loading="lazy">
+          <img src="img/useless/agreed.webp" alt="" loading="lazy">
+          <img src="img/useless/rated.webp" alt="" loading="lazy">
+        </div></div>
+        <div class="progress" id="flowDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="demo-grid" style="margin-top:48px">
+      <div class="demo rv">
+        <span class="label">Interaction · Offer a swap</span>
+        <div class="stage">
+          <div class="swapcard">
+            <div class="ph" role="img" aria-label="Photo of a potted plant"></div>
+            <div class="bd"><b>Plant needs a home</b><small>Tania Blain · 0.8 km · 150 pts</small>
+              <button class="btn swap-btn" id="swapBtn"><span class="spin"></span><span class="t">Offer a swap</span></button>
+              <div class="stepper" id="stepper" aria-live="polite"><div>Requested</div><div>Meetup set</div><div>Swapped</div></div>
+            </div>
+          </div>
+        </div>
+        <button class="replay" id="swapReplay" hidden>↺ Replay</button>
+      </div>
+      <div class="demo rv d1">
+        <span class="label">Interaction · Saving an item</span>
+        <div class="stage">
+          <div class="likecard">
+            <div class="ph" role="img" aria-label="Photo of grapefruit halves">
+              <button class="heart" id="heart" aria-pressed="false" aria-label="Save item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+            </div>
+            <div class="bd"><b>Citrus from my garden</b><span class="muted">Michelle Gutierrez · <span id="likes">54</span> likes</span></div>
+          </div>
+        </div>
+        <p class="note">A small reward for a small action: the heart pops and bursts.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section class="s wires">
-    <h2>Wireframes, with notes sketched on top.</h2>
-    <img src="img/useless/wire1.webp" width="1563" height="633" alt="Wireframes of the interest form, home, nearby and messenger, with handwritten notes about notifications, points and events">
-    <img src="img/useless/wire2.webp" width="1729" height="460" alt="Wireframes of the camera, search, item description, profile, notifications and groups">
-  </section>
+<!-- ================= GAMIFICATION ================= -->
+<section id="points">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <p class="eyebrow rv">Gamification</p>
+      <h2 class="rv d1">Give to get. Points keep it fair.</h2>
+      <p class="lead rv d2">People like a challenge, and rewards make it stronger. Useless has its own currency: you earn points by giving and spend them when you take. Achievements unlock new titles and access to more valuable items, so nobody can only take.</p>
+      <div class="gallery" style="justify-content:flex-start;margin-top:40px">
+        <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/useless/badges.webp" alt="Profile badges tab showing swapper levels and achievements" loading="lazy"></div></div><span>Levels &amp; badges</span></div>
+        <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/useless/listing.webp" alt="List your item form with +100 pts on the submit button" loading="lazy"></div></div><span>Listing earns 100 pts</span></div>
+      </div>
+    </div>
+    <div class="demo rv">
+      <span class="label">Interaction · Unlocking Gold</span>
+      <div class="stage" id="pointsStage">
+        <div class="points">
+          <div class="row"><span class="val" id="ptsVal" aria-live="polite">4,500</span><span class="tier" id="tier">Silver Swapper</span></div>
+          <div class="bar"><i id="ptsBar"></i></div>
+          <small class="muted" id="ptsMsg">100 pts to unlock Gold Swapper items</small>
+          <div class="ladder"><div>Beginner<small>0+ pts</small></div><div class="cur" id="lvSilver">Silver<small>1,000+ pts</small></div><div id="lvGold">Gold<small>4,600+ pts</small></div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center"><button class="btn sm" id="ptsBtn">List an item · +100 pts</button><button class="replay" id="ptsReset" hidden>↺ Reset</button></div>
+    </div>
+  </div>
+</section>
 
-  <section class="s chap">
-    <div><h2>Tested with four people, then simplified.</h2>
-    <p>Groups needed to be easier to reach and now have a tab of their own. Notifications and messages were confusing side by side, so notifications moved to a bell on Home. In Nearby, the map now leads and the cards slide sideways.</p></div>
-    <img class="ph" src="img/useless/notifications.webp" width="780" height="1688" alt="Notifications, opened from the bell on Home">
-    <img class="ph" src="img/useless/messages.webp" width="780" height="1688" alt="Messages, in the bottom bar">
-  </section>
+<!-- ================= NEARBY ================= -->
+<section id="nearby" style="background:#fff">
+  <div class="wrap">
+    <p class="eyebrow rv">Nearby</p>
+    <h2 class="rv d1">Everything on one map.</h2>
+    <p class="lead rv d2">Listed items, events and SwapPoints (local cafés, campuses and shops chosen as meeting places) pinned in your area. Usability testing showed the first vertical list wasn’t intuitive, so the map leads and cards slide underneath.</p>
+    <div class="mapbox rv" id="map" style="margin-top:48px">
+      <div class="tabs" role="group" aria-label="Show on map"><button aria-pressed="true" data-set="events">Events</button><button aria-pressed="false" data-set="spots">SwapPoints</button><button aria-pressed="false" data-set="items">Items</button></div>
+      <div id="pins"></div>
+      <div class="mapcard" id="mapcard" aria-live="polite"><b id="mcT"></b><small id="mcS"></small><div><button class="btn sm" id="mcB">Join</button></div></div>
+      <span class="attrib">Map data © OpenStreetMap contributors, Overture Maps</span>
+    </div>
+    <p class="note muted rv" style="margin-top:14px;font-size:15px">Tap a pin. Pins drop in when the map comes into view.</p>
+    <div class="gallery">
+      <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/useless/events.webp" alt="Nearby screen: events near you on a map" loading="lazy"></div></div><span>Events</span></div>
+      <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/useless/swappoints.webp" alt="Nearby screen: SwapPoints near you" loading="lazy"></div></div><span>SwapPoints</span></div>
+      <div class="item rv d2"><div class="phone sm"><div class="screen"><img src="img/useless/items.webp" alt="Nearby screen: items near you" loading="lazy"></div></div><span>Items</span></div>
+    </div>
+  </div>
+</section>
 
-  <section class="s full bands" aria-label="Brand colours">
-    <p style="background:#fcc33e">Yellow</p><p style="background:#e2695a">Coral</p><p style="background:#0c9">Mint</p><p style="background:#2c3239;color:#fff">Ink</p>
-  </section>
+<!-- ================= COMMUNITY ================= -->
+<section id="community">
+  <div class="wrap">
+    <p class="eyebrow rv">Groups, messages &amp; profile</p>
+    <h2 class="rv d1">The social layer that builds trust.</h2>
+    <p class="lead rv d2">Groups let people share how-tos and tricks about their hobbies, create events and meet the people they swap with. Profiles show swaps, references and reviews, so trust grows with every exchange.</p>
+    <div class="gallery">
+      <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/useless/groups.webp" alt="Groups and feed with your groups and posts" loading="lazy"></div></div><span>Groups &amp; feed</span></div>
+      <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/useless/discover.webp" alt="Discover groups suggested for you" loading="lazy"></div></div><span>Discover groups</span></div>
+      <div class="item rv d2"><div class="phone sm"><div class="screen"><img src="img/useless/messages.webp" alt="Messages list with swap status" loading="lazy"></div></div><span>Messages</span></div>
+      <div class="item rv d3"><div class="phone sm"><div class="screen"><img src="img/useless/notifications.webp" alt="Notifications with friend requests" loading="lazy"></div></div><span>Notifications</span></div>
+      <div class="item rv d4"><div class="phone sm"><div class="screen"><img src="img/useless/profile.webp" alt="Profile with swaps, references and friends" loading="lazy"></div></div><span>Profile</span></div>
+    </div>
+  </div>
+</section>
 
-  <section class="s s--end">
-    <img class="ph" src="img/useless/how.webp" width="780" height="1688" alt="How Useless works: find it, meet up, swap and rate">
-    <div><h2>Find your stuff. Find your people.</h2>
-    <p>A concept app from 2020, researched and designed on my own.</p>
-    <p class="s__note">App screens use sample data.</p></div>
-  </section>
+<!-- ================= TESTING ================= -->
+<section id="testing" style="background:#fff">
+  <div class="wrap">
+    <p class="eyebrow rv">Usability testing</p>
+    <h2 class="rv d1">Four people, four lessons.</h2>
+    <p class="lead rv d2">I tested the prototype with four people and asked them to talk through what they were doing. Their feedback shaped the final design.</p>
+    <div class="findings">
+      <div class="finding rv"><span class="q">Finding 1</span><p>Groups and the feed should be easier to reach.</p><small>Groups &amp; feed became its own tab in the bottom bar.</small></div>
+      <div class="finding rv d1"><span class="q">Finding 2</span><p>Notifications and messages together in the bar were confusing.</p><small>Messages stay in the bar; notifications moved to a bell on Home.</small></div>
+      <div class="finding rv d2"><span class="q">Finding 3</span><p>The vertical Nearby list could be more intuitive.</p><small>The map leads, with cards you swipe sideways underneath.</small></div>
+      <div class="finding rv d3"><span class="q">Finding 4</span><p>Make the UI simpler.</p><small>One primary action per screen, fewer colours, labelled tabs.</small></div>
+    </div>
+    <div class="demo rv" style="margin-top:24px;min-height:0">
+      <span class="label">Interaction · Bottom bar</span>
+      <div class="stage" style="padding:40px 20px">
+        <nav class="navdemo" id="navdemo" aria-label="Demo navigation">
+          <span class="ind" id="navInd" aria-hidden="true"></span>
+          <button aria-current="page" data-k="0"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg></span>Home</button>
+          <button data-k="1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M15.5 5.4a3.3 3.3 0 0 1 0 6.3M17.8 14.6c1.7.7 2.8 2.3 3.2 4.9"/></svg></span>Groups</button>
+          <button class="post" tabindex="-1" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6.5v11M6.5 12h11"/></svg></span>Post</button>
+          <button data-k="3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>Nearby</button>
+          <button data-k="4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5a2 2 0 0 1-2 2H9l-4.5 3.5V6a2 2 0 0 1 2-2H18a2 2 0 0 1 2 2z"/></svg></span>Messages</button>
+        </nav>
+      </div>
+      <p class="note">Tap a tab: the pill slides to it. Every tab has a label, and Post stays a dark pill.</p>
+    </div>
+  </div>
+</section>
 
-</div></div>
+<!-- ================= DESIGN SYSTEM ================= -->
+<section id="system">
+  <div class="wrap">
+    <p class="eyebrow rv">UI kit</p>
+    <h2 class="rv d1">A small, friendly system.</h2>
+    <p class="lead rv d2">Four colours, one typeface, pill shapes everywhere. Dark ink for text, coral for warmth, mint for the brand, yellow for points and selected states. Filled buttons use a deeper green so white text stays readable.</p>
+    <div class="ds">
+      <div class="panel rv">
+        <span class="label" style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)">Colour</span>
+        <div class="swatches">
+          <div class="sw" style="background:#2C3239;color:#fff">#2C3239</div>
+          <div class="sw" style="background:#E2695A;color:#fff">#E2695A</div>
+          <div class="sw" style="background:#00CC99;color:#0E2A23">#00CC99</div>
+          <div class="sw" style="background:#FCC33E;color:#2C3239">#FCC33E</div>
+        </div>
+        <div class="comp-row" style="margin-top:28px"><span class="btn">Get started</span><span class="btn sec">Suggest another</span><span class="btn sm">Join</span></div>
+        <div class="comp-row"><span class="chipx on">Events</span><span class="chipx">SwapPoints</span><span class="chipx">Items</span></div>
+      </div>
+      <div class="panel rv d1">
+        <span class="label" style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)">Type · Proxima Nova</span>
+        <div class="typescale" style="margin-top:12px">
+          <div><span style="font-size:40px;font-weight:700;letter-spacing:-.02em">Find your stuff</span><small>40 pt</small></div>
+          <div><span style="font-size:20px">Find your people</span><small>20 pt</small></div>
+          <div><span style="font-size:15px">Snap a photo and list your item</span><small>14 pt</small></div>
+          <div><span style="font-size:13px">Listed 2 weeks ago</span><small>12 pt</small></div>
+        </div>
+        <div class="icons" aria-label="Line icon set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="9.5" r="2.4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.5 3.7-5 7-5s6 1.5 7 5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5L19 7"/></svg></div>
+        <div style="display:flex;gap:18px;align-items:center;margin-top:28px">
+          <div style="width:96px;height:96px;border-radius:24px;background:#2C3239;display:flex;align-items:center;justify-content:center"><div class="logo white" role="img" aria-label="Useless app icon" style="font-size:34px"><span class="l1" aria-hidden="true">use<span class="bar"></span></span><span class="l2" aria-hidden="true">Le<span class="s2">s<span class="sg">s</span></span></span></div></div>
+          <div style="width:96px;height:96px;border-radius:24px;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center"><div class="logo" role="img" aria-label="Useless app icon, light" style="font-size:34px"><span class="l1" aria-hidden="true">use<span class="bar"></span></span><span class="l2" aria-hidden="true">Le<span class="s2">s<span class="sg">s</span></span></span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAKEAWAYS ================= -->
+<section class="end" id="takeaways">
+  <div class="wrap">
+    <p class="eyebrow rv">Takeaways</p>
+    <h2 class="rv d1" style="max-width:20ch">The first concept I created, and the one I feel most attached to.</h2>
+    <p class="lead rv d2">Useless taught me how to research a problem from scratch and grow my design process around it. It was also where I learned prototyping in InVision and building a design system. Some features I imagined didn’t fit the time I had, and I’d love to explore them next: SwapPoint partnerships with local businesses, suggested first messages, and rewards for inviting friends.</p>
+    <div style="margin-top:56px" class="rv d3"><div class="logo white" role="img" aria-label="Useless" style="font-size:56px"><span class="l1" aria-hidden="true">use<span class="bar"></span></span><span class="l2" aria-hidden="true">Le<span class="s2">s<span class="sg">s</span></span></span></div></div>
+  </div>
+</section>
 </main>
+<footer>Thank you for your time.</footer>
 
 <nav class="dock" aria-label="Site">
   <div class="dock__float">
@@ -121,7 +427,9 @@
   </ul>
   </div>
 </nav>
-<script src="nav.js?v=7"></script>
-<script src="story.js?v=7"></script>
+<script src="nav.js?v=9"></script>
+<script src="ending.js?v=10"></script>
+<script src="case-study.js?v=11"></script>
+<script src="useless.js?v=9"></script>
 </body>
 </html>

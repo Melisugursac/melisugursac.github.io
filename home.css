@@ -58,13 +58,9 @@ h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
 .stroke{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 2;opacity:0}
 .painted{opacity:0}
 
-/* The end of the Coffeehouse story hands this icon over: it waits in the middle of the screen, then flies to its place in the hero */
-.exit,.is-landing body::after,.from-useless body::after{--t:min(44vmin,320px);position:fixed;z-index:5;left:50%;top:50%;width:var(--t);height:var(--t);translate:-50% -50%;border-radius:calc(var(--t)*.225);background:#fff;box-shadow:0 0 0 1px rgb(59 58 64/.07),0 calc(var(--t)*.102) calc(var(--t)*.164) calc(var(--t)*-.061) rgb(59 58 64/.42),0 calc(var(--t)*.016) calc(var(--t)*.041) rgb(59 58 64/.1);pointer-events:none}
-.exit::before,.is-landing body::after{background:#fff url(img/coffeehouse/mark.webp) 73.300% 55.200%/94.200% auto no-repeat}
-.is-landing body::after{content:""}
-.from-useless body::after{content:"";background:#fff url(img/useless/logo.svg) 50%/54% auto no-repeat}
-.from-useless:not(.is-landing) body::after{opacity:0;transition:opacity .45s}
+/* Coming from the end of a case, the app icon (ending.css) waits in the middle of the screen, then flies into the picture of its project */
 .hero__text>*,.hero__cap,.grid{transition:opacity .7s .25s}
+.from-case .hero~*{transition:opacity .6s}
 .is-landing :is(.hero__text>*,.hero__cap,.grid,.hero__show,.hero~*){opacity:0;transition:none}
 
 /* The phone comes out of thin air: a soft edge opens from the icon outwards while the picture comes into focus */
