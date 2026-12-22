@@ -4,42 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Useless, Melis Uğursaç</title>
-<meta name="description" content="A swap app where the hard part isn’t listing a tent. It’s handing it to a stranger.">
+<meta name="description" content="Useless, a 2020 concept app for swapping things with people nearby: research, branding, UX and UI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="case.css">
-<link rel="stylesheet" href="mobile.css">
-<link rel="stylesheet" href="motion.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="story.css">
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="home.js">
+<link rel="prefetch" href="js/vendor/gsap.min.js">
 </head>
-<body class="is-case">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="case__cover" aria-hidden="false"><img src="img/useless/main.jpg" alt="Four Useless screens on a coral background: sign up, and three onboarding screens about swapping stuff and finding swappers" width="2400" height="1600"></div>
-<header class="top wrap"><a class="top__name" href="./">Melis Uğursaç</a></header>
-<main id="main" class="case">
-  <section class="case__hero container" aria-labelledby="case-title">
-    <p class="case__meta">Swap app concept · 2020</p>
-    <h1 id="case-title">Useless</h1>
-    <p class="case__lead">A swap app where the hard part isn’t listing a tent. It’s handing it to a stranger.</p>
+<header class="top top--fixed wrap"><a class="top__name" href="./">Melis Uğursaç</a></header>
+
+<main id="main" class="story story--useless" data-home="#arrive-useless">
+<div class="story__view"><div class="track">
+
+  <section class="s full s--open">
+    <h1><img src="img/useless/logo.svg" width="540" height="420" alt="Useless"></h1>
   </section>
-  <article class="case__body">
-    <section class="part"><h2>Why swapping</h2><p class="part__q">How do you get people who don’t know each other to give and take things for free?</p><p>Useless is my concept app for swapping: a community platform where people give things away, take them and trade them, and meet others around the same hobbies. The idea came from living in Portugal, where I got to know an artistic, alternative community of people living sustainably. A self-initiated project, on my own, from June to August 2020.</p><p>Freecycle groups, Trash Nothing and Freegle show that people want to give things away, but they work like boards: you post, then wait. Couchsurfing had already solved a harder version of the problem, getting strangers into each other’s homes, with profiles, reviews and local groups. I borrowed its way of building trust.</p></section>
-    <section class="part"><h2>Three things in the way</h2><ul class="pulls"><li>Finding. Free things exist, but they’re scattered across groups, and outside big cities they’re nearly impossible to find online.</li><li>Trusting. Giving or taking means writing to, and then meeting, a stranger.</li><li>Giving. People give away what they don’t need. Few give away something valuable for nothing.</li></ul></section>
-    <section class="part"><h2>One tent, two people</h2><p>I mapped one swap from both sides. James wants a tent for his first camping trip, and Jane wants hers out of her small house. Their steps mirror each other. James is fine while he searches, and stressed at two moments: writing to the owner, and meeting a stranger.</p><figure class="part part--fig shot"><img src="img/useless/journey.jpg" alt="Journey map of one swap, James taking a tent and Jane giving it, with actions, goals, feelings and opportunities" width="1287" height="819" loading="lazy"><figcaption>One tent, two people</figcaption></figure><p>Those moments set the brief: the design had to make trust, the reason to give, and the community visible, not only the listing.</p><figure class="part part--fig shot"><img src="img/useless/sketches.jpg" alt="Wireframes of the interest form, home, nearby and messenger with pencil notes drawn over them" width="1287" height="473" loading="lazy"><figcaption>Wireframes, with sketches drawn over them</figcaption></figure></section>
-    <section class="part"><h2>Designing for trust</h2><p><i>Trust.</i> Profiles show reviews and swap history. Nearby pins items, events and Swappoints on a map of your area: local bars, pubs, campuses and shops chosen as public meeting points.</p><p><i>A reason to give.</i> An alternative currency you earn when you give and spend when you take. Achievements unlock titles and access to items of higher value, so nobody can only take.</p><p><i>Community.</i> Onboarding asks for your interests, and Groups let people share how-tos and tricks around a hobby, with posts and events.</p><figure class="part part--fig shot"><img src="img/useless/swap.jpg" alt="Search, item details, chat and notifications screens of the swap flow" width="1287" height="582" loading="lazy"><figcaption>Swap: search, item, chat, notifications</figcaption></figure><figure class="part part--fig shot"><img src="img/useless/nearby.jpg" alt="Groups and feed screen next to the Nearby map with events and meeting points" width="579" height="532" loading="lazy"><figcaption>Groups and Nearby</figcaption></figure></section>
-    <section class="part"><h2>What testing showed</h2><p>I tested the prototype with four people. Groups and the feed should be easier to reach. Notifications and messages together on the nav bar were confusing. The vertical scroll on Nearby could be more intuitive, and the UI could be simpler. The nav bar changed after the test.</p><figure class="part part--fig shot"><img src="img/useless/testing.jpg" alt="The home screen with the nav bar before and after testing" width="566" height="473" loading="lazy"><figcaption>The nav bar, before and after</figcaption></figure></section>
-    <section class="part"><h2>My part</h2><dl class="contrib"><div><dt>Role</dt><dd>UX research, branding, UX and UI, on my own</dd></div><div><dt>Tools</dt><dd>Figma, Sketch, Miro, Illustrator, Photoshop</dd></div></dl></section>
-  </article>
-  <nav class="case__next container" aria-label="More entries">
-    <a class="next next--prev" href="case-05.html"><span class="next__n">05</span><span class="next__t">Beautyline Tivoli</span></a>
-    <a class="next" href="case-01.html"><span class="next__n">01</span><span class="next__t">Coffeehouse</span></a>
-  </nav>
+
+  <section class="s s--say">
+    <h2>Useless is an app for swapping things with people nearby.</h2>
+    <p>Give away what you no longer need, get something you do, and meet people with the same hobbies. The idea came from living in Portugal, around an artistic community that shared and swapped. I did the research, branding, UX and UI in 2020.</p>
+  </section>
+
+  <section class="s chap">
+    <div><h2>Give, take and find your people.</h2>
+    <p>Three welcome screens introduce the app: list your unwanted things, pick what you’d like to get, and join groups that match your interests.</p></div>
+    <img class="ph" src="img/useless/onb1.webp" width="780" height="1688" alt="Welcome screen: Do you have old unwanted stuff? Don’t throw it away!">
+    <img class="ph" src="img/useless/onb2.webp" width="780" height="1688" alt="Welcome screen: An easy way to get whatever you need for free">
+    <img class="ph" src="img/useless/onb3.webp" width="780" height="1688" alt="Welcome screen: Find or create your network of swappers">
+  </section>
+
+  <section class="s chap">
+    <div><h2>It starts with your interests.</h2>
+    <p>The interests you choose shape the content and the groups you see. Home shows what is within a short walk, and how many points you have.</p></div>
+    <img class="ph" src="img/useless/interests.webp" width="780" height="1688" alt="Choose your interests, with Outdoors and Photography selected">
+    <img class="ph" src="img/useless/home.webp" width="780" height="1688" alt="Home, with points, search and items to discover">
+  </section>
+
+  <section class="s chap">
+    <div><h2>One chat carries the whole swap.</h2>
+    <p>Each item shows the owner’s rating, their past swaps and the pickup area. Offer a swap, agree on a meetup, mark it as swapped and rate it, all in the same chat.</p></div>
+    <img class="ph" src="img/useless/search.webp" width="780" height="1688" alt="Search results with the distance to each item">
+    <img class="ph" src="img/useless/item.webp" width="780" height="1688" alt="A two-person tent, with its owner’s rating and a map">
+    <img class="ph" src="img/useless/meetup.webp" width="780" height="1688" alt="The chat, where Jane suggests a meetup at a café">
+    <img class="ph" src="img/useless/rated.webp" width="780" height="1688" alt="The same chat after the swap, with the rating">
+  </section>
+
+  <section class="s chap">
+    <div><h2>SwapPoints are public places to meet.</h2>
+    <p>Cafés, campus spots and shops host the swaps, so nobody has to go to a stranger’s home. Nearby shows them on one map, with events and items.</p></div>
+  </section>
+
+  <section class="s map">
+    <img class="ph" src="img/useless/events.webp" width="780" height="1688" alt="Nearby, showing events on the map">
+    <img class="ph" src="img/useless/swappoints.webp" width="780" height="1688" alt="Nearby, showing SwapPoints on the map">
+    <img class="ph" src="img/useless/items.webp" width="780" height="1688" alt="Nearby, showing items on the map">
+    <small>Map data © OpenStreetMap contributors, Overture Maps</small>
+  </section>
+
+  <section class="s chap">
+    <div><h2>Points keep it fair.</h2>
+    <p>Giving earns points and taking spends them. Levels and badges open up more valuable items, so nobody can only take.</p></div>
+    <img class="ph" src="img/useless/listing.webp" width="780" height="1688" alt="List your item, which earns 100 points">
+    <img class="ph" src="img/useless/badges.webp" width="780" height="1688" alt="Badges, with the Beginner, Silver and Gold Swapper levels">
+  </section>
+
+  <section class="s chap">
+    <div><h2>Groups bring hobbies together.</h2>
+    <p>People share tips, posts and events in groups. Profiles show swaps, references and friends, which helps when the next swap is with someone new.</p></div>
+    <img class="ph" src="img/useless/groups.webp" width="780" height="1688" alt="Your groups and their feed">
+    <img class="ph" src="img/useless/discover.webp" width="780" height="1688" alt="Groups suggested for you">
+    <img class="ph" src="img/useless/profile.webp" width="780" height="1688" alt="A profile with swaps, references and friends">
+  </section>
+
+  <section class="s wires">
+    <h2>Wireframes, with notes sketched on top.</h2>
+    <img src="img/useless/wire1.webp" width="1563" height="633" alt="Wireframes of the interest form, home, nearby and messenger, with handwritten notes about notifications, points and events">
+    <img src="img/useless/wire2.webp" width="1729" height="460" alt="Wireframes of the camera, search, item description, profile, notifications and groups">
+  </section>
+
+  <section class="s chap">
+    <div><h2>Tested with four people, then simplified.</h2>
+    <p>Groups needed to be easier to reach and now have a tab of their own. Notifications and messages were confusing side by side, so notifications moved to a bell on Home. In Nearby, the map now leads and the cards slide sideways.</p></div>
+    <img class="ph" src="img/useless/notifications.webp" width="780" height="1688" alt="Notifications, opened from the bell on Home">
+    <img class="ph" src="img/useless/messages.webp" width="780" height="1688" alt="Messages, in the bottom bar">
+  </section>
+
+  <section class="s full bands" aria-label="Brand colours">
+    <p style="background:#fcc33e">Yellow</p><p style="background:#e2695a">Coral</p><p style="background:#0c9">Mint</p><p style="background:#2c3239;color:#fff">Ink</p>
+  </section>
+
+  <section class="s s--end">
+    <img class="ph" src="img/useless/how.webp" width="780" height="1688" alt="How Useless works: find it, meet up, swap and rate">
+    <div><h2>Find your stuff. Find your people.</h2>
+    <p>A concept app from 2020, researched and designed on my own.</p>
+    <p class="s__note">App screens use sample data.</p></div>
+  </section>
+
+</div></div>
 </main>
-<footer class="foot container">
-  <p class="foot__credit">Melis Uğursaç, product designer. <a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></p>
-</footer>
 
 <nav class="dock" aria-label="Site">
   <div class="dock__float">
@@ -53,12 +121,7 @@
   </ul>
   </div>
 </nav>
-<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
 <script src="nav.js"></script>
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/vendor/SplitText.min.js"></script>
-<script src="js/vendor/lenis.min.js"></script>
-<script src="motion.js"></script>
+<script src="story.js"></script>
 </body>
 </html>
