@@ -132,36 +132,20 @@ h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
 .work dt{color:var(--red);font-weight:600}
 .work dd{margin:2px 0 0;text-wrap:pretty}
 .work__links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.show{min-width:0}
-.show__box{position:relative;aspect-ratio:1/.92}
-.scene{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .6s var(--ease),visibility 0s .4s}
-.scene.is-on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
-.scene>img{width:100%;height:100%;object-fit:cover;border-radius:6px}
-.scene>img.is-whole{object-fit:contain;border-radius:0}
-.scene>img.is-faded{-webkit-mask-image:linear-gradient(transparent 5%,#000 22%);mask-image:linear-gradient(transparent 5%,#000 22%)}
-.scene .phone{border:clamp(4px,.45vw,6px) solid #111;border-radius:clamp(16px,2vw,30px);background:#111}
-.screens{position:relative;width:100%;height:100%}
-.screens img{position:absolute;top:5%;left:0;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px var(--line),0 24px 48px -20px rgb(28 27 26/.35)}
-.screens .screens__front{top:auto;bottom:3%;left:32%;width:68%}
-.screens .phone{top:auto;right:4%;bottom:0;left:auto;width:25%}
-.social{display:flex;justify-content:center;align-items:center;gap:6%;width:100%;height:100%;min-height:0}
-.social img{width:auto;height:100%;min-width:0}
-.social .phone{height:88%}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;height:100%;min-height:0}
-.pair img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:6px}
-.show__parts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(12px,1.900vw,32px);margin-top:20px;isolation:isolate}
-.show__parts button{position:relative;min-height:44px;padding:4px 2px;font:400 clamp(19px,1.800vw,26px)/1.2 var(--serif);color:var(--soft);transition:color .2s}
-.show__parts button:hover{color:var(--red)}
-.show__parts button[aria-pressed=true]{color:var(--ink)}
-.phones{position:relative;width:98%;aspect-ratio:600/552}
-.phones img{position:absolute;left:31.500%;top:3%;width:37%;border:clamp(4px,.55vw,8px) solid #111;border-radius:clamp(20px,2.700vw,40px);background:#111;box-shadow:0 26px 44px -18px rgb(28 27 26/.42);transition:transform .9s var(--ease)}
-.phones img:nth-child(1){transform:translate(-76%,7%) rotate(-7deg)}
-.phones img:nth-child(2){z-index:1}
-.phones img:nth-child(3){transform:translate(76%,7%) rotate(7deg)}
-.phones.is-shut img{transform:none}
-@media (hover:hover){.phones:hover img:nth-child(1){transform:translate(-82%,8%) rotate(-9deg)}.phones:hover img:nth-child(3){transform:translate(82%,8%) rotate(9deg)}}
+/* One picture per project: something wide behind, a phone in front, one small piece beside it */
+.set{position:relative;display:block;aspect-ratio:1/.88}
+.set img{position:absolute;height:auto;transition:transform .9s var(--ease)}
+.set .wide{top:0;left:0;width:90%;border-radius:8px;box-shadow:0 0 0 1px var(--line),0 24px 48px -24px rgb(28 27 26/.3)}
+.set .phone{right:0;bottom:0;width:31%;border:clamp(4px,.5vw,7px) solid #111;border-radius:clamp(18px,2.300vw,34px);background:#111;box-shadow:0 26px 44px -18px rgb(28 27 26/.42)}
+.set .logo{mix-blend-mode:multiply;left:14%;bottom:5%;width:30%}
+.set .logo--small{left:18%;bottom:4%;width:22%}
+.work:nth-of-type(even) .wide{left:auto;right:0}
+.work:nth-of-type(even) .phone{right:auto;left:0}
+.work:nth-of-type(even) .logo{left:auto;right:12%}
+.work:nth-of-type(even) .logo--small{left:auto;right:17%}
+.set.is-shut .phone{transform:translateY(9%)}
+.set.is-shut .logo{transform:translateY(16%)}
 
-/* About and Experience sit on the same two halves as the projects */
 .about{align-items:center;padding-block:clamp(48px,5vw,76px) 0}
 .about img{width:min(62%,340px);justify-self:center;mix-blend-mode:multiply}
 .about__text p{max-width:31em;margin-top:16px;text-wrap:pretty}
@@ -202,10 +186,8 @@ h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
   .dock a[aria-current]{color:var(--red);font-weight:600}
   .work{padding-block:44px}
   .work:nth-of-type(even) .work__text{order:0}
-  .show__parts{gap:4px 9px}
-  .show__parts button{font-size:clamp(15.500px,4.300vw,20px)}
-  .phones{width:min(100%,460px);margin-inline:auto}
-  .phones img{border-radius:clamp(18px,5.200vw,34px)}
+  .set{width:min(100%,520px);margin-inline:auto}
+  .set .phone{border-radius:clamp(16px,4.600vw,28px)}
   .about{gap:28px}
   .about img{width:200px;justify-self:start}
   .cv li{grid-template-columns:minmax(0,1fr);padding-block:10px}
