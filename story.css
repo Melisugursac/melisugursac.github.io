@@ -63,15 +63,9 @@
 .big-btn{display:grid;place-items:center;flex:none;padding:.95em 1.500em;border-radius:99px;background:linear-gradient(173.310deg,#f96541 36.860%,#ee3d50 94.630%);box-shadow:0 .5em 1.100em -.3em rgb(238 61 80/.5);color:#fff;font:500 clamp(24px,2.300vw,40px)/1 var(--ch)}
 .s--build pre{flex:none;margin:0;max-width:92vw;overflow-x:auto;font:400 clamp(14px,1.150vw,18px)/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#3b3a40}
 
-.s--end{align-items:center}
+.s--end{align-items:center;justify-content:center;width:100vw}
 .s--end div{display:grid;gap:22px;max-width:680px}
 .s--end .s__note{font-size:16px;color:var(--soft)}
-.s.s--next{align-items:center;padding-right:clamp(60px,14vw,240px)}
-.s--next a{display:flex;align-items:center;gap:32px;text-decoration:none}
-.s--next span{display:grid;gap:4px;font-size:18px}
-.s--next strong{font-size:40px;font-weight:600;line-height:1.15}
-.s--next img{height:min(38svh,340px);width:auto;border:5px solid #111;border-radius:26px;transition:transform .4s var(--ease)}
-.s--next a:hover img{transform:translateY(-6px)}
 
 /* Scrolling on after the last screen shrinks the page into the app icon, then opens the home page */
 .exit{z-index:0;visibility:hidden;width:var(--w);height:var(--hh);border-radius:var(--r)}
@@ -98,7 +92,6 @@
   .words h2{font-size:12.500vw}.words p{width:82vw}
   .s--build{flex-direction:column;align-items:flex-start;justify-content:center;gap:32px}
   .s--build div{max-width:88vw}
-  .s--end{flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;width:86vw}
-  .s--end .ph{height:36svh}.s--end div{gap:12px}.s--end h2{font-size:46px}
-  .s.s--next{padding-right:20px}.s--next a{gap:22px}.s--next strong{font-size:32px}.s--next img{height:min(34svh,250px);border-radius:20px}
+  .s--end{flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;padding-inline:20px}
+  .s--end .ph{height:32svh}.s--end div{gap:12px}.s--end h2{font-size:46px}
 }
