@@ -294,6 +294,27 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.addEventListener('pointerleave', () => { to.pull = 0; if (!frame) frame = requestAnimationFrame(tick); });
 })();
 
+/* Project names: the one you have scrolled to is selected, like the words in the hero */
+(() => {
+  const names = [...document.querySelectorAll('.pick')];
+  let queued = false;
+  const pick = () => {
+    queued = false;
+    let best = null;
+    let near = innerHeight * 0.34;
+    names.forEach((n) => {
+      const r = n.getBoundingClientRect();
+      const d = Math.abs(r.top + r.height / 2 - innerHeight * 0.48);
+      if (d < near) { near = d; best = n; }
+    });
+    names.forEach((n) => n.classList.toggle('is-on', n === best));
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  pick();
+})();
+
 /* Dock: marks the section on screen. Its picture is the big one while you scroll, and the cursor takes over on hover. */
 (() => {
   const dock = document.querySelector('.dock');
