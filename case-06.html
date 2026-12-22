@@ -12,15 +12,12 @@
 <link rel="stylesheet" href="case.css">
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="nav.css">
 </head>
 <body class="is-case">
 <a class="skip" href="#main">Skip to content</a>
 <div class="case__cover" aria-hidden="false"><img src="img/useless/main.jpg" alt="Four Useless screens on a coral background: sign up, and three onboarding screens about swapping stuff and finding swappers" width="2400" height="1600"></div>
-<header class="nav container">
-  <a class="nav__link" href="index.html#map">Work</a>
-  <a class="wordmark" href="index.html">Melis Uğursaç</a>
-  <span class="nav__right"><a class="nav__link" href="index.html#about">About</a><a class="nav__link" href="index.html#cv">CV</a></span>
-</header>
+<header class="top wrap"><a class="top__name" href="./">Melis Uğursaç</a></header>
 <main id="main" class="case">
   <section class="case__hero container" aria-labelledby="case-title">
     <p class="case__meta">Swap app concept · 2020</p>
@@ -37,13 +34,27 @@
   </article>
   <nav class="case__next container" aria-label="More entries">
     <a class="next next--prev" href="case-05.html"><span class="next__n">05</span><span class="next__t">Beautyline Tivoli</span></a>
-    <a class="next" href="case-01.html"><span class="next__n">01</span><span class="next__t">Coffeehouse: deciding what the product is</span></a>
+    <a class="next" href="case-01.html"><span class="next__n">01</span><span class="next__t">Coffeehouse</span></a>
   </nav>
 </main>
 <footer class="foot container">
   <p class="foot__credit">Melis Uğursaç, product designer. <a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></p>
 </footer>
+
+<nav class="dock" aria-label="Site">
+  <div class="dock__float">
+  <div class="dock__bar"></div>
+  <ul role="list">
+    <li><a href="index.html#home"><i><img src="img/dock/home.webp" width="220" height="199" alt=""></i><span>Home</span></a></li>
+    <li><a href="index.html#map" aria-current="true"><i><img src="img/dock/work.webp" width="240" height="167" alt=""></i><span>Work</span></a></li>
+    <li><a href="index.html#about"><i><img src="img/dock/about.webp" width="209" height="220" alt=""></i><span>About</span></a></li>
+    <li><a href="index.html#cv"><i><img src="img/dock/cv.webp" width="197" height="244" alt=""></i><span>CV</span></a></li>
+    <li><a href="index.html#contact"><i><img src="img/dock/contact.webp" width="220" height="212" alt=""></i><span>Contact</span></a></li>
+  </ul>
+  </div>
+</nav>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
+<script src="nav.js"></script>
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/SplitText.min.js"></script>

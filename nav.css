@@ -3,6 +3,11 @@
 .top a{text-decoration:none;font-size:17px;padding:12px 0}
 .top__name{font-weight:600}
 
+/* on the cases with a cover the name sits on the picture */
+.is-case .top{position:absolute;inset:0 0 auto;padding-inline:clamp(20px,4vw,56px);color:#fff}
+.is-case .top a{color:inherit}
+.is-case .foot{padding-bottom:140px}
+
 /* Dock: cut-out pictures that grow under the cursor and with the scroll. The links never move, so hovering
    stays steady; nav.js moves only the pictures, the names and the bar behind them. */
 .dock,.dock *,.top{box-sizing:border-box}
