@@ -14,6 +14,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
 .btn{display:inline-block;padding:12px 24px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:17px;line-height:1.5;white-space:nowrap}
 .btn--line{background:#fff;color:var(--ink)}
+.btn svg{display:inline-block;margin-left:8px;vertical-align:-2px;transition:transform .2s}
+.btn:hover svg{transform:translate(2px,-2px)}
 .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
 .link{text-underline-offset:.25em;text-decoration-thickness:1px}
 .link:hover{text-decoration-thickness:2px}
@@ -190,6 +192,8 @@ h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
   .dock a::after{display:none}
   .dock a[aria-current]{color:var(--red);font-weight:600}
   .work{padding-block:44px}
+  .work__links{gap:10px}
+  .work__links .btn{padding-inline:clamp(16px,5.400vw,24px)}
   .work:nth-of-type(even) .work__text{order:0}
   .phones{width:min(100%,460px);margin-inline:auto}
   .phones img{border-radius:clamp(18px,5.200vw,34px)}
