@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bayon&family=Noto+Sans:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case-study.css?v=9">
-<link rel="stylesheet" href="case-coffeehouse.css?v=13">
+<link rel="stylesheet" href="case-coffeehouse.css?v=14">
 <link rel="stylesheet" href="nav.css?v=9">
 <link rel="stylesheet" href="ending.css?v=9">
 <link rel="prefetch" href="index.html">
@@ -32,6 +32,10 @@
         <img class="wordmark" src="img/coffeehouse/wordmark.svg" width="282" height="38" alt="Coffeehouse">
         <h1>A place to believe in people.</h1>
         <p class="lead">Coffeehouse is a social app where creators open a place for their community, and people join with any amount instead of a subscription.</p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/us/app/coffeehouse-social/id1626892638" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="img/coffeehouse/apple-logo.svg" width="22" height="26" alt=""><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="store play" href="https://play.google.com/store/apps/details?id=world.coffeehouse.app" target="_blank" rel="noopener" aria-label="Get it on Google Play"><img src="img/coffeehouse/playstore-glyph.svg" width="23" height="26" alt=""><span><small>Get it on</small><img src="img/coffeehouse/googleplay-wordmark.svg" width="88" height="18" alt=""></span></a>
+        </div>
         <dl class="meta">
           <div><dt>Year</dt><dd>2021 to today</dd></div>
           <div><dt>Live on</dt><dd>iOS, Android<br>and the web</dd></div>
@@ -42,7 +46,7 @@
       <div class="hero-phones" aria-hidden="true">
         <div class="phone p1" data-par="0.06"><div class="screen"><img src="img/coffeehouse/reading.webp" alt="" loading="lazy"></div></div>
         <div class="phone p2" data-par="-0.04"><div class="screen"><img src="img/coffeehouse/home.webp" alt="" loading="lazy"></div></div>
-        <div class="phone p3" data-par="0.1"><div class="screen"><img src="img/coffeehouse/member-2.webp" alt="" loading="lazy"></div></div>
+        <div class="phone p3" data-par="0.1"><div class="screen"><img src="img/coffeehouse/film-member.webp" alt="" loading="lazy"></div></div>
       </div>
     </div>
   </div>
@@ -88,19 +92,19 @@
     <p class="lead rv d2">Every Coffeehouse has its own Token. Holding it makes you a member.</p>
     <div class="scrolly">
       <div class="steps">
-        <div class="step" data-i="0"><div><h3>Find a Coffeehouse.</h3><p>Discover lists Coffeehouses by topic. Here, someone finds Design People.</p></div></div>
-        <div class="step" data-i="1"><div><h3>Look around.</h3><p>Design People has a host, a Channel for conversation, a Journal for longer posts and its own members.</p></div></div>
+        <div class="step" data-i="0"><div><h3>Find a Coffeehouse.</h3><p>Discover lists Coffeehouses by topic. Here, someone finds The Film Club.</p></div></div>
+        <div class="step" data-i="1"><div><h3>Look around.</h3><p>The Film Club has a host, a Channel for conversation, a Journal for longer posts and its own members.</p></div></div>
         <div class="step" data-i="2"><div><h3>Join, or add it to your Watchlist.</h3><p>The page says what membership opens: the Channel and the members-only posts. The Watchlist is the free way to keep up.</p></div></div>
         <div class="step" data-i="3"><div><h3>Choose an amount.</h3><p>There is no fixed subscription price. The Token of the Coffeehouse is the membership.</p></div></div>
         <div class="step" data-i="4"><div><h3>You’re in.</h3><p>The new member lands inside, with the conversation and the Series in front. The Token can be sold at any time, and selling all of it means leaving.</p></div></div>
       </div>
       <div class="sticky" aria-hidden="true">
         <div class="phone"><div class="screen" id="flowScreen">
-          <img class="on" src="img/coffeehouse/trending.webp" alt="">
-          <img src="img/coffeehouse/design-people-2.webp" alt="" loading="lazy">
-          <img src="img/coffeehouse/join-2.webp" alt="" loading="lazy">
-          <img src="img/coffeehouse/amount.webp" alt="" loading="lazy">
-          <img src="img/coffeehouse/member-2.webp" alt="" loading="lazy">
+          <img class="on" src="img/coffeehouse/film-trending.webp" alt="">
+          <img src="img/coffeehouse/film-page.webp" alt="" loading="lazy">
+          <img src="img/coffeehouse/film-join.webp" alt="" loading="lazy">
+          <img src="img/coffeehouse/film-amount.webp" alt="" loading="lazy">
+          <img src="img/coffeehouse/film-member.webp" alt="" loading="lazy">
         </div></div>
         <div class="progress" id="flowDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
       </div>
@@ -112,29 +116,41 @@
   <div class="wrap">
     <h2 class="rv">All your Coffeehouses in one Wallet.</h2>
     <p class="lead rv d1">Each Token is a card in the colours of its Coffeehouse. Tokens can be bought and sold at any time.</p>
-    <img class="close rv d2" src="img/coffeehouse/wallet-close.webp" width="1320" height="745" alt="Close-up of the Wallet: Token cards for The Film Club, The Reading Room and Slow Living Club" loading="lazy">
+    <ul class="cards rv d2" tabindex="0" aria-label="Token cards">
+      <li><img src="img/coffeehouse/card-film.webp" width="816" height="514" alt="Token card of The Film Club, $FILM" loading="lazy"></li>
+      <li><img src="img/coffeehouse/card-read.webp" width="816" height="514" alt="Token card of The Reading Room, $READ" loading="lazy"></li>
+      <li><img src="img/coffeehouse/card-slow.webp" width="816" height="514" alt="Token card of Slow Living Club, $SLOW" loading="lazy"></li>
+      <li><img src="img/coffeehouse/card-run.webp" width="816" height="514" alt="Token card of Sunday Runners, $RUN" loading="lazy"></li>
+      <li><img src="img/coffeehouse/card-pour.webp" width="816" height="514" alt="Token card of Slow Pour, $POUR" loading="lazy"></li>
+      <li><img src="img/coffeehouse/card-keys.webp" width="816" height="514" alt="Token card of Late Keys, $KEYS" loading="lazy"></li>
+    </ul>
   </div>
 </section>
 
-<section id="open" style="background:#fff">
+<section id="tickers">
   <div class="wrap">
-    <h2 class="rv d1">How to open a Coffeehouse.</h2>
-    <p class="lead rv d2">Set up the essentials first. A checklist helps with the rest after launch.</p>
-    <div class="ob-row">
-      <div class="item rv"><div class="phone"><div class="screen"><img src="img/coffeehouse/welcome.webp" alt="The welcome screen: Build your collection of Coffeehouses" loading="lazy"></div></div><p><b>Welcome.</b> People and their places come first.</p></div>
-      <div class="item rv d1"><div class="phone"><div class="screen"><img src="img/coffeehouse/open.webp" alt="Open a place for your people: the first step of opening a Coffeehouse" loading="lazy"></div></div><p><b>Open.</b> Set up the essentials.</p></div>
-      <div class="item rv d2"><div class="phone"><div class="screen"><img src="img/coffeehouse/checklist.webp" alt="Complete your Coffeehouse, a checklist of six steps" loading="lazy"></div></div><p><b>Complete.</b> Add the rest after launch.</p></div>
-    </div>
+    <h2 class="rv">Every Coffeehouse has its own ticker.</h2>
+    <p class="lead rv d1">It is the short name of the Token, drawn like a sticker on the Coffeehouse picture.</p>
+    <ul class="tickers rv d2">
+      <li><span class="pic"><img src="img/coffeehouse/ch-film.webp" width="300" height="300" alt="" loading="lazy"><b class="tk">$FILM</b></span><span class="nm">The Film Club</span></li>
+      <li><span class="pic"><img src="img/coffeehouse/ch-read.webp" width="300" height="300" alt="" loading="lazy"><b class="tk">$READ</b></span><span class="nm">The Reading Room</span></li>
+      <li><span class="pic"><img src="img/coffeehouse/ch-slow.webp" width="300" height="300" alt="" loading="lazy"><b class="tk">$SLOW</b></span><span class="nm">Slow Living Club</span></li>
+      <li><span class="pic"><img src="img/coffeehouse/ch-run.webp" width="300" height="300" alt="" loading="lazy"><b class="tk">$RUN</b></span><span class="nm">Sunday Runners</span></li>
+      <li><span class="pic"><img src="img/coffeehouse/ch-pour.webp" width="300" height="300" alt="" loading="lazy"><b class="tk">$POUR</b></span><span class="nm">Slow Pour</span></li>
+      <li><span class="pic"><img src="img/coffeehouse/ch-keys.webp" width="300" height="300" alt="" loading="lazy"><b class="tk">$KEYS</b></span><span class="nm">Late Keys</span></li>
+    </ul>
   </div>
 </section>
 
 <section id="system">
   <div class="wrap">
-    <h2 class="rv d1">The brand.</h2>
-    <div class="ds">
-      <div class="panel draw rv">
-        <span class="label">Logo</span>
-    <svg viewBox="-70 -90 600 440" role="img" aria-label="The Coffeehouse logo drawn from circles and ellipses">
+    <h2 class="rv">The design system.</h2>
+    <p class="lead rv d1">One look for the brand and the app.</p>
+
+    <div class="sys">
+      <div class="p draw half rv">
+        <h3>Logo</h3>
+        <svg viewBox="-70 -90 600 440" role="img" aria-label="The Coffeehouse logo drawn from circles and ellipses">
       <g class="lines">
         <path pathLength="1" d="M259.500-80V340"/><path pathLength="1" d="M-50 95H510"/>
         <ellipse pathLength="1" cx="259" cy="68" rx="152.500" ry="64"/>
@@ -145,19 +161,60 @@
       <image href="img/coffeehouse/mark.webp" x="-40" y="-40" width="560" height="400"/>
     </svg>
       </div>
-      <div class="panel type rv d1">
-        <span class="label">Type</span>
+      <div class="p half logos rv d1">
+        <h3>Wordmark and app icon</h3>
+        <img class="wm" src="img/coffeehouse/wordmark.svg" width="282" height="38" alt="The Coffeehouse wordmark" loading="lazy">
+        <div class="apps"><span class="app"><img src="img/coffeehouse/mark.webp" width="560" height="400" alt="The Coffeehouse app icon" loading="lazy"></span><span class="app m" aria-hidden="true"><img src="img/coffeehouse/mark.webp" width="560" height="400" alt="" loading="lazy"></span><span class="app s" aria-hidden="true"><img src="img/coffeehouse/mark.webp" width="560" height="400" alt="" loading="lazy"></span></div>
+      </div>
+
+      <div class="p rv">
+        <h3>Colours</h3>
+        <ul class="cols big"><li><i style="background:#fb8751"></i><b>Pumpkin</b><span>#FB8751</span></li><li><i style="background:#f06769"></i><b>Coral</b><span>#F06769</span></li><li><i style="background:#0092ca"></i><b>Iris</b><span>#0092CA</span></li><li><i style="background:#3b3a40"></i><b>Jet</b><span>#3B3A40</span></li><li><i style="background:#f8eee4"></i><b>Cream</b><span>#F8EEE4</span></li><li><i class="grad"></i><b>Button gradient</b><span>#F96541 to #EE3D50</span></li></ul>
+        <ul class="cols small"><li><i style="background:#48474d"></i><b>Onyx</b><span>#48474D</span></li><li><i style="background:#626f7a"></i><b>Slate</b><span>#626F7A</span></li><li><i style="background:#d0d8e0"></i><b>Cloud</b><span>#D0D8E0</span></li><li><i style="background:#e2e8ee"></i><b>Alice</b><span>#E2E8EE</span></li><li><i style="background:#f1f3f5"></i><b>Page</b><span>#F1F3F5</span></li><li><i style="background:#0076a4"></i><b>Link</b><span>#0076A4</span></li><li><i style="background:#33ad5c"></i><b>Success</b><span>#33AD5C</span></li><li><i style="background:#cf483e"></i><b>Danger</b><span>#CF483E</span></li></ul>
+      </div>
+
+      <div class="p half spec rv">
+        <h3>Headlines</h3>
         <p class="bayon">Get closer.</p>
-        <p class="sys">A place for your people.</p>
-        <p class="names">Bayon for headlines. SF Pro and Noto Sans in the app.</p>
-        <span class="btn">Join Coffeehouse</span>
+        <p class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 $&amp;!?</p>
+        <p class="nm">Bayon</p>
       </div>
-      <div class="colours rv">
-        <div>Pumpkin<i style="background:#fb8751"></i></div>
-        <div>Coral<i style="background:#f06769"></i></div>
-        <div>Iris<i style="background:#0092ca"></i></div>
-        <div>Jet<i style="background:#3b3a40"></i></div>
+      <div class="p half scale rv d1">
+        <h3>Text in the app</h3>
+        <dl>
+          <div><dt style="font:600 40px/48px var(--font)">Display</dt><dd>40 / 48</dd></div>
+          <div><dt style="font:600 28px/36px var(--font)">A place for your people</dt><dd>28 / 36</dd></div>
+          <div><dt style="font:600 20px/24px var(--font)">The Film Club</dt><dd>20 / 24</dd></div>
+          <div><dt style="font:400 16px/24px var(--font)">Rain all week in Kyoto.</dt><dd>16 / 24</dd></div>
+          <div><dt style="font:500 14px/20px var(--font)">Hosted by sophiebennett</dt><dd>14 / 20</dd></div>
+          <div><dt style="font:500 12px/16px var(--font)">120 Members</dt><dd>12 / 16</dd></div>
+        </dl>
+        <p class="nm">SF Pro on iPhone, Noto Sans on Android</p>
       </div>
+
+      <div class="p half rv">
+        <h3>Buttons</h3>
+        <div class="set">
+          <span class="b pri">Join Coffeehouse</span><span class="b sec2">Follow</span><span class="b pair"><i class="ic">&#xf119;</i>Add to Watchlist</span><span class="b ter">Change</span><span class="b gho">New Series</span><span class="b dan">Delete</span>
+        </div>
+        <div class="set row3"><span class="b pri">48</span><span class="b pri m">40</span><span class="b pri s">32</span></div>
+      </div>
+      <div class="p half rv d1">
+        <h3>Controls</h3>
+        <div class="set"><span class="c on">All</span><span class="c">Books</span><span class="c">Craft</span><span class="c">Photography</span><span class="c">Film</span></div>
+        <div class="tabs"><b>Channel</b><span>Journal</span><span>Members</span><span>Token</span></div>
+        <div class="seg"><span>10</span><b>20</b><span>30</span><span>Custom</span></div>
+        <div class="set"><span class="tog on"></span><span class="tog"></span><span class="rad on"></span><span class="rad"></span></div>
+      </div>
+
+      <div class="p rv">
+        <h3>Icons</h3>
+        <div class="icons" aria-hidden="true"><i class="ic">&#xf154;</i><i class="ic">&#xf124;</i><i class="ic">&#xf15b;</i><i class="ic">&#xf184;</i><i class="ic">&#xf17b;</i><i class="ic">&#xf156;</i><i class="ic">&#xf170;</i><i class="ic">&#xf15d;</i><i class="ic">&#xf11e;</i><i class="ic">&#xf119;</i><i class="ic">&#xf11a;</i><i class="ic">&#xf106;</i><i class="ic">&#xf13f;</i><i class="ic">&#xf120;</i><i class="ic">&#xf17d;</i><i class="ic">&#xf16a;</i><i class="ic">&#xf138;</i><i class="ic">&#xf151;</i><i class="ic">&#xf181;</i><i class="ic">&#xf149;</i><i class="ic">&#xf182;</i><i class="ic">&#xf146;</i><i class="ic">&#xf167;</i><i class="ic">&#xf162;</i><i class="ic">&#xf144;</i><i class="ic">&#xf10a;</i><i class="ic">&#xf16d;</i><i class="ic">&#xf15f;</i><i class="ic">&#xf15a;</i><i class="ic">&#xf188;</i><i class="ic">&#xf12d;</i><i class="ic">&#xf160;</i><i class="ic">&#xf11f;</i><i class="ic">&#xf12c;</i><i class="ic">&#xf103;</i><i class="ic">&#xf136;</i><i class="ic">&#xf126;</i><i class="ic">&#xf122;</i></div>
+      </div>
+
+      <figure class="p pic rv"><h3>Channel post</h3><img src="img/coffeehouse/post.webp" width="816" height="780" alt="A post by the host in The Film Club, with three photos" loading="lazy"></figure>
+      <figure class="p pic rv d1"><h3>Token cards</h3><div class="two-cards"><img src="img/coffeehouse/card-film.webp" width="816" height="514" alt="The Token card of The Film Club" loading="lazy"><img src="img/coffeehouse/card-run.webp" width="816" height="514" alt="The Token card of Sunday Runners" loading="lazy"></div></figure>
+      <figure class="p pic rv d2"><h3>Share ticket</h3><img src="img/coffeehouse/ticket.webp" width="720" height="983" alt="The ticket people share to invite others to Slow Living Club" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -166,7 +223,11 @@
   <div class="wrap">
     <h2 class="rv">Don’t just follow. Get closer.</h2>
     <p class="lead rv d1">Coffeehouse is live on iOS, Android and the web.</p>
-    <p class="rv d2" style="margin-top:36px"><a class="btn sec" href="https://coffeehouse.world" target="_blank" rel="noopener">Visit website <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+    <div class="stores rv d2">
+          <a class="store" href="https://apps.apple.com/us/app/coffeehouse-social/id1626892638" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="img/coffeehouse/apple-logo.svg" width="22" height="26" alt=""><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="store play" href="https://play.google.com/store/apps/details?id=world.coffeehouse.app" target="_blank" rel="noopener" aria-label="Get it on Google Play"><img src="img/coffeehouse/playstore-glyph.svg" width="23" height="26" alt=""><span><small>Get it on</small><img src="img/coffeehouse/googleplay-wordmark.svg" width="88" height="18" alt=""></span></a>
+        </div>
+    <p class="rv d2" style="margin-top:20px"><a class="btn sec" href="https://coffeehouse.world" target="_blank" rel="noopener">Visit website <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
   </div>
 </section>
 </main>
