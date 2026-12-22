@@ -126,11 +126,7 @@ h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
 .work__text{isolation:isolate}
 .work h2{font-size:clamp(56px,6.6vw,100px);line-height:1.02}
 .pick{position:relative;display:inline-block}
-.work__kind{margin-top:14px;color:var(--soft)}
-.work__kind+p{max-width:31em;margin-top:24px;text-wrap:pretty}
-.work dl{max-width:31em;margin:24px 0 0;padding:16px 20px;border:1px solid var(--red);border-radius:6px}
-.work dt{color:var(--red);font-weight:600}
-.work dd{margin:2px 0 0;text-wrap:pretty}
+.work__text p{max-width:29em;margin-top:22px;text-wrap:pretty}
 .work__links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 /* One picture per project: something wide behind, a phone in front, one small piece beside it */
 .set{position:relative;display:block;aspect-ratio:1/.88}
