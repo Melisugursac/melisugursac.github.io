@@ -7,10 +7,13 @@
 <meta name="description" content="Designing Coffeehouse, a social network where people can get closer to the people and communities they care about: positioning, brand identity, app and frontend.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&family=Staatliches&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&family=Bayon&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="story.css">
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="home.js">
+<link rel="prefetch" href="js/vendor/gsap.min.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,19 +22,55 @@
 <main id="main" class="story">
 <div class="story__view"><div class="track">
 
-  <section class="s s--open">
-    <h1><img src="img/coffeehouse/wordmark.svg" width="355" height="42" alt="Coffeehouse"></h1>
-    <p>A social network where people can get closer to the people and communities they care about. I co-founded it, designed it and built its frontend.</p>
-  </section>
-
-  <section class="s s--pic">
-    <span class="mac"><img src="img/coffeehouse/site.webp" width="1389" height="868" alt="The Coffeehouse website: A place to believe in people"></span>
-    <p>I defined the product with the founding team, then led its design and frontend, from the brand to the app on iOS and Android.</p>
+  <section class="s full s--open">
+    <h1><img src="img/coffeehouse/wordmark.svg" width="282" height="38" alt="Coffeehouse"></h1>
   </section>
 
   <section class="s s--say">
-    <h2>A social network first, with membership built in.</h2>
-    <p>It started in 2021 as Salons and Coins and became Custom Feeds and Creator Tokens in 2024. In 2026 it found its form: people have their own Coffeehouses, and you join the ones you care about.</p>
+    <h2>The hardest part was a membership model nobody had seen before.</h2>
+    <p>Coffeehouse is a social app where creators open a place for their community, and people join with any amount instead of a subscription. I co-founded it, designed it and built its frontend.</p>
+  </section>
+
+  <section class="s full s--before">
+    <img src="img/coffeehouse/portfolio-2025.webp" width="900" height="1257" alt="The 2025 home screen: a Token Portfolio with total value, daily profit and loss, and a list of Tokens">
+    <div><h2>In 2025, the home screen looked like a trading app.</h2>
+    <p>It opened with total value, daily profit and loss, and a list of Tokens. It was hard to see why anyone would buy one, or how it worked.</p></div>
+  </section>
+
+  <section class="s chap">
+    <div><h2>Now a Coffeehouse is a place.</h2>
+    <p>Every Coffeehouse has a host, a Channel for conversation, a Journal for longer posts, and its own members. Discover brings them together by topic, and anyone can look around before joining.</p></div>
+    <img class="ph" src="img/coffeehouse/discover.webp" width="780" height="1695" alt="Discover, with trending Coffeehouses and Series">
+    <img class="ph" src="img/coffeehouse/page.webp" width="780" height="1695" alt="Slow Living Club, a Coffeehouse page with its Channel">
+    <img class="ph" src="img/coffeehouse/series.webp" width="780" height="1695" alt="Notes from the Kiln, a Series in the Journal">
+  </section>
+
+  <section class="s chap">
+    <div><h2>The Token is the way in.</h2>
+    <p>Every Coffeehouse has its own Token. Buying any amount makes you a member and opens the Channel and the members-only posts. The Watchlist is the free way to keep up.</p></div>
+    <img class="ph" src="img/coffeehouse/join.webp" width="780" height="1695" alt="The Join page of Design People: buy the Token, or add to the Watchlist for free">
+    <img class="ph" src="img/coffeehouse/amount.webp" width="780" height="1695" alt="Choosing how many Coins to spend on the Token">
+    <img class="ph" src="img/coffeehouse/member.webp" width="780" height="1695" alt="You’re in: the new member sees the Channel and the Series">
+  </section>
+
+  <section class="s chap">
+    <div><h2>The Portfolio became a collection.</h2>
+    <p>Each Token is now a card in the colours of its Coffeehouse. The value is still there, and Tokens can be bought and sold at any time.</p></div>
+    <img class="ph" src="img/coffeehouse/collection.webp" width="780" height="1695" alt="The Wallet with a collection of three Tokens">
+  </section>
+
+  <section class="s words" aria-label="Words that changed">
+    <h2><s>Portfolio</s> Token Collection</h2>
+    <h2><s>Launch Token</s> Open Yours</h2>
+    <h2><s>Exclusive content</s> Members</h2>
+    <p>The names changed with the screens, from trading to membership.</p>
+  </section>
+
+  <section class="s chap">
+    <div><h2>Anyone can open one.</h2>
+    <p>The setup asks only for the essentials. A checklist covers the rest after launch: the About page, Token Benefits, the Journal, house rules and cash out.</p></div>
+    <img class="ph" src="img/coffeehouse/open.webp" width="780" height="1695" alt="Open a place for your people: the first step of opening a Coffeehouse">
+    <img class="ph" src="img/coffeehouse/checklist.webp" width="780" height="1695" alt="Complete your Coffeehouse, a checklist of six steps">
   </section>
 
   <section class="s full draw" aria-label="The logo and its construction">
@@ -47,44 +86,8 @@
     </svg>
   </section>
 
-  <section class="s s--pic">
-    <span class="mac"><img src="img/coffeehouse/closer.webp" width="1389" height="868" alt="The Coffeehouse website: Don't just follow. Get closer."></span>
-    <p>The brand speaks about people, never about finance.</p>
-  </section>
-
   <section class="s full bands" aria-label="Brand colours">
     <p style="background:#f8eee4">Cream</p><p style="background:#fb8751">Pumpkin</p><p style="background:#f06769">Coral</p><p style="background:linear-gradient(90deg,#ffd21f,#f08a5c 45%,#ec667e)">Coffee</p><p style="background:#0092ca;color:#fff">Iris</p><p style="background:#3b3a40;color:#fff">Jet</p>
-  </section>
-
-  <section class="s s--say">
-    <h2>The hardest part was a membership model nobody had seen before.</h2>
-  </section>
-
-  <section class="s full s--before">
-    <img src="img/coffeehouse/portfolio-2025.webp" width="900" height="1257" alt="The 2025 home screen: a Token Portfolio with total value, daily profit and loss, and a list of Tokens">
-    <div><h2>What do you think this app is?</h2>
-    <p>In 2025 the home screen opened with total value, daily profit and loss, before anyone had met a person. People didn’t understand why they should buy a Token, or how it worked.</p></div>
-  </section>
-
-  <section class="s full s--say">
-    <h2>Introduce complexity only when people need it.</h2>
-  </section>
-
-  <section class="s steps" aria-label="How a newcomer joins a Coffeehouse">
-    <figure class="step"><img class="ph" src="img/coffeehouse/discover.webp" width="780" height="1688" alt="The Discover page, a list of Coffeehouses"><figcaption><h3>They find someone</h3><p>Discover shows people and what they care about.</p></figcaption></figure>
-    <figure class="step"><img class="ph" src="img/coffeehouse/page.webp" width="780" height="1688" alt="Sofia Moves, a Coffeehouse page seen by a visitor"><figcaption><h3>They look around, for free</h3><p>The Channel is open to read. No Token in the way.</p></figcaption></figure>
-    <figure class="step"><img class="ph" src="img/coffeehouse/join.webp" width="780" height="1688" alt="The Join Coffeehouse sheet: buy the Token, or add to the Watchlist for free"><figcaption><h3>They want in</h3><p>Only now does the Token appear, as the way to become a member.</p></figcaption></figure>
-    <figure class="step"><img class="ph" src="img/coffeehouse/unlocks.webp" width="780" height="1688" alt="What the Sofia Moves Token unlocks"><figcaption><h3>They see what it opens</h3><p>The page explains membership, not price.</p></figcaption></figure>
-    <figure class="step"><img class="ph" src="img/coffeehouse/inside.webp" width="780" height="1688" alt="The Coffeehouse page seen by a member, with their first post"><figcaption><h3>They take part</h3><p>The same page, now with a voice in the Channel.</p></figcaption></figure>
-    <figure class="step"><img class="ph" src="img/coffeehouse/collection.webp" width="780" height="1688" alt="The Token Collection with four Coffeehouses"><figcaption><h3>They belong</h3><p>The Portfolio became a Token Collection: the places you are part of.</p></figcaption></figure>
-    <figure class="step"><img class="ph" src="img/coffeehouse/leave.webp" width="780" height="1688" alt="The sheet for leaving a Coffeehouse"><figcaption><h3>They can leave</h3><p>Hold the Token and you’re in. Sell it all and you leave.</p></figcaption></figure>
-  </section>
-
-  <section class="s words" aria-label="Words that changed">
-    <h2><s>Portfolio</s> Token Collection</h2>
-    <h2><s>Launch Token</s> Open Yours</h2>
-    <h2><s>Exclusive content</s> Members</h2>
-    <p>New words did as much as new screens. They say what people do here, not what they pay.</p>
   </section>
 
   <section class="s full s--build">
@@ -99,15 +102,11 @@ gradientEnd = { x: 0.52, y: 1.32 }</code></pre>
   </section>
 
   <section class="s s--end">
-    <img class="ph" src="img/coffeehouse/signup.webp" width="780" height="1688" alt="The sign-up screen: Build your collection of Coffeehouses">
+    <img class="ph" src="img/coffeehouse/welcome.webp" width="780" height="1695" alt="The welcome screen: Build your collection of Coffeehouses">
     <div><h2>A place to believe in people.</h2>
     <p>Live on iOS, Android and the web.</p>
     <p class="s__links"><a class="btn" href="https://coffeehouse.world" target="_blank" rel="noopener">Visit website <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
-    <p class="s__note">App screens are built from the app’s current flow, with sample data.</p></div>
-  </section>
-
-  <section class="s s--next">
-    <a href="case-04.html"><span>Next project <strong>Indaco</strong></span><img src="img/work/indaco-home.webp" alt="" width="624" height="1350"></a>
+    <p class="s__note">App screens use sample data.</p></div>
   </section>
 
 </div></div>

@@ -88,7 +88,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Running only while it can be seen; the visitor's own pause always wins
   let held = false;
   let seen = true;
-  const run = () => tl.paused(held || !seen || document.hidden);
+  let arriving = false;
+  const run = () => tl.paused(held || arriving || !seen || document.hidden);
   const end = { idea: P - 0.05, product: U - 0.05, people: E - 0.05 };
   words.forEach((w) => w.addEventListener('click', () => {
     if (still || held) tl.time(end[w.dataset.go]);
@@ -110,6 +111,23 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe($('.stage'));
   document.addEventListener('visibilitychange', run);
+
+  // coming from the end of the Coffeehouse story: its icon flies from the middle of the screen into the loop
+  const page = document.documentElement.classList;
+  if (page.contains('is-landing')) {
+    arriving = true;
+    tl.time(U - 0.01);
+    show();
+    scrollTo({ top: 0, behavior: 'instant' });
+    const to = $('.icon').getBoundingClientRect();
+    const from = parseFloat(getComputedStyle(document.body, '::after').width);
+    gsap.fromTo('.stage', {
+      x: innerWidth / 2 - (to.left + to.width / 2),
+      y: innerHeight / 2 - (to.top + to.height / 2),
+      scale: from / to.width,
+    }, { x: 0, y: 0, scale: 1, transformOrigin: '50% 51.515%', duration: 0.95, ease: 'power3.inOut', clearProps: 'transform', onComplete: () => { arriving = false; run(); } });
+    page.remove('is-landing');
+  }
   run();
 })();
 
