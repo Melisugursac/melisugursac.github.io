@@ -2,7 +2,7 @@
 .top--fixed{position:fixed;z-index:10;inset:0 0 auto;pointer-events:none}
 .top--fixed a{pointer-events:auto}
 .story{--ch:-apple-system,'Noto Sans',system-ui,sans-serif;--sans:var(--ch);font-family:var(--ch);color:#3b3a40}
-.story h2{font-family:Staatliches,var(--ch);font-weight:700;letter-spacing:.005em;word-spacing:.12em}
+.story h2{font-family:Bayon,var(--ch);font-weight:700;letter-spacing:.005em}
 .story{--h:calc(100svh - 230px);--gap:clamp(110px,15vw,300px);position:relative}
 .story__view{height:100svh;overflow-x:auto;overflow-y:hidden}
 .is-story .story__view{z-index:1;position:sticky;top:0;overflow:hidden;touch-action:pan-y}
@@ -13,14 +13,10 @@
 .s p{max-width:23em;font-size:20px;line-height:1.45;text-wrap:pretty}
 .s h2{font-size:clamp(44px,6vw,108px);line-height:1;text-wrap:balance}
 
-.s--open{padding-left:clamp(20px,4vw,56px);padding-bottom:max(130px,20svh);flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:min(9svh,80px)}
+.s--open{align-items:center;justify-content:center}
 .s--open h1{margin:0}
-.s--open img{height:min(40svh,20vw);width:auto}
-.s--open p{font-size:clamp(21px,1.700vw,28px)}
+.s--open img{width:78vw;height:auto}
 
-.mac{display:block;position:relative;height:var(--h);aspect-ratio:1.560;padding:calc(var(--h)*.018);padding-bottom:calc(var(--h)*.022);margin-inline:calc(var(--h)*.05);border-radius:calc(var(--h)*.03) calc(var(--h)*.03) 0 0;background:#111}
-.mac::after{content:"";position:absolute;inset:100% calc(var(--h)*-.05) auto;height:calc(var(--h)*.028);border-radius:0 0 calc(var(--h)*.04) calc(var(--h)*.04);background:linear-gradient(#d9d9dc,#b4b4b9)}
-.mac img{width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:calc(var(--h)*.014) calc(var(--h)*.014) 0 0}
 
 .s--say{flex-direction:column;align-items:flex-start;justify-content:center;gap:36px}
 .s--say h2{max-width:11em;font-size:clamp(56px,10vw,184px);line-height:.96}
@@ -30,7 +26,7 @@
 .full.s--say{padding-inline:clamp(20px,8vw,140px)}
 .full+.full{margin-left:calc(var(--gap)*-1)}
 .draw{align-items:center;justify-content:center}
-.draw svg{height:calc(100svh - 190px);max-width:88vw}
+.draw svg{height:min(46svh,480px);max-width:70vw}
 .lines>*{fill:none;stroke:#0092ca;stroke-width:1.300;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--line,1))}
 .draw image{opacity:var(--fill,1)}
 .s.bands{flex-direction:column;align-items:stretch;gap:0;padding:0}
@@ -40,12 +36,10 @@
 .s--before img{height:calc(100svh - 20px);width:auto;align-self:center}
 .s--before div{display:grid;gap:28px;max-width:600px}
 
-.steps{gap:clamp(70px,8vw,150px)}
-.step{display:flex;align-items:flex-end;gap:28px;margin:0}
 .ph{height:var(--h);width:auto;box-sizing:border-box;border:calc(var(--h)*.012) solid #111;border-radius:calc(var(--h)*.065);background:#111;box-shadow:0 30px 50px -22px rgb(28 27 26/.4)}
-.step figcaption{width:236px;padding-bottom:12px}
-.step h3{margin-bottom:8px;font:600 22px/1.25 var(--sans)}
-.step p{font-size:18px}
+
+.chap{align-items:center;gap:clamp(36px,4vw,72px)}
+.chap div{display:grid;gap:28px;width:min(36vw,560px);margin-right:clamp(0px,2vw,40px)}
 
 .words{flex-direction:column;align-items:flex-start;justify-content:center;gap:min(3svh,24px)}
 .words h2{white-space:nowrap;font-size:min(8vw,16svh)}
@@ -75,20 +69,13 @@
   .story{--h:calc(100svh - 250px);--gap:88px}
   .s{padding-block:84px 116px}
   .s p{font-size:18px}
-  .s--open img{height:min(24svh,34vw)}
-  .s--open p,.s--pic p{width:78vw}
-  .s--open{justify-content:center}
-  .s--pic{--h:min(100svh - 420px,92vw);flex-direction:column;align-items:flex-start;justify-content:center}
-  .s--say h2{width:88vw;font-size:clamp(48px,16vw,96px)}
+  .s--say{gap:22px}.s--say h2{width:88vw;font-size:min(12.500vw,8svh)}
   .s--say p{width:82vw}
-  .draw svg{max-width:none;width:112vw;height:auto}
+  .draw svg{max-width:none;width:74vw;height:auto}
   .s--before{flex-direction:column;width:100vw;padding-inline:20px;gap:12px}
   .s--before img{height:44svh;margin-block:-20px}
   .s--before div{gap:12px}.s--before h2{font-size:42px}
-  .steps{--h:calc(100svh - 340px);gap:44px}
-  .step{flex-direction:column;align-items:flex-start;gap:18px;width:max(236px,calc(var(--h)*.47))}
-  .step figcaption{width:auto;min-height:104px;padding:0}
-  .step h3{font-size:19px;margin-bottom:4px}.step p{font-size:16px}
+  .chap{gap:28px}.chap div{width:84vw;margin-right:12px}.chap h2{font-size:52px}
   .words h2{font-size:12.500vw}.words p{width:82vw}
   .s--build{flex-direction:column;align-items:flex-start;justify-content:center;gap:32px}
   .s--build div{max-width:88vw}
