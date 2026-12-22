@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bayon&family=Noto+Sans:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case-study.css?v=9">
-<link rel="stylesheet" href="case-coffeehouse.css?v=10">
+<link rel="stylesheet" href="case-coffeehouse.css?v=11">
 <link rel="stylesheet" href="nav.css?v=9">
 <link rel="stylesheet" href="ending.css?v=9">
 <link rel="prefetch" href="index.html">
@@ -26,7 +26,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="topbar"><a class="back" href="index.html#map">← All work</a><span>Brand · App design · Frontend</span></div>
+    <div class="topbar"><a class="back" href="index.html#map">← All work</a><a class="visit" href="https://coffeehouse.world" target="_blank" rel="noopener">Visit website <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div>
     <div class="hero-grid">
       <div>
         <img class="wordmark" src="img/coffeehouse/wordmark.svg" width="282" height="38" alt="Coffeehouse">
@@ -40,8 +40,8 @@
         </dl>
       </div>
       <div class="hero-phones" aria-hidden="true">
-        <div class="phone p1" data-par="0.06"><div class="screen"><img src="img/coffeehouse/discover.webp" alt="" loading="lazy"></div></div>
-        <div class="phone p2" data-par="-0.04"><div class="screen"><img src="img/coffeehouse/page.webp" alt="" loading="lazy"></div></div>
+        <div class="phone p1" data-par="0.06"><div class="screen"><img src="img/coffeehouse/reading.webp" alt="" loading="lazy"></div></div>
+        <div class="phone p2" data-par="-0.04"><div class="screen"><img src="img/coffeehouse/home.webp" alt="" loading="lazy"></div></div>
         <div class="phone p3" data-par="0.1"><div class="screen"><img src="img/coffeehouse/member.webp" alt="" loading="lazy"></div></div>
       </div>
     </div>
@@ -63,12 +63,22 @@
 </section>
 
 <section class="stats" id="challenge">
-  <div class="wrap two">
-    <div>
-      <h2 class="rv d1">The hardest part was a membership model nobody had seen before.</h2>
-      <p class="lead rv d2">In 2025 the home screen looked like a trading app. It opened with total value, daily profit and loss, and a list of Tokens. It was hard to see why anyone would buy one, or how it worked.</p>
+  <div class="wrap">
+    <h2 class="rv">The hardest part was a membership model nobody had seen before.</h2>
+    <div class="ba">
+      <div class="rv">
+        <p class="lead">In 2025 the app had a Tokens tab, and it looked like a trading app. It was hard to see why anyone would buy a Token, or how it worked.</p>
+        <h3>What I changed</h3>
+        <p class="lead">The Tokens tab became Coffeehouses. It opens with people and their posts instead of prices. I changed the words too:</p>
+        <div class="renamed">
+          <p><s>Portfolio</s> <b>Token Collection</b></p>
+          <p><s>Launch Token</s> <b>Open Yours</b></p>
+          <p><s>Exclusive content</s> <b>Members</b></p>
+        </div>
+      </div>
+      <figure class="rv d1"><img class="before" src="img/coffeehouse/tokens-2025.webp" width="496" height="910" alt="The Tokens tab in 2025: a Token Portfolio with total value, daily profit and loss, and a list of Tokens" loading="lazy"><figcaption>2025</figcaption></figure>
+      <figure class="rv d2"><div class="phone"><div class="screen"><img src="img/coffeehouse/coffeehouses.webp" alt="The Coffeehouses tab today: your Coffeehouses, their Series and the latest posts" loading="lazy"></div></div><figcaption>Today</figcaption></figure>
     </div>
-    <img class="before rv d1" src="img/coffeehouse/portfolio-2025.webp" width="900" height="1257" alt="The 2025 home screen: a Token Portfolio with total value, daily profit and loss, and a list of Tokens" loading="lazy">
   </div>
 </section>
 
@@ -78,16 +88,16 @@
     <p class="lead rv d2">Every Coffeehouse has its own Token. Holding it makes you a member.</p>
     <div class="scrolly">
       <div class="steps">
-        <div class="step" data-i="0"><h3>Find a Coffeehouse.</h3><p>Discover brings Coffeehouses and Series together by topic, and shows what is trending today.</p></div>
-        <div class="step" data-i="1"><h3>Look around.</h3><p>Every Coffeehouse has a host, a Channel for conversation, a Journal for longer posts and its own members. The public side is open to anyone.</p></div>
+        <div class="step" data-i="0"><h3>Find a Coffeehouse.</h3><p>Discover lists Coffeehouses by topic. Here, someone finds Design People.</p></div>
+        <div class="step" data-i="1"><h3>Look around.</h3><p>Design People has a host, a Channel for conversation, a Journal for longer posts and its own members.</p></div>
         <div class="step" data-i="2"><h3>Join, or add it to your Watchlist.</h3><p>The page says what membership opens: the Channel and the members-only posts. The Watchlist is the free way to keep up.</p></div>
         <div class="step" data-i="3"><h3>Choose an amount.</h3><p>There is no fixed subscription price. The Token of the Coffeehouse is the membership.</p></div>
         <div class="step" data-i="4"><h3>You’re in.</h3><p>The new member lands inside, with the conversation and the Series in front. The Token can be sold at any time, and selling all of it means leaving.</p></div>
       </div>
       <div class="sticky" aria-hidden="true">
         <div class="phone"><div class="screen" id="flowScreen">
-          <img class="on" src="img/coffeehouse/discover.webp" alt="">
-          <img src="img/coffeehouse/page.webp" alt="" loading="lazy">
+          <img class="on" src="img/coffeehouse/trending.webp" alt="">
+          <img src="img/coffeehouse/design-people.webp" alt="" loading="lazy">
           <img src="img/coffeehouse/join.webp" alt="" loading="lazy">
           <img src="img/coffeehouse/amount.webp" alt="" loading="lazy">
           <img src="img/coffeehouse/member.webp" alt="" loading="lazy">
@@ -99,17 +109,10 @@
 </section>
 
 <section id="wallet">
-  <div class="wrap two" style="align-items:center">
-    <div>
-      <h2 class="rv d1">All your Coffeehouses in one Wallet.</h2>
-      <p class="lead rv d2">Each Token is a card in the colours of its Coffeehouse. Tokens can be bought and sold at any time. The old names changed too:</p>
-      <div class="renamed rv d2">
-        <p><s>Portfolio</s><b>Token Collection</b></p>
-        <p><s>Launch Token</s><b>Open Yours</b></p>
-        <p><s>Exclusive content</s><b>Members</b></p>
-      </div>
-    </div>
-    <div class="gallery rv" style="margin-top:0"><div class="phone"><div class="screen"><img src="img/coffeehouse/collection.webp" alt="The Wallet with a collection of three Tokens" loading="lazy"></div></div></div>
+  <div class="wrap">
+    <h2 class="rv">All your Coffeehouses in one Wallet.</h2>
+    <p class="lead rv d1">Each Token is a card in the colours of its Coffeehouse. Tokens can be bought and sold at any time.</p>
+    <img class="close rv d2" src="img/coffeehouse/wallet-close.webp" width="1320" height="745" alt="Close-up of the Wallet: Token cards for The Film Club, The Reading Room and Slow Living Club" loading="lazy">
   </div>
 </section>
 
@@ -142,29 +145,18 @@
       <image href="img/coffeehouse/mark.webp" x="-40" y="-40" width="560" height="400"/>
     </svg>
       </div>
-      <div class="panel rv d1">
-        <span class="label">Colour</span>
-        <div class="swatches">
-          <div class="sw" style="background:#fb8751">Pumpkin</div>
-          <div class="sw" style="background:#f06769">Coral</div>
-          <div class="sw" style="background:#0092ca;color:#fff">Iris</div>
-          <div class="sw" style="background:#3b3a40;color:#fff">Jet</div>
-        </div>
-        <span class="label" style="display:block;margin-top:36px">Type</span>
-        <div class="typescale" style="margin-top:8px">
-          <div><span class="bayon">Get closer</span><small>Bayon, headlines</small></div>
-          <div><span style="font-size:20px">A place for your people</span><small>SF Pro and Noto Sans, app</small></div>
-        </div>
-      </div>
-      <div class="panel build rv">
-        <h3>The app’s button, from design to code.</h3>
+      <div class="panel type rv d1">
+        <span class="label">Type</span>
+        <p class="bayon">Get closer.</p>
+        <p class="sys">A place for your people.</p>
+        <p class="names">Bayon for headlines. SF Pro and Noto Sans in the app.</p>
         <span class="btn">Join Coffeehouse</span>
-        <pre tabindex="0" aria-label="Excerpt from the app's button component"><code>// CSS linear-gradient(173.31deg,
-// start 36.86%, end 94.63%): the orange
-// holds through the label's top half
-gradientLocations = [0.3686, 0.9463]
-gradientStart = { x: 0.48, y: -0.32 }
-gradientEnd = { x: 0.52, y: 1.32 }</code></pre>
+      </div>
+      <div class="colours rv">
+        <div style="background:#fb8751">Pumpkin</div>
+        <div style="background:#f06769">Coral</div>
+        <div style="background:#0092ca;color:#fff">Iris</div>
+        <div style="background:#3b3a40;color:#fff">Jet</div>
       </div>
     </div>
   </div>
