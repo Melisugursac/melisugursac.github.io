@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<script>if(/^#arrive/.test(location.hash)){const from=location.hash.slice(8);history.replaceState(null,"",location.pathname+location.search);if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const c=document.documentElement.classList;c.add("is-landing");if(from)c.add("from-case","from-"+from);setTimeout(()=>c.remove("is-landing"),3000)}}</script>
-<link rel="stylesheet" href="home.css?v=9">
+<script>if(/^#arrive/.test(location.hash)){const from=location.hash.slice(8);history.replaceState(null,"",location.pathname+location.search);if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const c=document.documentElement.classList;c.add("is-landing");c.add("from-case","from-"+(from||"coffeehouse"));setTimeout(()=>{c.remove("is-landing");c.add("is-home")},3000)}}</script>
+<link rel="stylesheet" href="home.css?v=10">
 <link rel="stylesheet" href="nav.css?v=9">
-<link rel="stylesheet" href="ending.css?v=9">
+<link rel="stylesheet" href="ending.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -100,7 +100,7 @@
     </div>
   </section>
 
-  <article class="work wrap" id="map">
+  <article class="work wrap" data-project="coffeehouse" id="map">
     <div class="work__text">
       <h2><span class="pick">Coffeehouse<i class="sel" aria-hidden="true"></i></span></h2>
       <p>A social network where people can get closer to the people and communities they care about. I design the app and build its frontend, live on iOS and Android.</p>
@@ -113,7 +113,7 @@
     </a>
   </article>
 
-  <article class="work wrap">
+  <article class="work wrap" data-project="indaco">
     <div class="work__text">
       <h2><span class="pick">Indaco<i class="sel" aria-hidden="true"></i></span></h2>
       <p>A live shopping app where you could not really shop. I was the first designer on a product built by developers only, and redesigned it around the shopping.</p>
@@ -126,7 +126,7 @@
     </a>
   </article>
 
-  <article class="work wrap">
+  <article class="work wrap" data-project="beautyline">
     <div class="work__text">
       <h2><span class="pick">Beautyline<i class="sel" aria-hidden="true"></i></span></h2>
       <p>A brand refresh for a beauty centre in Tivoli, the four campaigns that came with it, and its new website.</p>
@@ -139,7 +139,7 @@
     </a>
   </article>
 
-  <article class="work wrap">
+  <article class="work wrap" data-project="useless">
     <div class="work__text">
       <h2><span class="pick">Useless<i class="sel" aria-hidden="true"></i></span></h2>
       <p>Swapping with strangers is a trust problem. A concept app I researched, branded, designed and tested with four people.</p>
@@ -195,7 +195,7 @@
   </div>
 </nav>
 <script src="js/vendor/gsap.min.js"></script>
-<script src="home.js?v=9"></script>
+<script src="home.js?v=10"></script>
 <script src="nav.js?v=9"></script>
 </body>
 </html>

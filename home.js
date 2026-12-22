@@ -88,8 +88,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Running only while it can be seen; the visitor's own pause always wins
   let held = false;
   let seen = true;
-  let arriving = false;
-  const run = () => tl.paused(held || arriving || !seen || document.hidden);
+  const run = () => tl.paused(held || !seen || document.hidden);
   const end = { idea: P - 0.05, product: U - 0.05, people: E - 0.05 };
   words.forEach((w) => w.addEventListener('click', () => {
     if (still || held) tl.time(end[w.dataset.go]);
@@ -112,23 +111,36 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe($('.stage'));
   document.addEventListener('visibilitychange', run);
 
-  // coming from the end of a story: the app icon flies from the middle of the screen into the loop
-  const page = document.documentElement.classList;
-  if (page.contains('is-landing')) {
-    arriving = true;
-    tl.time(U - 0.01);
-    show();
-    scrollTo({ top: 0, behavior: 'instant' });
-    const to = $('.icon').getBoundingClientRect();
-    const from = parseFloat(getComputedStyle(document.body, '::after').width);
-    gsap.fromTo('.stage', {
-      x: innerWidth / 2 - (to.left + to.width / 2),
-      y: innerHeight / 2 - (to.top + to.height / 2),
-      scale: from / to.width,
-    }, { x: 0, y: 0, scale: 1, transformOrigin: '50% 51.515%', duration: 0.95, delay: page.contains('from-case') ? 0.4 : 0, ease: 'power3.inOut', clearProps: 'transform', onComplete: () => { arriving = false; run(); } });
-    page.remove('is-landing');
-  }
   run();
+})();
+
+/* Coming from the end of a case: the home page opens on that project, and the icon flies into its picture */
+(() => {
+  const page = document.documentElement.classList;
+  if (!page.contains('from-case')) return;
+  const name = [...page].find((c) => c.startsWith('from-') && c !== 'from-case').slice(5);
+  const work = document.querySelector(`[data-project="${name}"]`);
+  if (!work) { page.remove('is-landing'); page.add('is-home'); return; }
+  const place = () => {
+    const r = work.getBoundingClientRect();
+    scrollTo({ top: scrollY + r.top - Math.max(24, (innerHeight - r.height) / 2), behavior: 'instant' });
+  };
+  place();
+  setTimeout(() => {
+    place();
+    const to = (work.querySelector('.logo') || work.querySelector('.phones')).getBoundingClientRect();
+    const from = parseFloat(getComputedStyle(document.body, '::after').width);
+    const x = to.left + to.width / 2 - innerWidth / 2;
+    const y = Math.min(innerHeight * 0.9, to.top + to.height / 2) - innerHeight / 2;
+    const scale = Math.min(1, Math.min(to.width, to.height) / from);
+    const fly = document.body.animate([
+      { transform: 'none', opacity: 1 },
+      { opacity: 1, offset: 0.7 },
+      { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: 0 },
+    ], { pseudoElement: '::after', duration: 1000, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
+    fly.onfinish = () => page.add('is-home');
+    setTimeout(() => page.remove('is-landing'), 250);
+  }, 350);
 })();
 
 /* Project pictures: the pieces in front rise into place the first time you reach them */

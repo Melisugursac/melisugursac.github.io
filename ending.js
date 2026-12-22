@@ -1,5 +1,5 @@
 /* The end of every case: after the last screen there is a short rest, then scrolling shrinks the page
-   into the project's icon and the home page takes it from there. Reduced motion: the page just ends. */
+   into the project's icon and the home page opens on that project. Reduced motion: the page just ends. */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const main = document.querySelector('[data-ending]');
@@ -9,14 +9,14 @@
   const tile = document.createElement('div');
   box.className = 'leave';
   page.className = 'leave__page';
-  tile.className = `ending${name ? ` ending--${name}` : ''}`;
+  tile.className = `ending ending--${name}`;
   main.before(box);
   // the cover, the name, the story and the footer leave together; the dock stays where it is
   page.append(...[...document.body.children].filter((el) => el.matches('.case__cover, .is-case > .top, .hero, main, footer')));
   box.append(page, tile);
 
-  const REST = 0.3; // in screens
-  const SHRINK = 0.9;
+  const REST = 0.8; // in screens: the last screen stays put for this long
+  const SHRINK = 1.6;
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const mix = (a, b, p) => a + (b - a) * p;
   let vh = 0;
@@ -51,7 +51,7 @@
     page.style.transform = `scale(${s})`;
     page.style.clipPath = `inset(${tall - vh}px ${(W - w / s) / 2}px 0 round ${r / s}px)`;
     page.style.opacity = 1 - clamp((p - 0.35) / 0.25);
-    if (p === 1 && !gone) { gone = true; location.href = `index.html#arrive${name && `-${name}`}`; }
+    if (p === 1 && !gone) { gone = true; location.href = `index.html#arrive-${name}`; }
   };
   const tick = (t) => {
     if (gone) { frame = 0; return; }
@@ -86,9 +86,9 @@
   const settle = () => {
     const p = (scrollY - far) / vh;
     if (gone || touch || p <= REST || !armed) return;
-    scrollTo({ top: p > REST + SHRINK * 0.4 ? box.offsetHeight : far, behavior: 'smooth' });
+    scrollTo({ top: p > REST + SHRINK * 0.6 ? box.offsetHeight : far, behavior: 'smooth' });
   };
-  const later = () => { clearTimeout(idle); idle = setTimeout(settle, 220); };
+  const later = () => { clearTimeout(idle); idle = setTimeout(settle, 500); };
   addEventListener('scroll', () => { wake(); later(); }, { passive: true });
   ['wheel', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, () => { asked = true; if (scrollY <= far + 1) armed = true; }, { passive: true, capture: true }));
   addEventListener('touchstart', () => { touch = asked = true; if (scrollY <= far + 1) armed = true; }, { passive: true });

@@ -14,11 +14,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bayon&family=Noto+Sans:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case-study.css?v=9">
-<link rel="stylesheet" href="case-coffeehouse.css?v=14">
+<link rel="stylesheet" href="case-coffeehouse.css?v=15">
 <link rel="stylesheet" href="nav.css?v=9">
-<link rel="stylesheet" href="ending.css?v=9">
+<link rel="stylesheet" href="ending.css?v=10">
 <link rel="prefetch" href="index.html">
-<link rel="prefetch" href="home.js?v=9">
+<link rel="prefetch" href="home.js?v=10">
 <link rel="prefetch" href="js/vendor/gsap.min.js">
 </head>
 <body>
@@ -52,7 +52,7 @@
   </div>
 </header>
 
-<main id="main" data-ending="">
+<main id="main" data-ending="coffeehouse">
 
 <section id="overview">
   <div class="wrap">
@@ -88,17 +88,20 @@
 
 <section class="flow" id="flow">
   <div class="wrap">
-    <h2 class="rv d1">How to join a Coffeehouse.</h2>
-    <p class="lead rv d2">Every Coffeehouse has its own Token. Holding it makes you a member.</p>
-    <div class="scrolly">
-      <div class="steps">
-        <div class="step" data-i="0"><div><h3>Find a Coffeehouse.</h3><p>Discover lists Coffeehouses by topic. Here, someone finds The Film Club.</p></div></div>
-        <div class="step" data-i="1"><div><h3>Look around.</h3><p>The Film Club has a host, a Channel for conversation, a Journal for longer posts and its own members.</p></div></div>
-        <div class="step" data-i="2"><div><h3>Join, or add it to your Watchlist.</h3><p>The page says what membership opens: the Channel and the members-only posts. The Watchlist is the free way to keep up.</p></div></div>
-        <div class="step" data-i="3"><div><h3>Choose an amount.</h3><p>There is no fixed subscription price. The Token of the Coffeehouse is the membership.</p></div></div>
-        <div class="step" data-i="4"><div><h3>You’re in.</h3><p>The new member lands inside, with the conversation and the Series in front. The Token can be sold at any time, and selling all of it means leaving.</p></div></div>
-      </div>
-      <div class="sticky" aria-hidden="true">
+    <div class="walk">
+      <div class="walk__pin">
+        <div class="walk__say">
+          <h2>How to join a Coffeehouse.</h2>
+          <p class="lead">Every Coffeehouse has its own Token. Holding it makes you a member.</p>
+          <div class="walk__text" id="flowText">
+            <div><h3>Find a Coffeehouse.</h3><p>Discover lists Coffeehouses by topic. Here, someone finds The Film Club.</p></div>
+            <div><h3>Look around.</h3><p>The Film Club has a host, a Channel for conversation, a Journal for longer posts and its own members.</p></div>
+            <div><h3>Join, or add it to your Watchlist.</h3><p>The page says what membership opens: the Channel and the members-only posts. The Watchlist is the free way to keep up.</p></div>
+            <div><h3>Choose an amount.</h3><p>There is no fixed subscription price. The Token of the Coffeehouse is the membership.</p></div>
+            <div><h3>You’re in.</h3><p>The new member lands inside, with the conversation and the Series in front. The Token can be sold at any time, and selling all of it means leaving.</p></div>
+          </div>
+        </div>
+        <div class="walk__phone" aria-hidden="true">
         <div class="phone"><div class="screen" id="flowScreen">
           <img class="on" src="img/coffeehouse/film-trending.webp" alt="">
           <img src="img/coffeehouse/film-page.webp" alt="" loading="lazy">
@@ -107,7 +110,9 @@
           <img src="img/coffeehouse/film-member.webp" alt="" loading="lazy">
         </div></div>
         <div class="progress" id="flowDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        </div>
       </div>
+      <div class="walk__track scrolly" aria-hidden="true"><div class="step" data-i="0"></div><div class="step" data-i="1"></div><div class="step" data-i="2"></div><div class="step" data-i="3"></div><div class="step" data-i="4"></div></div>
     </div>
   </div>
 </section>
@@ -246,8 +251,8 @@
   </div>
 </nav>
 <script src="nav.js?v=9"></script>
-<script src="ending.js?v=9"></script>
-<script src="case-study.js?v=10"></script>
+<script src="ending.js?v=10"></script>
+<script src="case-study.js?v=11"></script>
 <script src="story.js?v=9"></script>
 </body>
 </html>
