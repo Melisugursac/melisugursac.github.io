@@ -203,7 +203,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const seen = new IntersectionObserver((list) => list.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.remove('is-shut'); seen.unobserve(e.target); }
   }), { threshold: 0.35 });
-  document.querySelectorAll('.set').forEach((p) => { p.classList.add('is-shut'); seen.observe(p); });
+  document.querySelectorAll('.set, .phones').forEach((p) => { p.classList.add('is-shut'); seen.observe(p); });
 })();
 
 /* Project names: the one you have scrolled to is selected, like the words in the hero */
