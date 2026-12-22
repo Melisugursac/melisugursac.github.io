@@ -206,6 +206,34 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.phones').forEach((p) => { p.classList.add('is-shut'); seen.observe(p); });
 })();
 
+/* Project parts: the words under the picture switch it. It goes round once by itself, and stops as soon as you choose. */
+document.querySelectorAll('.show').forEach((show) => {
+  const buttons = [...show.querySelectorAll('.show__parts button')];
+  const scenes = [...show.querySelectorAll('.scene')];
+  let at = 0;
+  let timer = 0;
+  let hold = false;
+  const go = (n) => {
+    at = n;
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+    scenes.forEach((s, i) => s.classList.toggle('is-on', i === n));
+  };
+  const stop = () => { clearInterval(timer); timer = 0; watch.disconnect(); };
+  const watch = new IntersectionObserver(([e]) => {
+    clearInterval(timer);
+    timer = e.isIntersecting ? setInterval(() => {
+      if (hold || document.hidden) return;
+      go((at + 1) % scenes.length);
+      if (at === 0) stop();
+    }, 2800) : 0;
+  }, { threshold: 0.6 });
+  buttons.forEach((b, i) => b.addEventListener('click', () => { stop(); go(i); }));
+  show.addEventListener('pointerenter', () => { hold = true; });
+  show.addEventListener('pointerleave', () => { hold = false; });
+  show.addEventListener('focusin', stop);
+  if (!still) watch.observe(show);
+});
+
 /* Project names: the one you have scrolled to is selected, like the words in the hero */
 (() => {
   const names = [...document.querySelectorAll('.pick')];
