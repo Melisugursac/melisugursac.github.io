@@ -16,6 +16,7 @@
   /* scrollytelling */
   const imgs = $$('#flowScreen img'), dots = $$('#flowDots i'), steps = $$('.scrolly .step');
   const setStep = (i) => { imgs.forEach((im, k) => im.classList.toggle('on', k === i)); dots.forEach((d, k) => d.classList.toggle('on', k === i)); steps.forEach((s, k) => s.classList.toggle('on', k === i)); };
-  const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setStep(+e.target.dataset.i); }), { rootMargin: matchMedia('(max-width:980px)').matches ? '-68% 0px -30% 0px' : '-45% 0px -45% 0px' });
+  const here = new Set();
+  const sio = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? here.add(+e.target.dataset.i) : here.delete(+e.target.dataset.i))); if (here.size) setStep(Math.max(...here)); }, { rootMargin: matchMedia('(max-width:980px)').matches ? '-60% 0px -39% 0px' : '-50% 0px -49% 0px' });
   steps.forEach((s) => sio.observe(s)); setStep(0);
 })();

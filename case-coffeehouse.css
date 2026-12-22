@@ -69,3 +69,19 @@ h2+.lead{margin-top:18px;max-width:34em}
   .colours{grid-template-columns:1fr 1fr}
   .colours div{height:160px}
 }
+/* one step at a time: its words stay beside the phone and change together with the screen */
+.scrolly .steps{padding:0}
+.scrolly .step{display:block;min-height:85svh;padding:0;opacity:1}
+.scrolly .step>div{position:sticky;top:calc(50svh - 90px);padding-bottom:40px;visibility:hidden;opacity:0;transition:opacity .35s}
+.scrolly .step.on>div{visibility:visible;opacity:1}
+.scrolly .step h3{margin-top:0}
+.sticky .screen img{transition-duration:.35s}
+@media (max-width:980px){
+  /* the words need room under the phone, so a step keeps them until the next one takes over */
+  .scrolly{display:flex;flex-direction:column}
+  .sticky{margin-bottom:210px}
+  .scrolly .steps{margin-top:-210px}
+  .scrolly .step{min-height:calc(62svh + 230px);margin-bottom:-230px}
+  .scrolly .step:last-child{margin-bottom:0}
+  .scrolly .step>div{top:calc(22svh * 2.164 + 62px);padding-bottom:0}
+}
