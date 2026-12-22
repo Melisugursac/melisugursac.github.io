@@ -1,0 +1,37 @@
+/* Coffeehouse on the case study page: Pumpkin and Jet, Bayon headlines, the app's own button. */
+:root{--ink:#3b3a40;--ink-2:#66656d;--coral:#fb8751;--mint:#fb8751;--action:#c9341f;--mint-soft:#fdeee3;--sun:#ffd21f;--font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Noto Sans',system-ui,sans-serif}
+.eyebrow{color:var(--action)}
+h1,h2,.bayon{font-family:Bayon,var(--font);font-weight:700;letter-spacing:.005em}
+h2{font-size:clamp(44px,5.600vw,76px);line-height:1;max-width:17ch;text-wrap:balance}
+.hero{color:var(--ink)}
+.hero::before{background:#fd9a68}
+.hero .lead{color:var(--ink)}
+.hero h1{margin-top:40px;font-size:clamp(56px,7.600vw,108px);line-height:.95;letter-spacing:.005em}
+.topbar,.meta dt{opacity:1}
+.topbar a.back{color:inherit}
+.wordmark{width:min(100%,380px);height:auto}
+.phone .screen{background:#f1f3f5}
+.leave .leave__page{background:#fff}
+.stats{background:none;color:var(--ink);padding-top:0}
+.stats .eyebrow{color:var(--action)}
+.stats .two{align-items:center}
+.before{width:min(100%,460px);height:auto;margin-inline:auto;mix-blend-mode:multiply}
+.scrolly .step .chip{color:var(--ink)}
+.renamed{display:grid;gap:14px;margin-top:40px}
+.renamed p{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;font:700 clamp(28px,2.700vw,38px)/1.05 Bayon,var(--font)}
+.renamed s{color:#918f98;text-decoration-thickness:2px}
+.renamed b{font-weight:inherit}
+.ds .label{font-size:15px;font-weight:600;color:var(--ink-2)}
+.draw svg{display:block;width:100%;margin-top:12px}
+.lines>*{fill:none;stroke:#0092ca;stroke-width:1.300;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--line,1))}
+.draw image{opacity:var(--fill,1)}
+.bayon{font-size:40px;line-height:1}
+.build{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:20px 48px;align-items:center}
+.build .label{grid-column:1/-1}
+.build h3{max-width:16em}
+.build pre{grid-column:1/-1;margin:8px 0 0;padding:22px 24px;overflow-x:auto;border-radius:var(--r-s);background:var(--paper);font:400 15px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
+.btn{height:56px;padding-inline:28px;background:linear-gradient(173.310deg,#f96541 36.860%,#ee3d50 94.630%);box-shadow:0 10px 22px -6px rgb(238 61 80/.5);font-weight:500;font-size:19px}
+.btn.sec{background:#fff;color:var(--ink);border:0;text-decoration:none}
+.end,.leave__page>footer,body>footer{background:#fb8751;color:var(--ink)}
+.end .lead{color:var(--ink)}
+@media (max-width:600px){.build{grid-template-columns:1fr}.build .btn{justify-self:start}}

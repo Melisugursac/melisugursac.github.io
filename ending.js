@@ -12,7 +12,7 @@
   tile.className = `ending${name ? ` ending--${name}` : ''}`;
   main.before(box);
   // the cover, the name, the story and the footer leave together; the dock stays where it is
-  page.append(...[...document.body.children].filter((el) => el.matches('.case__cover, .is-case > .top, main, footer')));
+  page.append(...[...document.body.children].filter((el) => el.matches('.case__cover, .is-case > .top, .hero, main, footer')));
   box.append(page, tile);
 
   const REST = 0.3; // in screens
