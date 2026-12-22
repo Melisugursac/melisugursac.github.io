@@ -1,65 +1,52 @@
-/* Landing */
+/* Hero: "idea", "product" and "people" are three states of one object, the Indaco live screen.
+   It plays through once on load. After that the visitor is in charge: pick a word, or use the screen. */
 (() => {
   const hero = document.querySelector('.hero');
-  requestAnimationFrame(() => hero?.classList.add('is-ready'));
-
-  /* Reveal blocks as they scroll in */
-  const items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -8% 0px' });
-    items.forEach((el) => io.observe(el));
-  } else items.forEach((el) => el.classList.add('is-in'));
-
-  /* Hero: idea is already there; the pencil makes it a product, then brings it to people.
-     Pass the pencil over "product", then over "people", in that order. */
-  const steps = document.querySelector('.steps');
-  if (!steps || !hero) return;
-  const words = [1, 2, 3].map((n) => steps.querySelector(`.sw[data-n="${n}"]`));
-  const segs = [steps.querySelector('.seg--1'), steps.querySelector('.seg--2')];
-  const svg = steps.querySelector('.steps__line');
-  const pencil = document.querySelector('.pencil');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  let step = 1;
-
-  // Curves from the end of one word to the start of the next, drawn under the text
-  const layout = () => {
-    const b = steps.getBoundingClientRect();
-    svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
-    const at = (el, side) => { const r = el.getBoundingClientRect(); return [side === 'end' ? r.right - b.left : r.left - b.left, r.bottom - b.top - r.height * 0.18]; };
-    [[0, 1], [1, 2]].forEach(([a, c], i) => {
-      const [x1, y1] = at(words[a], 'end'), [x2, y2] = at(words[c], 'start');
-      const dip = Math.max(y1, y2) + 18;
-      segs[i].setAttribute('d', `M${x1} ${y1} C ${x1 + 40} ${dip + 30}, ${x2 - 60} ${dip}, ${x2 - 4} ${y2}`);
-      segs[i].setAttribute('pathLength', '1');
-    });
+  const cap = hero.querySelector('.hero__cap');
+  const phone = hero.querySelector('.phone');
+  const bag = hero.querySelector('.bag');
+  const float = hero.querySelector('.ui__float');
+  const words = [...hero.querySelectorAll('[data-go]')];
+  const text = {
+    idea: 'My sketch of the live screen for Indaco, a live shopping app.',
+    product: 'The same screen, designed. The bag from the sketch opens the products.',
+    people: 'Your turn. Like something, follow the shop, or close the bag and say ciao.',
   };
-  const go = (n) => {
-    if (n !== step + 1) return;
-    step = n; steps.dataset.step = String(n);
-    if (n === 3) hero.classList.add('is-done');
+  let timers = [];
+  const stop = () => { timers.forEach(clearTimeout); timers = []; };
+
+  const shelf = (open) => { phone.classList.toggle('is-open', open); bag.setAttribute('aria-expanded', open); };
+  const go = (step) => {
+    if (hero.dataset.step === step) return;
+    hero.dataset.step = step;
+    words.forEach((w) => w.setAttribute('aria-pressed', w.dataset.go === step));
+    cap.textContent = text[step];
+    shelf(step === 'people');
   };
-  const finish = (delay) => { setTimeout(() => go(2), delay); setTimeout(() => go(3), delay + 700); };
+  const send = (emoji) => {
+    const i = document.createElement('i');
+    i.textContent = emoji;
+    i.style.setProperty('--dx', `${Math.round(Math.random() * 60)}px`);
+    i.addEventListener('animationend', () => i.remove());
+    float.append(i);
+  };
 
-  layout();
-  addEventListener('resize', layout);
-  document.fonts?.ready.then(layout);
-
-  if (reduce) { steps.dataset.step = '3'; step = 3; hero.classList.add('is-done'); return; }
-  if (!fine) { finish(900); return; } // phones and tablets: it plays by itself
-
-  // The pencil follows the cursor over the hero text; its tip is the hit point
-  const tip = [0.9, 0.07]; // where the pencil tip sits in the sticker
-  const text = hero.querySelector('.hero__text');
-  let idle = setTimeout(() => finish(0), 7000); // nobody drew? finish it for them
-  text.addEventListener('pointerenter', () => hero.classList.add('has-pencil'));
-  text.addEventListener('pointerleave', () => hero.classList.remove('has-pencil'));
-  text.addEventListener('pointermove', (e) => {
-    const w = pencil.offsetWidth, h = pencil.offsetHeight;
-    pencil.style.transform = `translate(${e.clientX - w * tip[0]}px, ${e.clientY - h * tip[1]}px)`;
-    const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest('.sw');
-    if (hit) { go(Number(hit.dataset.n)); if (step === 3) clearTimeout(idle); }
+  words.forEach((w) => w.addEventListener('click', () => { stop(); go(w.dataset.go); }));
+  phone.addEventListener('click', (e) => {
+    stop();
+    const b = e.target.closest('button');
+    const wasOpen = phone.classList.contains('is-open');
+    go('people');
+    if (!b) return;
+    if (b === bag) shelf(!wasOpen);
+    else if (b.matches('.like')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+    else if (b.matches('.follow')) {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? 'SEGUITO' : 'SEGUI';
+    } else { shelf(false); send([...b.textContent.replace('Ciao!', '')].slice(0, 1).join('')); }
   });
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) go('people');
+  else timers = [setTimeout(() => go('product'), 2200), setTimeout(() => go('people'), 5200)];
 })();

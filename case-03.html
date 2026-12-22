@@ -2,11 +2,69 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Coffeehouse, Melis Uğursaç</title>
-<meta http-equiv="refresh" content="0; url=case-01.html">
-<link rel="canonical" href="case-01.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From design system to working app, Melis Uğursaç</title>
+<meta name="description" content="When the design system and the code disagree, the code is what ships.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="motion.css">
 </head>
-<body>
-<p>This page is now part of the <a href="case-01.html">Coffeehouse case study</a>.</p>
+<body class="is-case">
+<a class="skip" href="#main">Skip to content</a>
+<div class="case__cover case__cover--ch" aria-hidden="false"><img src="img/coffeehouse-cover.jpg" alt="Coffeehouse: a place to believe in people, beside a creator's page, members and a new-member message" width="2400" height="811"></div>
+<header class="nav container">
+  <a class="nav__link" href="index.html#map">Work</a>
+  <a class="wordmark" href="index.html">Melis Uğursaç</a>
+  <span class="nav__right"><a class="nav__link" href="index.html#about">About</a><a class="nav__link" href="index.html#cv">CV</a></span>
+</header>
+<main id="main" class="case">
+  <section class="case__hero container" aria-labelledby="case-title">
+    <p class="case__meta">Implementation · Coffeehouse</p>
+    <h1 id="case-title">From design system to working app</h1>
+    <p class="case__lead">When the design system and the code disagree, the code is what ships.</p>
+  </section>
+  <article class="case__body">
+    <figure class="part part--fig tokens" aria-label="Coffeehouse design tokens, from the app's theme files">
+  <ul class="sw" role="list">
+    <li><i class="sw--pumpkin"></i><b>Pumpkin</b><code>content.brand</code></li>
+    <li><i class="sw--iris"></i><b>Iris</b><code>content.brand2</code></li>
+    <li><i class="sw--red"></i><b>CCRed</b><code>content.brand3</code></li>
+    <li><i class="sw--jet"></i><b>Jet</b><code>content.primary</code></li>
+    <li><i class="sw--page"></i><b>Page</b><code>background.page</code></li>
+    <li><i class="sw--cream"></i><b>Cream</b><code>background.warm</code></li>
+  </ul>
+<pre class="code"><code>// src/core/theme/ch_colors.ts
+// Surfaces: the one rule for "grey or white?"
+// Screens are grey and hold white cards. Sheets are white and hold grey groups.
+page:       '#F1F3F5',
+card:       '#FFFFFF',
+sheet:      '#FFFFFF',
+sheetGroup: '#ECF0F4',</code></pre>
+  <figcaption>Exported from the Figma design system into the app, and read by every screen.</figcaption>
+</figure>
+    <section class="part"><h2>Designing what I build</h2><p>I design Coffeehouse and I build it. Live now: the mobile app, in React Native, Expo and TypeScript, one design that ships the same on iOS and Android. <span class="fill">In progress: the web version, confirm</span></p></section>
+    <section class="part"><h2>Why one-off screens cost more</h2><p class="part__q">How do you make design and interaction patterns that turn into working interfaces?</p><p>Moving fast as a small team pushes you to build each screen one off, and every one-off screen makes the next one slower and the product less consistent.</p></section>
+    <section class="part"><h2>The code is the source of truth</h2><p>Design tokens come from the code. Colours, type and motion were exported from the Figma design system into the app, and every screen reads them. Before anything new, we reuse: a new piece is proposed as a shared component, never a parallel version. And when the design system and the code disagree, the code is what ships; the difference gets flagged instead of a new value.</p><p>Some rules are small and decide a lot. Screens are grey and hold white cards; sheets are white and hold grey groups.</p></section>
+    <section class="part"><h2>The library the app is built from</h2><p>A shared library the whole app is built from: buttons, chips, tabs, sheets, inputs, progress, tooltips and icons, plus colour tokens by role (content, background, border), a type scale from Display to Label, and motion.</p><p><span class="fill">What it changed for the mobile app, and what the web version reuses so far</span></p><figure class="part part--fig"><div class="slot slot--wide" data-slot="c05-component"><span>A component from sketch to shipped</span></div></figure></section>
+    <section class="part"><h2>My part</h2><dl class="contrib"><div><dt>Defined</dt><dd>The design system</dd></div><div><dt>Designed</dt><dd>Its colours, type and components</dd></div><div><dt>Built</dt><dd>Its frontend components</dd></div></dl></section>
+  </article>
+  <nav class="case__next container" aria-label="More entries">
+    <a class="next next--prev" href="case-02.html"><span class="next__n">02</span><span class="next__t">How people join and take part</span></a>
+    <a class="next" href="case-04.html"><span class="next__n">04</span><span class="next__t">Indaco</span></a>
+  </nav>
+</main>
+<footer class="foot container">
+  <p class="foot__credit">Melis Uğursaç, product designer. <a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></p>
+</footer>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/SplitText.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

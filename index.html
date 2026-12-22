@@ -4,117 +4,135 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Melis Uğursaç, product designer</title>
-<meta name="claude:search" content="A product designer portfolio: a first screen with a big serif line and a halftone portrait, a grid of four project cards with pictures, an about section with facts and a contact footer. Personal website, case studies, CV.">
-<meta name="description" content="Melis Uğursaç is a product designer in Rome. She co-founded Coffeehouse and designs and builds its app.">
+<meta name="description" content="Melis Uğursaç is a product designer in Rome and co-founder of Coffeehouse. Research, UX, UI, brand and frontend.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="home.css">
-<script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="home">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
+<header class="top wrap">
   <a class="top__name" href="./">Melis Uğursaç</a>
-  <nav class="top__links" aria-label="Main">
-    <a href="#work">Work</a>
+  <nav aria-label="Main">
+    <a href="#map">Work</a>
     <a href="#about">About</a>
+    <a href="#cv">CV</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero wrap" data-step="idea" aria-labelledby="hero-title">
     <div class="hero__text">
-      <p class="hero__hi">Hi, I'm Melis, a product designer in Rome.</p>
-      <h1 id="hero-title" class="steps" data-step="1">
-        <span class="ln">From <span class="sw sw--idea" data-n="1">idea</span></span>
-        <span class="ln">to <span class="sw sw--product" data-n="2">product</span></span>
-        <span class="ln">to <span class="sw sw--people" data-n="3"><img class="sw__av" src="img/about-mel-red.webp" alt="" width="1152" height="1224">people</span> using it.</span>
-        <svg class="steps__line" aria-hidden="true"><path class="seg seg--1"/><path class="seg seg--2"/></svg>
+      <h1 id="hero-title">
+        <span>From <button type="button" data-go="idea" aria-pressed="true">idea</button></span>
+        <span>to <button type="button" data-go="product" aria-pressed="false">product</button></span>
+        <span>to <button type="button" data-go="people" aria-pressed="false">people</button> using it.</span>
       </h1>
-      <p class="steps__hint" aria-hidden="true">Draw through the words with the pencil</p>
-      <p class="hero__lead">I co-founded Coffeehouse, and I design and build its app. Before that I worked on live shopping, brands and campaigns, and an app for swapping things with strangers.</p>
-      <p class="hero__acts"><a class="btn btn--go" href="#work">See the work</a> <a class="btn btn--ghost" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></p>
+      <p class="hero__lead">I'm Melis, a product designer in Rome. I co-founded Coffeehouse, where I design the app and build its frontend.</p>
+      <a class="hero__cta" href="#map">See the work</a>
     </div>
-    <img class="pencil" src="img/st-hand.png" alt="" width="455" height="411" aria-hidden="true">
-    <figure class="hero__me">
-      <img src="img/about-mel-red.webp" alt="Melis smiling at the camera, long dark hair, cream knit top, cut out in halftone" width="1152" height="1224">
-      <img class="hero__st hero__st--pin" src="img/st-pin.png" alt="" width="139" height="272">
-    </figure>
-  </section>
 
-  <section class="work" id="work" aria-labelledby="work-title">
-    <div class="work__head">
-      <h2 id="work-title">Selected work</h2>
-      <p>Four projects, 2019 to now</p>
-    </div>
-    <div class="work__grid">
-      <a class="card card--wide reveal" href="case-01.html">
-        <span class="card__pic" style="--ar:2400/811;--bg:#f7f5f0"><img src="img/coffeehouse-cover.jpg" alt="Coffeehouse: a place to believe in people, beside a creator's page and a new-member message" width="2400" height="811" loading="lazy"></span>
-        <span class="card__body">
-          <span class="card__meta"><b>01</b> 2022 to now · Co-founder, product design and frontend</span>
-          <span class="card__name">Coffeehouse</span>
-          <span class="card__line">A social network where people can get closer to the people and communities they care about.</span>
-        </span>
-      </a>
-      <a class="card reveal" href="case-04.html">
-        <span class="card__pic" style="--ar:4/3;--bg:#f2f1f7"><img src="img/indaco/main.jpg" alt="The Indaco logo between two app screens" width="2400" height="1284" loading="lazy"></span>
-        <span class="card__body">
-          <span class="card__meta"><b>02</b> 2021 · Branding, UX and UI, website</span>
-          <span class="card__name">Indaco</span>
-          <span class="card__line">Redesigning a live shopping app around the shopping.</span>
-        </span>
-      </a>
-      <a class="card reveal" href="case-05.html">
-        <span class="card__pic" style="--ar:4/3;--bg:#e9d3c6;--pos:center 40%"><img src="img/beautyline/c3-glow-pass.jpg" alt="The Beautyline Glow Pass card on a peach cloth" width="1900" height="1300" loading="lazy"></span>
-        <span class="card__body">
-          <span class="card__meta"><b>03</b> 2019 and 2026 · Brand refresh and campaigns</span>
-          <span class="card__name">Beautyline Tivoli</span>
-          <span class="card__line">One brand, two moods and four campaigns for a beauty centre in Tivoli.</span>
-        </span>
-      </a>
-      <a class="card card--wide reveal" href="case-06.html">
-        <span class="card__pic card__pic--m43" style="--ar:21/9;--bg:#f6716b"><img src="img/useless/main.jpg" alt="Four Useless screens on a coral background" width="2400" height="1600" loading="lazy"></span>
-        <span class="card__body">
-          <span class="card__meta"><b>04</b> 2020 · Concept app: research, UX and UI</span>
-          <span class="card__name">Useless</span>
-          <span class="card__line">A swap app built around the hard part: meeting a stranger to hand over your things.</span>
-        </span>
-      </a>
-    </div>
-  </section>
-
-  <section class="about" id="about" aria-labelledby="about-title">
-    <h2 id="about-title">About</h2>
-    <div class="about__grid">
-      <div class="about__text reveal">
-        <p class="about__big">I studied industrial design, so I still think about how things are made. Today that means designing an app and writing the code that ships it.</p>
-        <p>I studied in Istanbul and in Bari, lived in Portugal, and settled in Rome. In 2022 I co-founded Coffeehouse with Fede. I design the product and build its frontend in React Native. I like research I can watch happen: a person using an app, getting stuck, and telling me why.</p>
+    <div class="hero__show">
+      <div class="stage">
+        <div class="obj">
+          <img class="sketch" src="img/hero/sketch.svg" width="353" height="485" alt="Pencil sketch of a live shopping screen, with notes: follow button, seamless lives, products on the video, replays">
+          <div class="phone" role="group" aria-label="The Indaco live screen">
+            <img class="phone__photo" src="img/hero/live.jpg" width="768" height="1518" alt="A shop owner live on video in a linen dress">
+            <div class="ui">
+              <div class="ui__top"><span class="live"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 11 6-4v10l-6-4z"/></svg>LIVE</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span></div>
+              <div class="ui__shop"><span class="ui__logo" aria-hidden="true">RIGASU'</span><p>Collezione Primavera<br><small>@Rigasu</small></p><button type="button" class="follow" aria-pressed="false">SEGUI</button></div>
+              <div class="ui__float" aria-hidden="true"></div>
+              <div class="shelf" id="shelf">
+                <p>Prodotti presentati nella diretta</p>
+                <ul role="list">
+                  <li><img src="img/hero/scarpa.jpg" width="300" height="350" alt=""><button type="button" class="like" aria-pressed="false" aria-label="Like the shoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 15 3.5 8.900A4.600 4.600 0 0 1 12 6.500a4.600 4.600 0 0 1 8.500 2.400C20.500 15 12 20 12 20z"/></svg></button><span>Scarpa con tacco</span><b>140.00 €</b></li>
+                  <li><img src="img/hero/maglia.jpg" width="300" height="350" alt=""><button type="button" class="like" aria-pressed="false" aria-label="Like the jumper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 15 3.5 8.900A4.600 4.600 0 0 1 12 6.500a4.600 4.600 0 0 1 8.500 2.400C20.500 15 12 20 12 20z"/></svg></button><span>Maglia</span><b>150.00 €</b></li>
+                  <li><img src="img/hero/felpa.jpg" width="300" height="350" alt=""><button type="button" class="like" aria-pressed="false" aria-label="Like the hoodie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 15 3.5 8.900A4.600 4.600 0 0 1 12 6.500a4.600 4.600 0 0 1 8.500 2.400C20.500 15 12 20 12 20z"/></svg></button><span>Felpa</span><b>150.00 €</b></li>
+                </ul>
+              </div>
+              <div class="chips"><button type="button" aria-label="Send: Ciao, waving">Ciao!👋👋</button><button type="button" aria-label="Send heart eyes">😍😍😍</button><button type="button" aria-label="Send thumbs up">👍👍</button></div>
+              <div class="ui__bar"><button type="button" class="bag" aria-expanded="false" aria-controls="shelf" aria-label="Products in this live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14v12H5zM9 11V7a3 3 0 0 1 6 0v4"/></svg></button><span class="msg" aria-hidden="true">Scrivi un messaggio</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.500"/><circle cx="17" cy="6" r="2.500"/><circle cx="17" cy="18" r="2.500"/><path d="m8 11 7-4M8 13l7 4"/></svg></span></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <dl class="facts reveal">
-        <div><dt>Based in</dt><dd>Rome</dd></div>
-        <div><dt>Studied</dt><dd>Industrial design, Kadir Has University, Istanbul. Erasmus at Politecnico di Bari, 2014 to 2015</dd></div>
-        <div><dt>Speaks</dt><dd>Turkish, Italian, English</dd></div>
-        <div><dt>Works with</dt><dd>Lean UX, user interviews, usability testing, design sprints, Figma, React Native</dd></div>
-        <div><dt>Also</dt><dd>Volunteering with people with disabilities in Portugal, and painting</dd></div>
-      </dl>
+      <p class="hero__cap" aria-live="polite">My sketch of the live screen for Indaco, a live shopping app.</p>
     </div>
+  </section>
+
+  <section class="names wrap" id="map" aria-labelledby="names-title">
+    <h2 id="names-title">Selected work</h2>
+    <ul role="list">
+      <li><a href="case-01.html"><b>Coffeehouse</b><span>Co-founder, product design and frontend</span><time>2022 to now</time></a></li>
+      <li><a href="case-04.html"><b>Indaco</b><span>UX, UI, brand and website</span><time>2021</time></a></li>
+      <li><a href="case-05.html"><b>Beautyline</b><span>Brand and campaigns</span><time>2019 and 2026</time></a></li>
+      <li><a href="case-06.html"><b>Useless</b><span>Research, brand, UX and UI</span><time>2020</time></a></li>
+    </ul>
+  </section>
+
+  <article class="work wrap">
+    <a href="case-01.html">
+      <img src="img/coffeehouse-cover.jpg" width="2400" height="811" alt="Coffeehouse: a place to believe in people, next to pieces of the app" class="work__wide">
+      <div class="work__cap"><h3>Coffeehouse</h3><p>A social network where people can get closer to the people and communities they care about. I design the app and build its frontend, live on iOS and Android.</p><span class="work__go">Read the case</span></div>
+    </a>
+  </article>
+
+  <article class="work work--close">
+    <a href="case-04.html">
+      <div class="work__cap"><h3>Indaco</h3><p>A live shopping app where you could not really shop. I was the first designer on a product built by developers only, and redesigned it around the shopping.</p><span class="work__go">Read the case</span></div>
+      <div class="work__crop"><img src="img/indaco/screens.jpg" width="2000" height="1785" alt="Indaco screens: home with the next live, search by category, a shop page" loading="lazy"></div>
+    </a>
+  </article>
+
+  <article class="work wrap work--set">
+    <a href="case-05.html">
+      <img src="img/beautyline/c2-poster.jpg" alt="Poster taped to a wall: Ciao ciao rasoio" loading="lazy">
+      <img src="img/beautyline/c4-poster.jpg" alt="Poster: Più belle insieme" loading="lazy">
+      <img src="img/beautyline/c3-glow-pass.jpg" alt="The Glow Pass loyalty card" loading="lazy">
+      <div class="work__cap"><h3>Beautyline</h3><p>A brand refresh for a beauty centre in Tivoli, and the four campaigns that came with it.</p><span class="work__go">Read the case</span></div>
+    </a>
+  </article>
+
+  <article class="work work--bleed">
+    <a href="case-06.html">
+      <img src="img/useless/main.jpg" width="2400" height="1600" alt="Four Useless screens on coral: sign in and three onboarding steps" loading="lazy">
+      <div class="work__cap wrap"><h3>Useless</h3><p>Swapping with strangers is a trust problem. A concept app I researched, branded, designed and tested with four people.</p><span class="work__go">Read the case</span></div>
+    </a>
+  </article>
+
+  <section class="about wrap" id="about" aria-labelledby="about-title">
+    <img src="img/hero/melis.webp" width="1152" height="1224" alt="Melis smiling, long dark hair, cream knit top" loading="lazy">
+    <div>
+      <h2 id="about-title">Hello, nice to meet you.</h2>
+      <p>I studied industrial design in Istanbul and Bari, volunteered with people with disabilities in Portugal, and settled in Rome.</p>
+      <p>I take products from idea to working interface: research, UX, UI, brand and frontend. I work in Turkish, Italian and English.</p>
+      <p>Outside of work, I paint.</p>
+    </div>
+  </section>
+
+  <section class="cv wrap" id="cv" aria-labelledby="cv-title">
+    <div class="cv__head"><h2 id="cv-title">Experience</h2><a class="link" href="Melis-Ugursac-CV.pdf" download>Download CV</a></div>
+    <ol role="list">
+      <li><time>2022 to now</time><div><b>Co-founder and product designer, Coffeehouse</b><p>Product concept, UX, interface, design system and the React Native frontend.</p></div></li>
+      <li><time>2019 to 2021, 2026</time><div><b>Freelance brand and UX/UI designer</b><p>Indaco and Beautyline.</p></div></li>
+      <li><time>2017 to 2018</time><div><b>European Voluntary Service, Nazaré, Portugal</b><p>Designed a greenhouse for people with disabilities at the Cercina rehabilitation center.</p></div></li>
+      <li><time>2016</time><div><b>UX intern, Look Agency, Istanbul</b><p>Took part in more than 50 client interviews, and usability testing for the Zubizu app.</p></div></li>
+      <li><time>2012 to 2017</time><div><b>Industrial design, Kadir Has University, Istanbul</b><p>With an Erasmus year at Politecnico di Bari.</p></div></li>
+    </ol>
   </section>
 </main>
 
-<footer class="contact" id="contact">
-  <p class="contact__big">Say hello. <img class="contact__st" src="img/st-letter.png" alt="" width="388" height="374" loading="lazy"></p>
-  <ul class="contact__links" role="list">
-    <li><a href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></li>
-    <li><a href="#contact">LinkedIn</a> <span class="fill">profile link</span></li>
-    <li><a href="#contact">Download CV</a> <span class="fill">CV file</span></li>
-    <li><a href="https://coffeehouse.world">coffeehouse.world</a></li>
+<footer class="contact wrap" id="contact">
+  <h2>Say hello.</h2>
+  <ul role="list">
+    <li><a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/melis-u%C4%9Fursa%C3%A7-796635124/">LinkedIn</a></li>
+    <li><a class="link" href="https://coffeehouse.world">coffeehouse.world</a></li>
   </ul>
-  <p class="contact__credit">Halftone stickers: <span class="fill">pack name and licence</span>.</p>
 </footer>
-
 <script src="home.js"></script>
 </body>
 </html>
