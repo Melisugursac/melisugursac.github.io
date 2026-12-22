@@ -8,30 +8,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&family=Bayon&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=7">
-<link rel="stylesheet" href="nav.css?v=7">
-<link rel="stylesheet" href="story.css?v=7">
+<link rel="stylesheet" href="home.css?v=8">
+<link rel="stylesheet" href="nav.css?v=8">
+<link rel="stylesheet" href="story.css?v=8">
+<link rel="stylesheet" href="ending.css?v=8">
 <link rel="prefetch" href="index.html">
-<link rel="prefetch" href="home.js?v=7">
+<link rel="prefetch" href="home.js?v=8">
 <link rel="prefetch" href="js/vendor/gsap.min.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top top--fixed wrap"><a class="top__name" href="./">Melis Uğursaç</a></header>
 
-<main id="main" class="story">
-<div class="story__view"><div class="track">
+<main id="main" class="story" data-ending="">
 
   <section class="s full s--open">
     <h1><img src="img/coffeehouse/wordmark.svg" width="282" height="38" alt="Coffeehouse"></h1>
   </section>
 
   <section class="s s--say">
-    <h2>The hardest part was a membership model nobody had seen before.</h2>
-    <p>Coffeehouse is a social app where creators open a place for their community, and people join with any amount instead of a subscription. I co-founded it, designed it and built its frontend.</p>
+    <h2>Coffeehouse is a social app where creators open a place for their community.</h2>
+    <p>People join with any amount instead of a subscription, and get closer to the creators and communities they care about. I co-founded it, designed it and built its frontend.</p>
   </section>
 
-  <section class="s full s--before">
+  <section class="s s--say s--mid">
+    <h2>The hardest part was a membership model nobody had seen before.</h2>
+  </section>
+
+  <section class="s s--before">
     <img src="img/coffeehouse/portfolio-2025.webp" width="900" height="1257" alt="The 2025 home screen: a Token Portfolio with total value, daily profit and loss, and a list of Tokens">
     <div><h2>In 2025, the home screen looked like a trading app.</h2>
     <p>It opened with total value, daily profit and loss, and a list of Tokens. It was hard to see why anyone would buy one, or how it worked.</p></div>
@@ -40,23 +44,29 @@
   <section class="s chap">
     <div><h2>Now a Coffeehouse is a place.</h2>
     <p>Every Coffeehouse has a host, a Channel for conversation, a Journal for longer posts, and its own members. Discover brings them together by topic, and anyone can look around before joining.</p></div>
-    <img class="ph" src="img/coffeehouse/discover.webp" width="780" height="1695" alt="Discover, with trending Coffeehouses and Series">
-    <img class="ph" src="img/coffeehouse/page.webp" width="780" height="1695" alt="Slow Living Club, a Coffeehouse page with its Channel">
-    <img class="ph" src="img/coffeehouse/series.webp" width="780" height="1695" alt="Notes from the Kiln, a Series in the Journal">
+    <div class="shots">
+      <img class="ph" src="img/coffeehouse/discover.webp" width="780" height="1695" alt="Discover, with trending Coffeehouses and Series">
+      <img class="ph" src="img/coffeehouse/page.webp" width="780" height="1695" alt="Slow Living Club, a Coffeehouse page with its Channel">
+      <img class="ph" src="img/coffeehouse/series.webp" width="780" height="1695" alt="Notes from the Kiln, a Series in the Journal">
+    </div>
   </section>
 
   <section class="s chap">
     <div><h2>The Token is the way in.</h2>
     <p>Every Coffeehouse has its own Token. Buying any amount makes you a member and opens the Channel and the members-only posts. The Watchlist is the free way to keep up.</p></div>
-    <img class="ph" src="img/coffeehouse/join.webp" width="780" height="1695" alt="The Join page of Design People: buy the Token, or add to the Watchlist for free">
-    <img class="ph" src="img/coffeehouse/amount.webp" width="780" height="1695" alt="Choosing how many Coins to spend on the Token">
-    <img class="ph" src="img/coffeehouse/member.webp" width="780" height="1695" alt="You’re in: the new member sees the Channel and the Series">
+    <div class="shots">
+      <img class="ph" src="img/coffeehouse/join.webp" width="780" height="1695" alt="The Join page of Design People: buy the Token, or add to the Watchlist for free">
+      <img class="ph" src="img/coffeehouse/amount.webp" width="780" height="1695" alt="Choosing how many Coins to spend on the Token">
+      <img class="ph" src="img/coffeehouse/member.webp" width="780" height="1695" alt="You’re in: the new member sees the Channel and the Series">
+    </div>
   </section>
 
   <section class="s chap">
     <div><h2>The Portfolio became a collection.</h2>
     <p>Each Token is now a card in the colours of its Coffeehouse. The value is still there, and Tokens can be bought and sold at any time.</p></div>
-    <img class="ph" src="img/coffeehouse/collection.webp" width="780" height="1695" alt="The Wallet with a collection of three Tokens">
+    <div class="shots">
+      <img class="ph" src="img/coffeehouse/collection.webp" width="780" height="1695" alt="The Wallet with a collection of three Tokens">
+    </div>
   </section>
 
   <section class="s words" aria-label="Words that changed">
@@ -69,8 +79,10 @@
   <section class="s chap">
     <div><h2>Anyone can open one.</h2>
     <p>The setup asks only for the essentials. A checklist covers the rest after launch: the About page, Token Benefits, the Journal, house rules and cash out.</p></div>
-    <img class="ph" src="img/coffeehouse/open.webp" width="780" height="1695" alt="Open a place for your people: the first step of opening a Coffeehouse">
-    <img class="ph" src="img/coffeehouse/checklist.webp" width="780" height="1695" alt="Complete your Coffeehouse, a checklist of six steps">
+    <div class="shots">
+      <img class="ph" src="img/coffeehouse/open.webp" width="780" height="1695" alt="Open a place for your people: the first step of opening a Coffeehouse">
+      <img class="ph" src="img/coffeehouse/checklist.webp" width="780" height="1695" alt="Complete your Coffeehouse, a checklist of six steps">
+    </div>
   </section>
 
   <section class="s full draw" aria-label="The logo and its construction">
@@ -109,7 +121,6 @@ gradientEnd = { x: 0.52, y: 1.32 }</code></pre>
     <p class="s__note">App screens use sample data.</p></div>
   </section>
 
-</div></div>
 </main>
 
 <nav class="dock" aria-label="Site">
@@ -124,7 +135,8 @@ gradientEnd = { x: 0.52, y: 1.32 }</code></pre>
   </ul>
   </div>
 </nav>
-<script src="nav.js?v=7"></script>
-<script src="story.js?v=7"></script>
+<script src="nav.js?v=8"></script>
+<script src="story.js?v=8"></script>
+<script src="ending.js?v=8"></script>
 </body>
 </html>

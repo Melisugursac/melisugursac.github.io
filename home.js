@@ -125,7 +125,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       x: innerWidth / 2 - (to.left + to.width / 2),
       y: innerHeight / 2 - (to.top + to.height / 2),
       scale: from / to.width,
-    }, { x: 0, y: 0, scale: 1, transformOrigin: '50% 51.515%', duration: 0.95, delay: page.contains('from-useless') ? 0.4 : 0, ease: 'power3.inOut', clearProps: 'transform', onComplete: () => { arriving = false; run(); } });
+    }, { x: 0, y: 0, scale: 1, transformOrigin: '50% 51.515%', duration: 0.95, delay: page.contains('from-case') ? 0.4 : 0, ease: 'power3.inOut', clearProps: 'transform', onComplete: () => { arriving = false; run(); } });
     page.remove('is-landing');
   }
   run();

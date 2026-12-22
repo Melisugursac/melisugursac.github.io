@@ -8,19 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=7">
-<link rel="stylesheet" href="nav.css?v=7">
-<link rel="stylesheet" href="story.css?v=7">
+<link rel="stylesheet" href="home.css?v=8">
+<link rel="stylesheet" href="nav.css?v=8">
+<link rel="stylesheet" href="story.css?v=8">
+<link rel="stylesheet" href="ending.css?v=8">
 <link rel="prefetch" href="index.html">
-<link rel="prefetch" href="home.js?v=7">
+<link rel="prefetch" href="home.js?v=8">
 <link rel="prefetch" href="js/vendor/gsap.min.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top top--fixed wrap"><a class="top__name" href="./">Melis Uğursaç</a></header>
 
-<main id="main" class="story story--useless" data-home="#arrive-useless">
-<div class="story__view"><div class="track">
+<main id="main" class="story story--useless" data-ending="useless">
 
   <section class="s full s--open">
     <h1><img src="img/useless/logo.svg" width="540" height="420" alt="Useless"></h1>
@@ -34,25 +34,31 @@
   <section class="s chap">
     <div><h2>Give, take and find your people.</h2>
     <p>Three welcome screens introduce the app: list your unwanted things, pick what you’d like to get, and join groups that match your interests.</p></div>
-    <img class="ph" src="img/useless/onb1.webp" width="780" height="1688" alt="Welcome screen: Do you have old unwanted stuff? Don’t throw it away!">
-    <img class="ph" src="img/useless/onb2.webp" width="780" height="1688" alt="Welcome screen: An easy way to get whatever you need for free">
-    <img class="ph" src="img/useless/onb3.webp" width="780" height="1688" alt="Welcome screen: Find or create your network of swappers">
+    <div class="shots">
+      <img class="ph" src="img/useless/onb1.webp" width="780" height="1688" alt="Welcome screen: Do you have old unwanted stuff? Don’t throw it away!">
+      <img class="ph" src="img/useless/onb2.webp" width="780" height="1688" alt="Welcome screen: An easy way to get whatever you need for free">
+      <img class="ph" src="img/useless/onb3.webp" width="780" height="1688" alt="Welcome screen: Find or create your network of swappers">
+    </div>
   </section>
 
   <section class="s chap">
     <div><h2>It starts with your interests.</h2>
     <p>The interests you choose shape the content and the groups you see. Home shows what is within a short walk, and how many points you have.</p></div>
-    <img class="ph" src="img/useless/interests.webp" width="780" height="1688" alt="Choose your interests, with Outdoors and Photography selected">
-    <img class="ph" src="img/useless/home.webp" width="780" height="1688" alt="Home, with points, search and items to discover">
+    <div class="shots">
+      <img class="ph" src="img/useless/interests.webp" width="780" height="1688" alt="Choose your interests, with Outdoors and Photography selected">
+      <img class="ph" src="img/useless/home.webp" width="780" height="1688" alt="Home, with points, search and items to discover">
+    </div>
   </section>
 
   <section class="s chap">
     <div><h2>One chat carries the whole swap.</h2>
     <p>Each item shows the owner’s rating, their past swaps and the pickup area. Offer a swap, agree on a meetup, mark it as swapped and rate it, all in the same chat.</p></div>
-    <img class="ph" src="img/useless/search.webp" width="780" height="1688" alt="Search results with the distance to each item">
-    <img class="ph" src="img/useless/item.webp" width="780" height="1688" alt="A two-person tent, with its owner’s rating and a map">
-    <img class="ph" src="img/useless/meetup.webp" width="780" height="1688" alt="The chat, where Jane suggests a meetup at a café">
-    <img class="ph" src="img/useless/rated.webp" width="780" height="1688" alt="The same chat after the swap, with the rating">
+    <div class="shots">
+      <img class="ph" src="img/useless/search.webp" width="780" height="1688" alt="Search results with the distance to each item">
+      <img class="ph" src="img/useless/item.webp" width="780" height="1688" alt="A two-person tent, with its owner’s rating and a map">
+      <img class="ph" src="img/useless/meetup.webp" width="780" height="1688" alt="The chat, where Jane suggests a meetup at a café">
+      <img class="ph" src="img/useless/rated.webp" width="780" height="1688" alt="The same chat after the swap, with the rating">
+    </div>
   </section>
 
   <section class="s chap">
@@ -61,38 +67,48 @@
   </section>
 
   <section class="s map">
-    <img class="ph" src="img/useless/events.webp" width="780" height="1688" alt="Nearby, showing events on the map">
-    <img class="ph" src="img/useless/swappoints.webp" width="780" height="1688" alt="Nearby, showing SwapPoints on the map">
-    <img class="ph" src="img/useless/items.webp" width="780" height="1688" alt="Nearby, showing items on the map">
     <small>Map data © OpenStreetMap contributors, Overture Maps</small>
+    <div class="shots">
+      <img class="ph" src="img/useless/events.webp" width="780" height="1688" alt="Nearby, showing events on the map">
+      <img class="ph" src="img/useless/swappoints.webp" width="780" height="1688" alt="Nearby, showing SwapPoints on the map">
+      <img class="ph" src="img/useless/items.webp" width="780" height="1688" alt="Nearby, showing items on the map">
+    </div>
   </section>
 
   <section class="s chap">
     <div><h2>Points keep it fair.</h2>
     <p>Giving earns points and taking spends them. Levels and badges open up more valuable items, so nobody can only take.</p></div>
-    <img class="ph" src="img/useless/listing.webp" width="780" height="1688" alt="List your item, which earns 100 points">
-    <img class="ph" src="img/useless/badges.webp" width="780" height="1688" alt="Badges, with the Beginner, Silver and Gold Swapper levels">
+    <div class="shots">
+      <img class="ph" src="img/useless/listing.webp" width="780" height="1688" alt="List your item, which earns 100 points">
+      <img class="ph" src="img/useless/badges.webp" width="780" height="1688" alt="Badges, with the Beginner, Silver and Gold Swapper levels">
+    </div>
   </section>
 
   <section class="s chap">
     <div><h2>Groups bring hobbies together.</h2>
     <p>People share tips, posts and events in groups. Profiles show swaps, references and friends, which helps when the next swap is with someone new.</p></div>
-    <img class="ph" src="img/useless/groups.webp" width="780" height="1688" alt="Your groups and their feed">
-    <img class="ph" src="img/useless/discover.webp" width="780" height="1688" alt="Groups suggested for you">
-    <img class="ph" src="img/useless/profile.webp" width="780" height="1688" alt="A profile with swaps, references and friends">
+    <div class="shots">
+      <img class="ph" src="img/useless/groups.webp" width="780" height="1688" alt="Your groups and their feed">
+      <img class="ph" src="img/useless/discover.webp" width="780" height="1688" alt="Groups suggested for you">
+      <img class="ph" src="img/useless/profile.webp" width="780" height="1688" alt="A profile with swaps, references and friends">
+    </div>
   </section>
 
   <section class="s wires">
     <h2>Wireframes, with notes sketched on top.</h2>
+    <div>
     <img src="img/useless/wire1.webp" width="1563" height="633" alt="Wireframes of the interest form, home, nearby and messenger, with handwritten notes about notifications, points and events">
     <img src="img/useless/wire2.webp" width="1729" height="460" alt="Wireframes of the camera, search, item description, profile, notifications and groups">
+    </div>
   </section>
 
   <section class="s chap">
     <div><h2>Tested with four people, then simplified.</h2>
     <p>Groups needed to be easier to reach and now have a tab of their own. Notifications and messages were confusing side by side, so notifications moved to a bell on Home. In Nearby, the map now leads and the cards slide sideways.</p></div>
-    <img class="ph" src="img/useless/notifications.webp" width="780" height="1688" alt="Notifications, opened from the bell on Home">
-    <img class="ph" src="img/useless/messages.webp" width="780" height="1688" alt="Messages, in the bottom bar">
+    <div class="shots">
+      <img class="ph" src="img/useless/notifications.webp" width="780" height="1688" alt="Notifications, opened from the bell on Home">
+      <img class="ph" src="img/useless/messages.webp" width="780" height="1688" alt="Messages, in the bottom bar">
+    </div>
   </section>
 
   <section class="s full bands" aria-label="Brand colours">
@@ -106,7 +122,6 @@
     <p class="s__note">App screens use sample data.</p></div>
   </section>
 
-</div></div>
 </main>
 
 <nav class="dock" aria-label="Site">
@@ -121,7 +136,8 @@
   </ul>
   </div>
 </nav>
-<script src="nav.js?v=7"></script>
-<script src="story.js?v=7"></script>
+<script src="nav.js?v=8"></script>
+<script src="story.js?v=8"></script>
+<script src="ending.js?v=8"></script>
 </body>
 </html>
