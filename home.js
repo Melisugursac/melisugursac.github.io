@@ -43,7 +43,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     .fromTo('.icon__tile', { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'power3.inOut' }, P + 0.85);
 
   // people: the icon steps aside and the phone comes into focus behind it
-  tl.fromTo('.icon', { xPercent: 0, yPercent: 0, scale: 1 }, { xPercent: -33, yPercent: 59, scale: 0.27, duration: 0.7, ease: 'power3.inOut' }, U)
+  tl.fromTo('.icon', { xPercent: 0, yPercent: 0, scale: 1 }, { xPercent: -33, yPercent: 25, scale: 0.27, duration: 0.7, ease: 'power3.inOut' }, U)
     .set('.air', { visibility: 'visible' }, U + 0.15)
     .fromTo('.air', { '--air': '0%' }, { '--air': '150%', duration: 0.95, ease: 'power2.out' }, U + 0.15)
     .fromTo('.device', { filter: 'blur(18px)', scale: 1.06 }, { filter: 'blur(0px)', scale: 1, duration: 0.8, ease: 'power2.out' }, U + 0.15)
