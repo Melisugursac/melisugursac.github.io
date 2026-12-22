@@ -1,9 +1,9 @@
-/* Indaco on the case study page: its own purples, Palanquin Dark headlines and Nunito Sans text. */
-:root{--ink:#291435;--ink-2:#5c5268;--line:#e6e2ee;--paper:#f6f4fb;--coral:#613dc1;--mint:#8186c0;--action:#613dc1;--mint-soft:#ece7fa;--sun:#9bd6f4;--font:'Nunito Sans',system-ui,sans-serif;--head:'Palanquin Dark',var(--font);
+/* Indaco on the case study page: its own purples, Palanquin Dark headlines and Nunito text. */
+:root{--ink:#291435;--ink-2:#5c5268;--line:#e6e2ee;--paper:#f6f4fb;--coral:#613dc1;--mint:#8186c0;--action:#613dc1;--mint-soft:#ece7fa;--sun:#9bd6f4;--font:'Nunito',system-ui,sans-serif;--head:'Palanquin Dark',var(--font);
   --shadow:0 2px 6px rgba(41,20,53,.06),0 18px 40px rgba(41,20,53,.12)}
 h1,h2,h3{font-family:var(--head);letter-spacing:-.015em}
-h2,.hero h1,.scrolly .step h3{font-weight:600}
-h3{font-weight:500}
+h2,.hero h1,.scrolly .step h3{font-weight:400}
+h3{font-weight:400}
 .hero::before{background:linear-gradient(160deg,#8186c0,#6f52c6 70%)}
 .hero .brand{display:block;width:min(100%,330px);height:auto}
 .hero h1{max-width:11ch}
@@ -68,10 +68,9 @@ h3{font-weight:500}
 .swatches.five{grid-template-columns:repeat(5,1fr)}
 .wf img{height:auto}
 .wf .swipe{display:none}
-.panel--art{padding:24px!important;display:grid;place-items:center}
-.panel--art img{width:min(100%,400px);height:auto}
-.panel--logo{display:grid;place-items:center}
-.panel--logo img{width:min(78%,360px);height:auto}
+.panel--art{display:grid;grid-template-rows:auto 1fr;gap:20px;place-items:center}
+.panel--art img{width:100%;height:clamp(240px,30vw,380px);object-fit:contain}
+.panel--art .label{justify-self:start}
 .label{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .type-h{font-family:var(--head)}
 .site{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:56px}
