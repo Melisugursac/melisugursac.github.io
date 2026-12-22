@@ -61,6 +61,19 @@
 .s--end div{display:grid;gap:22px;max-width:680px}
 .s--end .s__note{font-size:16px;color:var(--soft)}
 
+/* Useless: its own typeface and ink, the map of Coimbra behind Nearby, and the wireframes side by side */
+.story--useless{--ch:Figtree,system-ui,sans-serif;color:#2c3239}
+.story--useless h2{font-weight:800;font-size:clamp(38px,4.600vw,84px);line-height:1.04;letter-spacing:-.025em}
+.story--useless .s--say h2{max-width:12.500em;font-size:clamp(44px,7.400vw,136px);line-height:1}
+.story--useless .s--open img{width:min(36vw,46svh)}
+.map{position:relative;min-width:100vw;box-sizing:border-box;align-items:center;justify-content:center;gap:clamp(28px,5vw,96px);padding-inline:clamp(28px,6vw,110px);background:url(img/useless/map.webp) 50%/cover}
+.map small{position:absolute;right:20px;bottom:16px;padding:3px 8px;border-radius:6px;background:rgb(255 255 255/.85);font-size:13px}
+.wires{align-items:center}
+.wires h2{width:min(34vw,560px)}
+.wires img{height:min(62svh,633px);width:auto}
+.wires img+img{height:min(45svh,460px)}
+.story--useless .exit::before{background:url(img/useless/logo.svg) 50%/54% auto no-repeat}
+
 /* Scrolling on after the last screen shrinks the page into the app icon, then opens the home page */
 .exit{z-index:0;visibility:hidden;width:var(--w);height:var(--hh);border-radius:var(--r)}
 .exit::before{content:"";position:absolute;left:50%;top:50%;width:var(--t);height:var(--t);translate:-50% -50%;border-radius:inherit;background-color:transparent;opacity:var(--logo,0);scale:calc(.8 + .2*var(--logo,0))}
@@ -81,4 +94,10 @@
   .s--build div{max-width:88vw}
   .s--end{flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;padding-inline:20px}
   .s--end .ph{height:32svh}.s--end div{gap:12px}.s--end h2{font-size:46px}
+  .story--useless .s--say h2{width:88vw;font-size:min(11vw,6.600svh)}
+  .story--useless .chap h2{font-size:42px}
+  .story--useless .s--end h2{font-size:38px}
+  .story--useless .s--open img{width:62vw}
+  .wires h2{width:78vw}
+  .map small{top:26px;bottom:auto}
 }

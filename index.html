@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<script>if(location.hash==="#arrive"){history.replaceState(null,"",location.pathname+location.search);if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const c=document.documentElement.classList;c.add("is-landing");setTimeout(()=>c.remove("is-landing"),3000)}}</script>
+<script>if(/^#arrive/.test(location.hash)){const from=location.hash.slice(8);history.replaceState(null,"",location.pathname+location.search);if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const c=document.documentElement.classList;c.add("is-landing");if(from)c.add("from-"+from);setTimeout(()=>c.remove("is-landing"),3000)}}</script>
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="nav.css">
 </head>
@@ -145,9 +145,9 @@
       <div class="work__links"><a class="btn" href="case-06.html" aria-label="Read the Useless case">Read the case</a></div>
     </div>
     <a class="phones" href="case-06.html" tabindex="-1" aria-hidden="true">
-      <img src="img/work/useless-login.webp" width="624" height="1350" alt="Sign up: find your stuff, find your people" loading="lazy">
-      <img src="img/work/useless-list.webp" width="624" height="1350" alt="Onboarding: don’t throw your old stuff away, list it" loading="lazy">
-      <img src="img/work/useless-network.webp" width="624" height="1350" alt="Onboarding: find or create your network of swappers" loading="lazy">
+      <img src="img/useless/swappoints.webp" width="780" height="1688" alt="Nearby, with SwapPoints on the map" loading="lazy">
+      <img src="img/useless/home.webp" width="780" height="1688" alt="Home, with points, search and items to discover" loading="lazy">
+      <img src="img/useless/groups.webp" width="780" height="1688" alt="Your groups and their feed" loading="lazy">
     </a>
   </article>
 

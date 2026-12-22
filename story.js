@@ -17,7 +17,7 @@
   const paint = () => {
     track.style.transform = `translate3d(${-x.toFixed(1)}px,0,0)`;
     // the construction lines are drawn as their screen comes in, then the logo fills
-    if (!still) {
+    if (draw && !still) {
       const p = (x + innerWidth - draw.offsetLeft) / innerWidth;
       draw.style.setProperty('--line', clamp((p - 0.35) / 0.55).toFixed(3));
       draw.style.setProperty('--fill', clamp((p - 0.85) / 0.25).toFixed(3));
@@ -52,7 +52,7 @@
     view.style.transform = `scale(${s})`;
     view.style.clipPath = `inset(0 ${(W - w / s) / 2}px round ${r / s}px)`;
     view.style.opacity = 1 - clamp((p - 0.35) / 0.25);
-    if (p === 1 && !gone) { gone = true; location.href = 'index.html#arrive'; }
+    if (p === 1 && !gone) { gone = true; location.href = `index.html${story.dataset.home || '#arrive'}`; }
   };
   const tick = (t) => {
     if (gone) { frame = 0; return; }
