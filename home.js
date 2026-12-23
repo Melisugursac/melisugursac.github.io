@@ -1,104 +1,81 @@
 /* Landing page: the hero loop, the project screens and names. */
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Hero loop. idea: the logo in pencil. product: the finished logo as the app icon. people: a phone appears and someone joins. */
-(() => {
+/* Hero loop. idea: a seedling in pencil. product: the plant in colour. people: it becomes metal and flies apart. */
+(async () => {
   const hero = document.querySelector('.hero');
   const $ = (s) => hero.querySelector(s);
-  const $$ = (s) => [...hero.querySelectorAll(s)];
-  const words = $$('[data-go]');
+  const words = [...hero.querySelectorAll('[data-go]')];
   const pause = $('.pause');
+  const canvas = $('.stage__plant');
 
-  const P = 1.4; // product starts
-  const U = 3.3; // people starts
-  const E = U + 4.6; // the phone goes back into thin air
-  const tl = gsap.timeline({ repeat: -1, paused: true, defaults: { immediateRender: false } });
-  tl.addLabel('idea', 0).addLabel('product', P).addLabel('people', U);
+  let plant;
+  let TIMES;
+  try {
+    const file = await import('./plant.js?v=1');
+    TIMES = file.TIMES;
+    plant = file.createPlant(canvas);
+  } catch {
+    // no 3D on this device: the plant in flower, as a picture
+    canvas.remove();
+    $('.stage__still').hidden = false;
+    pause.hidden = true;
+    return;
+  }
 
-  // idea: the pencil draws
-  gsap.set('.pencil path', { strokeDasharray: '1 1.1', strokeDashoffset: 1.04 });
-  gsap.set('.mark', { svgOrigin: '300 340' });
-  tl.set('.pencil', { opacity: 1 }, 0)
-    .fromTo('.guide', { strokeDashoffset: 1.04 }, { strokeDashoffset: 0, duration: 0.45, ease: 'power1.inOut', stagger: 0.07 }, 0)
-    .fromTo('.line', { strokeDashoffset: 1.04 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut', stagger: 0.11 }, 0.15)
-    .fromTo('.hatch', { strokeDashoffset: 1.04 }, { strokeDashoffset: 0, duration: 0.45, ease: 'none' }, 0.95);
-
-  // product: one stroke goes round the sketch and leaves the finished logo, then the icon closes around it
-  const paint = { go: 0, tail: 0, flick: 0 };
-  const strokes = $$('.stroke'); // bowl, lid, tail, flick
-  const BOWL = 0.47; // the bowl's share of the stroke, the lid is the rest
-  const stroke = () => {
-    [paint.go / BOWL, (paint.go - BOWL) / (1 - BOWL), paint.tail, paint.flick].forEach((v, i) => {
-      const x = Math.min(1, Math.max(0, v));
-      strokes[i].style.opacity = x > 0 ? 1 : 0;
-      strokes[i].style.strokeDasharray = `${x} 2`;
-    });
-  };
-  tl.fromTo(paint, { go: 0 }, { go: 1, duration: 0.85, ease: 'power4.inOut' }, P)
-    .fromTo(paint, { tail: 0 }, { tail: 1, duration: 0.3, ease: 'power4.out' }, P + 0.34)
-    .fromTo(paint, { flick: 0 }, { flick: 1, duration: 0.3, ease: 'power4.out' }, P + 0.62)
-    .set('.painted', { opacity: 1 }, P + 0.92)
-    .to('.pencil', { opacity: 0, duration: 0.35, ease: 'none' }, P + 0.5)
-    .fromTo('.mark', { scale: 1 }, { scale: 0.74, duration: 0.55, ease: 'power3.inOut' }, P + 0.85)
-    .fromTo('.icon__tile', { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'power3.inOut' }, P + 0.85);
-
-  // people: the icon steps aside and the phone comes into focus behind it
-  tl.fromTo('.icon', { xPercent: 0, yPercent: 0, scale: 1 }, { xPercent: -33, yPercent: 25, scale: 0.27, duration: 0.7, ease: 'power3.inOut' }, U)
-    .set('.air', { visibility: 'visible' }, U + 0.15)
-    .fromTo('.air', { '--air': '0%' }, { '--air': '150%', duration: 0.95, ease: 'power2.out' }, U + 0.15)
-    .fromTo('.device', { filter: 'blur(18px)', scale: 1.06 }, { filter: 'blur(0px)', scale: 1, duration: 0.8, ease: 'power2.out' }, U + 0.15)
-    .set('.device', { filter: 'none' }, U + 0.96)
-    // a tap on Join
-    .fromTo('.app__touch', { x: 60, y: 90, scale: 1, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }, U + 1.15)
-    .to('.app__touch', { scale: 0.72, duration: 0.1 }, U + 1.68)
-    .to('.app__join', { scale: 0.95, duration: 0.1 }, U + 1.68)
-    .to('.app__join', { scale: 1, duration: 0.35, ease: 'back.out(3)' }, U + 1.8)
-    .to('.app__touch', { scale: 1.5, opacity: 0, duration: 0.3 }, U + 1.8)
-    // the page is now a member's: Trade, one more face, the composer unlocked, a first post
-    .fromTo('.app__join>:first-child', { opacity: 1 }, { opacity: 0, duration: 0.15 }, U + 1.8)
-    .fromTo('.app__join>:last-child', { opacity: 0 }, { opacity: 1, duration: 0.2 }, U + 1.92)
-    .fromTo('.app__new', { '--open': 0, scale: 0 }, { '--open': 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, U + 1.95)
-    .set('.app__count', { textContent: '241' }, 0)
-    .set('.app__count', { textContent: '242' }, U + 2.05)
-    .fromTo('.app__field>:first-child', { opacity: 1 }, { opacity: 0, duration: 0.15 }, U + 2)
-    .fromTo('.app__field>:last-child', { opacity: 0 }, { opacity: 1, duration: 0.2 }, U + 2.12)
-    .fromTo('.app__first', { height: 0, paddingTop: 0, paddingBottom: 0, marginBottom: 0, opacity: 0 }, { height: 'auto', paddingTop: () => gsap.getProperty('.app__post:last-child', 'paddingTop'), paddingBottom: () => gsap.getProperty('.app__post:last-child', 'paddingBottom'), marginBottom: () => gsap.getProperty('.app__post:last-child', 'marginBottom'), opacity: 1, duration: 0.5, ease: 'power3.out' }, U + 2.4);
-  gsap.set('.app__join>:last-child,.app__field>:last-child,.app__first', { opacity: 0 });
-  gsap.set('.app__first', { height: 0, paddingTop: 0, paddingBottom: 0, marginBottom: 0, overflow: 'hidden' });
-
-  // back into thin air, and the pencil starts again on an empty page
-  tl.to('.air', { '--air': '0%', duration: 0.5, ease: 'power2.in' }, E)
-    .fromTo('.device', { filter: 'blur(0px)' }, { filter: 'blur(18px)', scale: 1.05, duration: 0.5, ease: 'power2.in' }, E)
-    .to('.icon', { opacity: 0, scale: 0.22, duration: 0.35, ease: 'power2.in' }, E + 0.1)
-    .set('.air', { visibility: 'hidden' }, E + 0.5)
-    .to({}, { duration: 0.05 }, E + 0.5);
-
+  let t = 0;
+  let clock = 0; // keeps going while t loops, for the slow sway
   let step = 'idea';
   const show = () => {
-    stroke();
-    const t = tl.time();
-    const now = t < P || t >= E + 0.45 ? 'idea' : t < U ? 'product' : 'people';
+    plant.draw(t, clock);
+    const now = t < TIMES.product ? 'idea' : t < TIMES.people ? 'product' : 'people';
     if (now === step) return;
     step = now;
     hero.dataset.step = now;
     words.forEach((w) => w.setAttribute('aria-pressed', w.dataset.go === now));
   };
-  tl.eventCallback('onUpdate', show);
 
   // Running only while it can be seen; the visitor's own pause always wins
-  let held = false;
+  let held = still;
   let seen = true;
-  const run = () => tl.paused(held || !seen || document.hidden);
-  const end = { idea: P - 0.05, product: U - 0.05, people: E - 0.05 };
+  let frame = 0;
+  let last = 0;
+  let slow = 0;
+  const tick = (now) => {
+    frame = requestAnimationFrame(tick);
+    const dt = last ? (now - last) / 1000 : 0;
+    last = now;
+    slow = dt > 0.026 ? slow + 1 : Math.max(0, slow - 2);
+    if (slow > 24) { plant.ease(); slow = 0; }
+    const pass = Math.min(dt, 0.05);
+    t = (t + pass) % TIMES.end;
+    clock += pass;
+    plant.look.x += (aim.x - plant.look.x) * Math.min(1, pass * 4);
+    plant.look.y += (aim.y - plant.look.y) * Math.min(1, pass * 4);
+    show();
+  };
+  const run = () => {
+    const on = !(held || !seen || document.hidden);
+    if (on && !frame) { last = 0; frame = requestAnimationFrame(tick); }
+    if (!on && frame) { cancelAnimationFrame(frame); frame = 0; }
+  };
+
   words.forEach((w) => w.addEventListener('click', () => {
-    if (still || held) tl.time(end[w.dataset.go]);
-    else tl.time(w.dataset.go === 'idea' ? 0 : tl.labels[w.dataset.go]);
+    t = held ? TIMES.still[w.dataset.go] : TIMES[w.dataset.go];
     show();
   }));
 
+  // The plant turns a little towards the pointer
+  const aim = { x: 0, y: 0 };
+  if (matchMedia('(hover:hover)').matches) {
+    hero.addEventListener('pointermove', (e) => { aim.x = (e.clientX / innerWidth) * 2 - 1; aim.y = (e.clientY / innerHeight) * 2 - 1; });
+    hero.addEventListener('pointerleave', () => { aim.x = 0; aim.y = 0; });
+  }
+  new ResizeObserver(() => { plant.resize(); show(); }).observe(canvas);
+
   if (still) {
     pause.hidden = true;
-    tl.time(end.people);
+    t = TIMES.still.product;
     show();
     return;
   }
@@ -110,7 +87,6 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe($('.stage'));
   document.addEventListener('visibilitychange', run);
-
   run();
 })();
 
