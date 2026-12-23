@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=SUSE:wght@600&display=swap" rel="stylesheet">
 <script>if(/^#arrive/.test(location.hash)){const from=location.hash.slice(8);history.replaceState(null,"",location.pathname+location.search);if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const c=document.documentElement.classList;c.add("is-landing","is-held");c.add("from-case","from-"+(from||"coffeehouse"));setTimeout(()=>{c.remove("is-landing","is-held");c.add("is-home")},3500)}}</script>
-<link rel="stylesheet" href="home.css?v=21">
+<link rel="stylesheet" href="home.css?v=22">
 <link rel="stylesheet" href="nav.css?v=11">
 <link rel="stylesheet" href="ending.css?v=11">
 </head>
@@ -107,11 +107,11 @@
 
   <section class="about wrap" id="about" aria-labelledby="about-title">
     <div class="about__text">
-      <h2 id="about-title">Hello, nice to meet you.</h2>
+      <h2 id="about-title">Hello, nice to meet <span class="full"><span class="pick">you<i class="sel" aria-hidden="true"></i></span>.</span></h2>
       <p>I studied industrial design between Istanbul and Bari, spent time volunteering with people with disabilities in Portugal, and eventually made Rome my home. Different places and experiences have shaped the way I see people, design and the world around me.</p>
       <p>I take products from idea to working interface, bringing together research, UX, UI, brand and frontend.</p>
       <p>Fluent in Turkish, Italian and English. Spanish and Portuguese? I understand more than I can say.</p>
-      <a class="btn btn--line" href="Melis-Ugursac-CV.pdf" download>Download CV</a>
+      <a class="btn btn--red" href="Melis-Ugursac-CV.pdf" download>Download CV</a>
     </div>
     <img src="img/hero/melis.webp" width="1152" height="1224" alt="Melis smiling, long dark hair, cream knit top" loading="lazy">
   </section>
@@ -119,7 +119,7 @@
 </main>
 
 <footer class="contact wrap" id="contact">
-  <h2>Say hello.</h2>
+  <h2>Say <span class="full"><span class="pick">hello<i class="sel" aria-hidden="true"></i></span>.</span></h2>
   <ul role="list">
     <li><a class="link" href="mailto:melisugursac@gmail.com">melisugursac@gmail.com</a></li>
     <li><a class="link" href="https://www.linkedin.com/in/melis-u%C4%9Fursa%C3%A7-796635124/">LinkedIn</a></li>
@@ -138,7 +138,7 @@
   </ul>
   </div>
 </nav>
-<script src="home.js?v=23"></script>
+<script src="home.js?v=24"></script>
 <script src="nav.js?v=10"></script>
 </body>
 </html>
