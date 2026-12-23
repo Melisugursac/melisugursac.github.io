@@ -27,12 +27,13 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     run();
   }
 
+  const pointer = matchMedia('(hover:hover)').matches;
   let hand;
   let TIMES;
   try {
-    const file = await import('./hand.js?v=5');
+    const file = await import('./hand.js?v=6');
     TIMES = file.TIMES;
-    hand = file.createHand(canvas);
+    hand = file.createHand(canvas, { all: pointer });
     hand.loading.then(() => show(), picture);
   } catch {
     picture();
@@ -60,8 +61,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     t += pass; // it grows once, then stays and keeps moving
     if (!hand.state.ready) t = Math.min(t, hand.state.drawn ? TIMES.product - 0.05 : 0); // the drawing waits for the pictures
     clock += pass;
-    hand.look.x += (aim.x - hand.look.x) * Math.min(1, pass * 4);
-    hand.look.y += (aim.y - hand.look.y) * Math.min(1, pass * 4);
+    hand.look.x += (aim.x - hand.look.x) * Math.min(1, pass * 3);
+    hand.look.y += (aim.y - hand.look.y) * Math.min(1, pass * 3);
     show();
   };
   function run() {
@@ -75,9 +76,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     show();
   }));
 
-  // The hand leans and turns towards the pointer
+  // The hand turns towards the pointer
   let aim = { x: 0, y: 0 };
-  if (matchMedia('(hover:hover)').matches) {
+  if (pointer) {
     addEventListener('pointermove', (e) => { if (seen) aim = hand.towards(e.clientX, e.clientY); }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => { aim = { x: 0, y: 0 }; });
   }
