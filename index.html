@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=SUSE:wght@600&display=swap" rel="stylesheet">
 <script>if(/^#arrive/.test(location.hash)){const from=location.hash.slice(8);history.replaceState(null,"",location.pathname+location.search);if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const c=document.documentElement.classList;c.add("is-landing","is-held");c.add("from-case","from-"+(from||"coffeehouse"));setTimeout(()=>{c.remove("is-landing","is-held");c.add("is-home")},3500)}}</script>
-<link rel="stylesheet" href="home.css?v=13">
+<link rel="stylesheet" href="home.css?v=14">
 <link rel="stylesheet" href="nav.css?v=10">
 <link rel="stylesheet" href="ending.css?v=11">
 </head>
@@ -35,8 +35,8 @@
 
     <div class="hero__show">
       <div class="stage">
-        <img class="stage__still" src="img/hero/plant.webp" width="1488" height="1227" alt="" hidden>
-        <canvas class="stage__plant" role="img" aria-label="A pencil seedling grows into a red passionflower, is rebuilt as a working machine of gears and plates, and folds back into its seed"></canvas>
+        <img class="stage__still" src="img/hero/hand.webp" width="1488" height="1227" alt="" hidden>
+        <canvas class="stage__canvas" role="img" aria-label="A pencil sketch of an open hand turns into a gold sculpture covered in moss. Daisies grow out of the palm, the hand and the flowers move, then it sinks away and the sketch starts again"></canvas>
       </div>
       <div class="hero__cap"><button type="button" class="pause" aria-label="Pause the animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button></div>
     </div>
@@ -136,7 +136,7 @@
   </ul>
   </div>
 </nav>
-<script src="home.js?v=12"></script>
+<script src="home.js?v=13"></script>
 <script src="nav.js?v=9"></script>
 </body>
 </html>

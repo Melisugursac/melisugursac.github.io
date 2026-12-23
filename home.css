@@ -22,7 +22,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 
 [id]{scroll-margin-top:32px}#home{scroll-margin-top:100px}
 
-/* Hero: one loop, a seedling in pencil, the flower in colour, then its machine replica (plant.js) */
+/* Hero: one loop, a hand drawn in pencil, then in gold and moss with flowers growing out of it (hand.js) */
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center;min-height:min(calc(100svh - 76px),860px);padding-block:0 72px}
 .grid{position:absolute;z-index:-1;left:50%;top:-76px;width:100vw;height:calc(100% + 136px);transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 50% 0/64px 64px,linear-gradient(var(--grid) 1px,transparent 1px) 50% 0/64px 64px;-webkit-mask-image:radial-gradient(ellipse 66% 68% at 50% 46%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 66% 68% at 50% 46%,#000 35%,transparent 100%)}
 .hero h1{font:600 clamp(45px,5.4vw,80px)/1.24 var(--head);letter-spacing:-.03em}
@@ -40,8 +40,8 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 
 .hero__show{min-width:0}
 .stage{position:relative;aspect-ratio:600/660;width:min(100%,calc((100svh - 190px)*.909),620px);margin-inline:auto}
-/* The canvas is larger than the stage, so the parts have room to fly */
-.stage__plant,.stage__still{position:absolute;left:-30%;top:-12%;width:160%;height:124%;max-width:none;z-index:-1;pointer-events:none}
+/* The canvas is larger than the stage, so the flowers and the shadow have room */
+.stage__canvas,.stage__still{position:absolute;left:-30%;top:-12%;width:160%;height:124%;max-width:none;z-index:-1;pointer-events:none}
 .stage__still[hidden]{display:none}
 .hero__cap{display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;color:var(--soft)}
 .pause{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
@@ -123,7 +123,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
   .hero__text{display:contents}
   .hero__show{order:1}
   .stage{width:min(100%,430px)}
-  .stage__plant{-webkit-mask-image:linear-gradient(transparent 7%,#000 17%);mask-image:linear-gradient(transparent 7%,#000 17%)}
+  .stage__canvas{-webkit-mask-image:linear-gradient(transparent 7%,#000 17%);mask-image:linear-gradient(transparent 7%,#000 17%)}
   .hero__lead{order:2;margin-top:0;font-size:18px}
   .hero__cta{order:3;margin-top:0;justify-self:start}
   .work,.about{grid-template-columns:minmax(0,1fr)}

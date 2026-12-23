@@ -1,22 +1,22 @@
 /* Landing page: the hero loop, the project screens and names. */
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Hero loop. idea: a seedling in pencil. product: the plant in colour. people: a machine replica of it, running. */
+/* Hero loop. idea: a hand sculpture in pencil. product: gold, moss and flowers. people: it moves. (hand.js) */
 (async () => {
   const hero = document.querySelector('.hero');
   const $ = (s) => hero.querySelector(s);
   const words = [...hero.querySelectorAll('[data-go]')];
   const pause = $('.pause');
-  const canvas = $('.stage__plant');
+  const canvas = $('.stage__canvas');
 
-  let plant;
+  let hand;
   let TIMES;
   try {
-    const file = await import('./plant.js?v=2');
+    const file = await import('./hand.js?v=1');
     TIMES = file.TIMES;
-    plant = file.createPlant(canvas);
+    hand = file.createHand(canvas);
   } catch {
-    // no 3D on this device: the plant in flower, as a picture
+    // no 3D on this device: the finished sculpture, as a picture
     canvas.remove();
     $('.stage__still').hidden = false;
     pause.hidden = true;
@@ -27,7 +27,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let clock = 0; // keeps going while t loops, for the slow sway
   let step = 'idea';
   const show = () => {
-    plant.draw(t, clock);
+    hand.draw(t, clock);
     const now = t < TIMES.product ? 'idea' : t < TIMES.people ? 'product' : 'people';
     if (now === step) return;
     step = now;
@@ -46,12 +46,12 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
     slow = dt > 0.026 ? slow + 1 : Math.max(0, slow - 2);
-    if (slow > 24) { plant.ease(); slow = 0; }
+    if (slow > 24) { hand.ease(); slow = 0; }
     const pass = Math.min(dt, 0.05);
     t = (t + pass) % TIMES.end;
     clock += pass;
-    plant.look.x += (aim.x - plant.look.x) * Math.min(1, pass * 4);
-    plant.look.y += (aim.y - plant.look.y) * Math.min(1, pass * 4);
+    hand.look.x += (aim.x - hand.look.x) * Math.min(1, pass * 4);
+    hand.look.y += (aim.y - hand.look.y) * Math.min(1, pass * 4);
     show();
   };
   const run = () => {
@@ -65,13 +65,13 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     show();
   }));
 
-  // The plant turns a little towards the pointer
+  // The hand turns a little towards the pointer
   const aim = { x: 0, y: 0 };
   if (matchMedia('(hover:hover)').matches) {
     hero.addEventListener('pointermove', (e) => { aim.x = (e.clientX / innerWidth) * 2 - 1; aim.y = (e.clientY / innerHeight) * 2 - 1; });
     hero.addEventListener('pointerleave', () => { aim.x = 0; aim.y = 0; });
   }
-  new ResizeObserver(() => { plant.resize(); show(); }).observe(canvas);
+  new ResizeObserver(() => { hand.resize(); show(); }).observe(canvas);
 
   if (still) {
     pause.hidden = true;
