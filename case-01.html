@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bayon&family=Noto+Sans:wght@400;500;600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case-study.css?v=9">
-<link rel="stylesheet" href="case-coffeehouse.css?v=24">
+<link rel="stylesheet" href="case-coffeehouse.css?v=25">
 <link rel="stylesheet" href="nav.css?v=10">
 <link rel="stylesheet" href="ending.css?v=11">
 <link rel="prefetch" href="index.html">
@@ -53,6 +53,12 @@
 </header>
 
 <main id="main" data-ending="coffeehouse">
+
+<section id="film" aria-label="The app in 35 seconds">
+  <div class="wrap">
+    <video class="film" src="img/coffeehouse/film.mp4" poster="img/coffeehouse/film-poster.webp" width="1920" height="1080" controls muted playsinline preload="none" aria-label="A 35 second film of the app: find people who love what you love, join their Coffeehouse, get the Token, take part in the Channel and build a collection"></video>
+  </div>
+</section>
 
 <section class="chapter" id="rethinking">
   <div class="wrap">
@@ -233,5 +239,17 @@
 <script src="ending.js?v=10"></script>
 <script src="case-study.js?v=11"></script>
 <script src="story.js?v=9"></script>
+<script>
+/* the film plays while it is on screen, without sound until someone turns it on; it never restarts by itself */
+(() => {
+  const film = document.querySelector('.film');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let mine = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !film.ended && (film.currentTime === 0 || mine)) { mine = false; film.play().catch(() => {}); }
+    else if (!e.isIntersecting && !film.paused) { mine = true; film.pause(); }
+  }, { threshold: .5 }).observe(film);
+})();
+</script>
 </body>
 </html>

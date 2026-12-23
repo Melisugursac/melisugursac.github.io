@@ -144,6 +144,9 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 .intro .lead{margin-top:0}
 .intro .lead+.lead{margin-top:18px}
+/* the film */
+#film{padding-bottom:0}
+.film{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:28px;background:#f1f3f5;box-shadow:0 18px 50px -14px rgb(20 24 28/.24),0 0 0 1px rgb(20 24 28/.06)}
 /* 2025 and today */
 /* one page on the left, the two it became as a smaller pair on the right */
 .versus{display:flex;align-items:flex-start;gap:40px;margin-top:64px}
@@ -232,6 +235,7 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 @media (min-width:1200px){.meta{gap:24px;font-size:14px}.meta dd{white-space:nowrap}}
 @media (max-width:980px){
   .chap{font-size:26px;margin-bottom:20px}
+  .film{border-radius:16px}
   .intro{grid-template-columns:1fr;gap:20px}
   .versus{flex-direction:column;align-items:center;gap:56px;margin-top:40px}
   .versus figure,.versus figure:first-child{width:min(300px,78vw);margin:0}
