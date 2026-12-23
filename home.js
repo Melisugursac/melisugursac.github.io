@@ -100,7 +100,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   run();
 })();
 
-/* Scroll to explore: gone with the first scroll, back at the top of the page */
+/* Scroll to explore: gone with the first scroll, back at the top of the page. On a phone it starts below the
+   screen, so there it goes once it has been in view. */
 (() => {
   const cue = document.querySelector('.cue');
   const text = cue.querySelector('.cue__text');
@@ -111,9 +112,11 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     return b;
   }));
   const check = () => {
+    const end = cue.getBoundingClientRect().bottom + scrollY;
+    const limit = end > innerHeight ? end - innerHeight * 0.8 : 24;
     // two limits, so it can't flicker around one of them
-    if (scrollY > 24) cue.classList.add('is-gone');
-    else if (scrollY < 8) cue.classList.remove('is-gone');
+    if (scrollY > limit) cue.classList.add('is-gone');
+    else if (scrollY < limit - 16) cue.classList.remove('is-gone');
   };
   addEventListener('scroll', check, { passive: true });
   check();
