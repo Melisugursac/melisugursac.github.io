@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=SUSE:wght@600&display=swap" rel="stylesheet">
 <script>if(/^#arrive/.test(location.hash)){const from=location.hash.slice(8);history.replaceState(null,"",location.pathname+location.search);if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const c=document.documentElement.classList;c.add("is-landing","is-held");c.add("from-case","from-"+(from||"coffeehouse"));setTimeout(()=>{c.remove("is-landing","is-held");c.add("is-home")},3500)}}</script>
-<link rel="stylesheet" href="home.css?v=19">
+<link rel="stylesheet" href="home.css?v=20">
 <link rel="stylesheet" href="nav.css?v=11">
 <link rel="stylesheet" href="ending.css?v=11">
 </head>
@@ -41,8 +41,8 @@
         <span>to <button type="button" data-go="people" aria-pressed="false">people<i class="sel" aria-hidden="true"></i></button> using it.</span>
       </h1>
       <p class="hero__lead">I'm Melis, a product designer in Rome. I co-founded Coffeehouse, where I design the app and build its frontend.</p>
-      <a class="btn hero__cta" href="#map">See the work</a>
     </div>
+    <a class="cue" href="#map" aria-label="Scroll to explore"><span class="cue__text" aria-hidden="true">Scroll to explore</span><i class="cue__line" aria-hidden="true"></i></a>
 
     <div class="hero__show">
       <div class="stage">
@@ -138,7 +138,7 @@
   </ul>
   </div>
 </nav>
-<script src="home.js?v=19"></script>
+<script src="home.js?v=20"></script>
 <script src="nav.js?v=10"></script>
 </body>
 </html>

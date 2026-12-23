@@ -100,6 +100,25 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   run();
 })();
 
+/* Scroll to explore: gone with the first scroll, back at the top of the page */
+(() => {
+  const cue = document.querySelector('.cue');
+  const text = cue.querySelector('.cue__text');
+  text.replaceChildren(...[...text.textContent].map((letter, i) => {
+    const b = document.createElement('b');
+    b.textContent = letter;
+    b.style.setProperty('--i', i);
+    return b;
+  }));
+  const check = () => {
+    // two limits, so it can't flicker around one of them
+    if (scrollY > 24) cue.classList.add('is-gone');
+    else if (scrollY < 8) cue.classList.remove('is-gone');
+  };
+  addEventListener('scroll', check, { passive: true });
+  check();
+})();
+
 /* Coming from the end of a case: the home page opens on that project, and the icon flies into its picture */
 (() => {
   const page = document.documentElement.classList;
