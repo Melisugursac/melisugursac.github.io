@@ -118,25 +118,38 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   run();
 })();
 
-/* Scroll to explore: gone with the first scroll, back at the top of the page. On a phone it starts below the
-   screen, so there it goes once it has been in view. */
+/* Scroll to explore: goes away with the scroll, letter by letter, over about a third of a screen, and comes back
+   the same way. On a phone it starts below the screen, so there it only begins once it is well in view. */
 (() => {
   const cue = document.querySelector('.cue');
   const text = cue.querySelector('.cue__text');
-  text.replaceChildren(...[...text.textContent].map((letter, i) => {
+  const line = cue.querySelector('.cue__line');
+  const letters = [...text.textContent].map((letter) => {
     const b = document.createElement('b');
     b.textContent = letter;
-    b.style.setProperty('--i', i);
     return b;
-  }));
+  });
+  text.replaceChildren(...letters);
+  let shown = -1;
   const check = () => {
     const end = text.getBoundingClientRect().bottom + scrollY;
-    const limit = end > innerHeight ? end - innerHeight * 0.6 : 24;
-    // two limits, so it can't flicker around one of them
-    if (scrollY > limit) cue.classList.add('is-gone');
-    else if (scrollY < limit - 16) cue.classList.remove('is-gone');
+    const start = end > innerHeight ? end - innerHeight * 0.75 : 24;
+    const gone = Math.min(1, Math.max(0, (scrollY - start) / (innerHeight * 0.35)));
+    if (gone === shown) return;
+    shown = gone;
+    cue.classList.toggle('is-gone', gone === 1);
+    if (still) { cue.style.opacity = 1 - gone; return; }
+    // each letter takes four tenths of the way, the last one ends with the line
+    letters.forEach((b, i) => {
+      const k = Math.min(1, Math.max(0, (gone - (i / (letters.length - 1)) * 0.6) / 0.4));
+      b.style.opacity = 1 - k;
+      b.style.transform = k ? `translateY(${-0.9 * k}em)` : '';
+      b.style.filter = k ? `blur(${6 * k}px)` : '';
+    });
+    line.style.transform = gone ? `scaleY(${1 - gone})` : '';
   };
   addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', check);
   check();
 })();
 
