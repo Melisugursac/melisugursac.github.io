@@ -162,17 +162,29 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .ring{position:absolute;left:57%;top:6.700%;width:18.400%;height:4.600%;border:3px solid #f96541;border-radius:99px}
 .why{margin-top:110px}
 .chapter h3{font-size:36px}
+/* pieces of the app, without a phone around them: they rise from the bottom edge of their panel */
+.bit{position:relative;height:300px;padding:32px 32px 0;border-radius:24px;overflow:hidden;background:#e4eaef}
+.bit img{display:block;width:100%;max-width:330px;height:auto;margin:0 auto;border-radius:16px;filter:drop-shadow(0 8px 18px rgb(20 24 28/.16))}
 .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;margin:48px 0 0;padding:0}
-.paths li{padding:28px;border-radius:28px;background:#f1f3f5}
+.paths li{padding:12px 12px 28px;border-radius:32px;background:#f1f3f5}
+.paths h4{margin:26px 16px 8px;font:700 34px/1.05 Bayon,var(--font)}
+.paths p{margin:0 16px;font-size:18px;line-height:1.45}
 .paths .pick{background:#3b3a40;color:#fff}
-.paths h4{margin:0 0 10px;font:700 34px/1.05 Bayon,var(--font)}
+.paths .pick .bit{background:linear-gradient(173deg,#fde3d3,#f9d6d2)}
+.versus__h{margin-top:88px}
+.versus__h+.versus{margin-top:36px}
 .words__h{margin-top:110px}
-.words{margin:28px 0 0}
-.words>div{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:26px 0;border-top:1px solid #d0d8e0}
-.words dt{font:700 44px/1 Bayon,var(--font)}
-.words s{display:block;margin-bottom:6px;font-size:26px;color:#626f7a;text-decoration-thickness:2px}
+.words{margin:36px 0 0}
+.words>div{display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:auto 1fr;column-gap:64px;padding:32px 0;border-top:1px solid #d0d8e0}
+.words dt{align-self:end;padding-top:40px;font:700 48px/1 Bayon,var(--font)}
+.words s{display:block;margin-bottom:8px;font-size:28px;color:#626f7a;text-decoration-thickness:2px}
 .words b{font-weight:inherit}
-.words dd{margin:0;font-size:20px;line-height:1.5}
+.words dd{margin:16px 0 0;max-width:24em;font-size:20px;line-height:1.5}
+.words .bit{grid-area:1/2/3/3;display:grid;place-items:center;height:350px;max-width:none;margin:0;padding:24px}
+.words .bit img{max-width:350px}
+.words .two img{position:absolute;width:290px}
+.words .two img:first-child{left:6%;top:28px;transform:rotate(-3deg)}
+.words .two img:last-child{right:6%;top:72px;transform:rotate(3deg)}
 /* joining */
 .walk .chap{margin-bottom:22px}
 .walk__say h2{max-width:none}
@@ -240,9 +252,13 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
   .versus figure>p{margin-top:20px}
   .why,.words__h{margin-top:72px}
   .paths{grid-template-columns:1fr;gap:12px;margin-top:32px}
-  .words>div{grid-template-columns:1fr;gap:10px}
-  .words dt{font-size:38px}
-  .words dd{font-size:18px}
+  .words>div{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:28px 0}
+  .words dt{padding-top:0;font-size:40px}
+  .words dd{margin-top:12px;font-size:18px}
+  .words .bit{grid-area:auto;height:auto;margin-top:22px}
+  .words .two{height:270px}
+  .words .two img{width:62%}
+  .bit{height:260px;padding:24px 24px 0}
   .sys{gap:14px;margin-top:36px}
   .sys .p{padding:24px}
   .sys .half{grid-column:1/-1}
