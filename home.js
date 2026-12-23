@@ -10,7 +10,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = $('.stage__canvas');
 
   let t = 0;
-  let clock = 0; // keeps going while t repeats, for the slow sway
+  let clock = 0; // keeps going when a word sets t back, for the slow sway
   let step = 'idea';
   let held = still;
   let seen = true;
@@ -30,7 +30,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let hand;
   let TIMES;
   try {
-    const file = await import('./hand.js?v=3');
+    const file = await import('./hand.js?v=4');
     TIMES = file.TIMES;
     hand = file.createHand(canvas);
     hand.loading.then(() => show(), picture);
@@ -56,8 +56,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     slow = dt > 0.026 ? slow + 1 : Math.max(0, slow - 2);
     if (slow > 24) { hand.ease(); slow = 0; }
     const pass = Math.min(dt, 0.05);
-    t += pass;
-    if (t > TIMES.end) t -= TIMES.end - TIMES.again; // it grows once, then stays and keeps moving
+    t += pass; // it grows once, then stays and keeps moving
     if (!hand.state.ready) t = Math.min(t, hand.state.drawn ? TIMES.product - 0.05 : 0); // the drawing waits for the pictures
     clock += pass;
     hand.look.x += (aim.x - hand.look.x) * Math.min(1, pass * 4);
@@ -75,7 +74,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     show();
   }));
 
-  // The flowers lean a little towards the pointer
+  // The hand turns a little towards the pointer
   const aim = { x: 0, y: 0 };
   if (matchMedia('(hover:hover)').matches) {
     hero.addEventListener('pointermove', (e) => { aim.x = (e.clientX / innerWidth) * 2 - 1; aim.y = (e.clientY / innerHeight) * 2 - 1; });
