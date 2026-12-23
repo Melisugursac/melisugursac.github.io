@@ -228,7 +228,7 @@ export function createHand(canvas) {
     const r = canvas.getBoundingClientRect(), k = VIEW.h / r.height;
     const x = VIEW.x + (clientX - r.left - r.width / 2) * k - BASE[0], y = VIEW.y + (clientY - r.top - r.height / 2) * k - BASE[1];
     const way = Math.atan2(x, Math.max(260, -y)); // from straight up; the hand itself points at -0.45
-    return { x: clamp((x + 340) / 900, -1, 1) * 1.2, y: clamp((way + 0.45) * 0.24, -0.17, 0.17) };
+    return { x: clamp((x + 340) / 900, -1, 1) * 1.5, y: clamp((way + 0.45) * 0.36, -0.24, 0.24) };
   };
   const view = new Float32Array(4);
   let quality = 1, px = 1;
