@@ -195,8 +195,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.set, .phones').forEach((p) => { p.classList.add('is-shut'); seen.observe(p); });
 })();
 
-/* Project names, "you" in About and "hello" at the end: the one you have scrolled to is selected, like the
-   words in the hero */
+/* Project names, and "hello" at the end: the one you have scrolled to is selected, like the words in the hero */
 (() => {
   const names = [...document.querySelectorAll('.pick')];
   let queued = false;
