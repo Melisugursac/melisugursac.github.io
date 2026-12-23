@@ -157,7 +157,7 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .versus figure>p{margin-top:28px;font-size:17px;line-height:1.45}
 /* the coins in the top bar, where the Wallet opens */
 .versus .screen{position:relative}
-.ring{position:absolute;left:60.6%;top:6.7%;width:17.6%;height:4.7%;border:3px solid #f96541;border-radius:99px}
+.ring{position:absolute;left:57%;top:6.700%;width:18.400%;height:4.600%;border:3px solid #f96541;border-radius:99px}
 .why{margin-top:110px}
 .chapter h3{font-size:36px}
 .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;margin:48px 0 0;padding:0}
@@ -198,13 +198,18 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .kit .phone{width:340px;border-radius:52px;padding:11px;margin-bottom:-190px}
 .kit .screen{border-radius:42px}
 .kit__parts{display:grid;grid-template-columns:150px 1fr;gap:36px;align-items:center;margin:64px 0 56px}
-.kit__parts .pic img{display:block;width:100%;height:auto;border:5px solid #fff;border-radius:30%;box-shadow:0 6px 20px rgb(54 89 102/.24)}
+.kit__parts .pic img{display:block;width:100%;height:auto;border:11px solid #fff;border-radius:34%;box-shadow:0 8px 20px rgb(54 89 102/.28);transform:rotate(-6deg)}
 .kit__parts .tabs{margin-bottom:22px}
 .kit__parts .b{white-space:nowrap}
 .sys .own{display:grid;grid-template-columns:1fr 400px;gap:72px;align-items:center}
 .own>img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 14px 34px -10px rgb(20 24 28/.24)}
-.faces{display:grid;grid-template-columns:repeat(3,minmax(0,130px));gap:52px 36px;list-style:none;margin:44px 0 24px;padding:0}
-.faces img{display:block;width:100%;height:auto;border:5px solid #fff;border-radius:30%;box-shadow:0 6px 20px rgb(54 89 102/.24)}
+/* the journal page: ticket stubs kept from every Coffeehouse */
+.journal{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;list-style:none;margin:40px 0 0;padding:44px 36px;border-radius:10px 22px 22px 10px;background:radial-gradient(#d9d3c6 1.200px,transparent 1.400px) 0 0/20px 20px,#fdfaf3;box-shadow:inset 12px 0 14px -12px rgb(20 24 28/.28),0 14px 34px -14px rgb(20 24 28/.3)}
+.journal li{display:grid;grid-template-columns:40% 1fr;align-items:center;background:#fff;filter:drop-shadow(0 3px 6px rgb(54 89 102/.26));border-radius:14px;padding:10px}
+.journal li:nth-child(1){transform:rotate(-3deg)}.journal li:nth-child(2){transform:translateY(16px) rotate(2.500deg)}.journal li:nth-child(3){transform:rotate(1.500deg)}.journal li:nth-child(4){transform:translateY(12px) rotate(-3deg)}.journal li:nth-child(5){transform:rotate(-1.500deg)}.journal li:nth-child(6){transform:translateY(14px) rotate(3deg)}
+.journal img{display:block;width:100%;height:auto;border-radius:9px}
+.journal span{display:grid;gap:6px;justify-items:start;margin-left:12px;padding-left:14px;border-left:2px dashed #d5dce1;font-size:14px;line-height:18px;color:#65717b}
+.journal .tk{position:static;transform:rotate(-4deg);font-size:34px;line-height:1.100;margin:0}
 .outcome{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px;list-style:none;margin:56px 0 0;padding:0}
 .outcome li{padding-top:20px;border-top:2px solid var(--ink)}
 .outcome h3{font-size:36px}
@@ -232,8 +237,10 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
   .kit__parts{grid-template-columns:minmax(0,1fr);gap:44px;margin:32px 0 40px}
   .kit__parts .pic{width:130px}
   .sys .own{gap:32px}
-  .faces{gap:44px 18px;margin-top:32px}
-  .faces .tk{font-size:34px}
+  .journal{gap:20px;padding:28px 18px;margin-top:28px;grid-template-columns:1fr}
+  .journal li{max-width:270px;grid-template-columns:36% 1fr}
+  .journal li:nth-child(n+5){display:none}
+  .journal li:nth-child(even){justify-self:end}
   .own>img{max-width:320px;margin:0 auto}
   .meta br{display:none}
   .outcome{grid-template-columns:1fr;gap:28px;margin-top:36px}
