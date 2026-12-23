@@ -53,6 +53,26 @@ h2+.lead{margin-top:18px;max-width:34em}
 .walk__phone img{opacity:0}
 .walk__phone img.on{opacity:1}
 .walk__phone .progress{justify-content:center;margin-top:18px}
+/* the join screen picks Add to Watchlist, stays there, then goes to Buy again; twice, and only while its step is open */
+.choose{position:absolute;inset:0;pointer-events:none}
+.choose>*{position:absolute;opacity:0}
+.choose span{inset:0;background:50% 50%/cover}
+.choose i{left:86.700%;width:15%;aspect-ratio:1;margin:-7.500% 0 0 -7.500%;border-radius:50%;background:rgb(59 58 64/.28)}
+@media (prefers-reduced-motion:no-preference){
+  #flowScreen img:nth-of-type(2).on~.choose span{animation:choose 6.500s 2 both}
+  #flowScreen img:nth-of-type(2).on~.choose i{animation:tap 6.500s 2 both}
+}
+@keyframes choose{0%,23%{opacity:0}26%,81%{opacity:1}84%,100%{opacity:0}}
+@keyframes tap{
+  0%,15%{top:60.300%;opacity:0;transform:scale(1.500)}
+  20%{top:60.300%;opacity:1;transform:none}
+  23%{top:60.300%;opacity:1;transform:scale(.8)}
+  29%,30%{top:60.300%;opacity:0;transform:scale(1.300)}
+  31%,73%{top:51.800%;opacity:0;transform:scale(1.500)}
+  78%{top:51.800%;opacity:1;transform:none}
+  81%{top:51.800%;opacity:1;transform:scale(.8)}
+  87%,100%{top:51.800%;opacity:0;transform:scale(1.300)}
+}
 .walk__track{display:block;margin-top:-100svh;pointer-events:none}
 .walk__track .step{min-height:80svh;padding:0;opacity:1}
 .walk__track .step:is(:first-child,:last-child){min-height:125svh}
