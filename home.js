@@ -30,7 +30,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let hand;
   let TIMES;
   try {
-    const file = await import('./hand.js?v=4');
+    const file = await import('./hand.js?v=5');
     TIMES = file.TIMES;
     hand = file.createHand(canvas);
     hand.loading.then(() => show(), picture);
@@ -75,11 +75,11 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     show();
   }));
 
-  // The hand turns a little towards the pointer
-  const aim = { x: 0, y: 0 };
+  // The hand leans and turns towards the pointer
+  let aim = { x: 0, y: 0 };
   if (matchMedia('(hover:hover)').matches) {
-    hero.addEventListener('pointermove', (e) => { aim.x = (e.clientX / innerWidth) * 2 - 1; aim.y = (e.clientY / innerHeight) * 2 - 1; });
-    hero.addEventListener('pointerleave', () => { aim.x = 0; aim.y = 0; });
+    addEventListener('pointermove', (e) => { if (seen) aim = hand.towards(e.clientX, e.clientY); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { aim = { x: 0, y: 0 }; });
   }
   new ResizeObserver(() => { hand.resize(); show(); }).observe(canvas);
 

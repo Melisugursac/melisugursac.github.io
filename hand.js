@@ -20,9 +20,11 @@ const ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (
 const out = (x) => 1 - (1 - clamp(x)) ** 3;
 
 const PLACE = `
-uniform vec4 uView;
+uniform vec4 uView; uniform float uLean;
 const vec2 BASE = vec2(${BASE.join('.,')}.);
 vec4 place(vec2 p) { return vec4((p - uView.xy) / uView.zw * vec2(2., -2.), 0., 1.); }
+/* The arm leans from the wrist: the foot stands still, the hand above it swings as one piece */
+vec2 lean(vec2 p, float by) { vec2 d = p - BASE; float a = by * smoothstep(90., 560., length(d)), c = cos(a), s = sin(a); return BASE + vec2(d.x * c - d.y * s, d.x * s + d.y * c); }
 `;
 /* Turning on its base: the map holds how far each point moves for 0.1 radian, from the real depth of the hand */
 const TURN = `
@@ -32,12 +34,14 @@ vec2 turn(vec2 p, vec4 b) { return (texture(uTurn, (p - b.xy) / (b.zw - b.xy)).r
 
 const LAYER_VS = `#version 300 es
 uniform vec4 uView; uniform vec4 uBox; in vec2 aAt; out vec2 vP;
-void main() { vP = mix(uBox.xy, uBox.zw, aAt); gl_Position = vec4((vP - uView.xy) / uView.zw * vec2(2., -2.), 0., 1.); }`;
+void main() { vP = mix(uBox.xy - 190., uBox.zw + 190., aAt); gl_Position = vec4((vP - uView.xy) / uView.zw * vec2(2., -2.), 0., 1.); }`;
 
 const GROUND_FS = `#version 300 es
-precision highp float; in vec2 vP; out vec4 o; uniform vec4 uBox; uniform sampler2D uA, uB; uniform float uFlowers, uSpread;
+precision highp float; in vec2 vP; out vec4 o; uniform vec4 uBox; uniform sampler2D uA, uB; uniform float uFlowers, uSpread, uLean;
 void main() {
-  vec2 q = (vP - uBox.xy) / (uBox.zw - uBox.xy);
+  vec2 p = vP; p.x -= uLean * 420. * smoothstep(${BASE[1] - 70}., ${BASE[1] - 260}., p.y); // the shadow of the hand and the flowers goes with them
+  vec2 q = (p - uBox.xy) / (uBox.zw - uBox.xy);
+  if (q.x < 0. || q.y < 0. || q.x > 1. || q.y > 1.) discard;
   float d = length((vP - vec2(${BASE.join('.,')}.)) * vec2(1., 1.6));
   o = mix(texture(uA, q), texture(uB, q), uFlowers) * smoothstep(0., 260., uSpread * 1100. - d);
 }`;
@@ -67,7 +71,7 @@ vec4 fingers(vec2 p) {
   return mix(pose(a, x), pose(b, y), f);
 }
 void main() {
-  vec2 p = vP - turn(vP, uBox); p = vP - turn(p, uBox); p = vP - turn(p, uBox);
+  vec2 v = lean(vP, -uLean), p = v - turn(v, uBox); p = v - turn(p, uBox); p = v - turn(p, uBox);
   vec2 q = box(p); vec3 m = texture(uMap, q).rgb;
   float n = noise(p / 46.) * .7 + noise(p / 17.) * .3, tuft = noise(p / 38.);
   float c = smoothstep(0., .07, uCementUp * 1.30 - .02 - m.r - n * .13);
@@ -89,7 +93,7 @@ const INK_VS = `#version 300 es
 in vec2 aP; in vec2 aN; in vec4 aS; // side, half width, time, dryness
 uniform float uPx; uniform vec4 uBox; out vec4 vS; out vec2 vQ; out vec2 vP;
 ${PLACE}${TURN}
-void main() { vec2 p = aP + aN * aS.x * (aS.y + uPx); vS = vec4(aS.x * (aS.y + uPx), aS.yzw); vP = p; vQ = (p - uBox.xy) / (uBox.zw - uBox.xy); gl_Position = place(p + turn(aP, uBox)); }`;
+void main() { vec2 p = aP + aN * aS.x * (aS.y + uPx); vS = vec4(aS.x * (aS.y + uPx), aS.yzw); vP = p; vQ = (p - uBox.xy) / (uBox.zw - uBox.xy); gl_Position = place(lean(p + turn(aP, uBox), uLean)); }`;
 const INK_FS = `#version 300 es
 precision highp float; in vec4 vS; in vec2 vQ; in vec2 vP; out vec4 o; uniform sampler2D uMap; uniform float uT, uPx, uGone;
 void main() {
@@ -103,7 +107,7 @@ void main() {
 const FLOWER_VS = `#version 300 es
 in vec2 aP; in vec4 aT; in vec3 aK; out vec4 vT; out vec3 vK; out vec2 vP;
 ${PLACE}
-void main() { vT = aT; vK = aK; vP = aP; gl_Position = place(aP); }`;
+void main() { vT = aT; vK = aK; vP = aP; gl_Position = place(lean(aP, uLean)); }`;
 const FLOWER_FS = `#version 300 es
 precision highp float; in vec4 vT; in vec3 vK; in vec2 vP; out vec4 o; uniform sampler2D uSheet;
 ${PLACE}
@@ -218,7 +222,14 @@ export function createHand(canvas) {
   loading.then(() => Promise.all([texture('film', 'hand-fingers'), texture('flow', 'hand-flow')])).then(() => { state.moves = true; late = now; }).catch(() => {});
 
   let now = 0, late = 0; // on a slow connection the fingers start when their pictures are here
-  const look = { x: 0, y: 0 };
+  const look = { x: 0, y: 0 }; // x: turn on the base, y: lean from the wrist, in radians
+  /* Where to look for a pointer at this place on the screen: the hand reaches towards it */
+  const towards = (clientX, clientY) => {
+    const r = canvas.getBoundingClientRect(), k = VIEW.h / r.height;
+    const x = VIEW.x + (clientX - r.left - r.width / 2) * k - BASE[0], y = VIEW.y + (clientY - r.top - r.height / 2) * k - BASE[1];
+    const way = Math.atan2(x, Math.max(260, -y)); // from straight up; the hand itself points at -0.45
+    return { x: clamp((x + 340) / 900, -1, 1) * 1.2, y: clamp((way + 0.45) * 0.24, -0.17, 0.17) };
+  };
   const view = new Float32Array(4);
   let quality = 1, px = 1;
   const resize = () => {
@@ -289,7 +300,8 @@ export function createHand(canvas) {
     const b = data.box;
     const live = ease(BLOOM[0], BLOOM[1], t);
     const turnBy = look.x + Math.sin(clock * 0.45) * 0.2 * live;
-    const share = (p) => { gl.uniform4fv(p.u.uView, view); if (p.u.uBox) gl.uniform4f(p.u.uBox, b[0], b[1], b[2], b[3]); if (p.u.uTurnBy) gl.uniform1f(p.u.uTurnBy, turnBy); };
+    const leanBy = look.y + Math.sin(clock * 0.6) * 0.012 * live;
+    const share = (p) => { gl.uniform4fv(p.u.uView, view); if (p.u.uBox) gl.uniform4f(p.u.uBox, b[0], b[1], b[2], b[3]); if (p.u.uTurnBy) gl.uniform1f(p.u.uTurnBy, turnBy); if (p.u.uLean) gl.uniform1f(p.u.uLean, leanBy); };
 
     if (state.ready && t > CEMENT[0]) {
       bind(ground, [['uA', 'ground0'], ['uB', 'ground1']]); share(ground);
@@ -325,5 +337,5 @@ export function createHand(canvas) {
     gl.drawArrays(gl.TRIANGLES, 0, n / 9);
   };
 
-  return { draw, resize, look, loading, state, ease: () => { if (quality > 0.55) { quality *= 0.82; resize(); } } };
+  return { draw, resize, look, towards, loading, state, ease: () => { if (quality > 0.55) { quality *= 0.82; resize(); } } };
 }
