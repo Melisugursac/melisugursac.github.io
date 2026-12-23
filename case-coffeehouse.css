@@ -126,13 +126,15 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .intro .lead+.lead{margin-top:18px}
 #overview{padding-bottom:80px}
 /* 2025 and today */
-.versus{display:grid;grid-template-columns:repeat(3,minmax(0,350px));justify-content:space-between;gap:36px;margin-top:64px}
-.versus figure{margin:0}
-.versus figcaption{margin-bottom:20px;font-weight:600;font-size:18px;text-align:center}
-.versus .phone{width:100%;border-radius:54px;padding:11px}
-.versus .screen{border-radius:44px}
+/* one page on the left, the two it became as a smaller pair on the right */
+.versus{display:flex;align-items:flex-start;gap:40px;margin-top:64px}
+.versus figure{flex:none;width:23.300%;margin:0}
+.versus figure:first-child{width:28.200%;margin-right:auto}
+.versus figcaption{margin-bottom:20px;font-weight:600;font-size:15px;line-height:1.4;text-align:center;white-space:nowrap}
+.versus .phone{width:100%;border-radius:45px;padding:9px}
+.versus .screen{border-radius:36px}
 .before{display:block;width:112.7%;max-width:none;height:auto;margin-left:-6.35%;filter:drop-shadow(0 14px 22px rgb(20 24 28/.22))}
-.versus figure>p{margin-top:28px;font-size:18px;line-height:1.45}
+.versus figure>p{margin-top:28px;font-size:17px;line-height:1.45}
 /* the coins in the top bar, where the Wallet opens */
 .versus .screen{position:relative}
 .ring{position:absolute;left:60.6%;top:6.7%;width:17.6%;height:4.7%;border:3px solid #f96541;border-radius:99px}
@@ -185,8 +187,8 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 @media (max-width:980px){
   .chap{font-size:26px;margin-bottom:20px}
   .intro{grid-template-columns:1fr;gap:20px}
-  .versus{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:40px}
-  .versus figure{width:min(300px,78vw);margin:0 auto}
+  .versus{flex-direction:column;align-items:center;gap:56px;margin-top:40px}
+  .versus figure,.versus figure:first-child{width:min(300px,78vw);margin:0}
   .versus figure>p{margin-top:20px}
   .why,.words__h{margin-top:72px}
   .paths{grid-template-columns:1fr;gap:12px;margin-top:32px}
@@ -213,7 +215,9 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
   .meta{grid-template-columns:repeat(2,auto);justify-content:start;gap:20px 48px}
   .hero .lead{max-width:22em}
   .versus{gap:28px}
-  .versus figure>p,.versus figcaption{font-size:16px}
+  .versus figure{width:25%}
+  .versus figure>p{font-size:16px}
+  .versus figcaption{font-size:14px}
   .kit__parts{grid-template-columns:minmax(0,1fr)}
   .kit__parts .pic{width:130px}
   .sys .own{grid-template-columns:1fr 320px;gap:48px}
