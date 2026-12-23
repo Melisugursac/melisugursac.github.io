@@ -123,7 +123,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!work) { page.remove('is-landing', 'is-held'); page.add('is-home'); return; }
   const place = () => {
     const r = work.getBoundingClientRect();
-    scrollTo({ top: scrollY + r.top - Math.max(24, (innerHeight - r.height) / 2), behavior: 'instant' });
+    scrollTo({ top: scrollY + r.top - Math.max(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav')) || 24, (innerHeight - r.height) / 2), behavior: 'instant' });
   };
   place();
   // The scroll that ended the case can still be running, above all on a trackpad. The page stays on the

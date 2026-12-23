@@ -7,9 +7,10 @@
   const links = [...dock.querySelectorAll('a')];
   const pics = links.map((a) => a.querySelector('i'));
   const names = links.map((a) => a.querySelector('span'));
-  // on the landing page the links are its sections; on a case page they lead back there and Work stays marked
+  // on the landing page the links are its sections, except the CV, which is a file; on a case page they lead
+  // back there and Work stays marked
   const parts = links.map((a) => (a.getAttribute('href')[0] === '#' ? document.querySelector(a.hash) : null));
-  const fixed = parts.includes(null) ? links.findIndex((a) => a.hasAttribute('aria-current')) : -1;
+  const fixed = parts.every((p) => !p) ? links.findIndex((a) => a.hasAttribute('aria-current')) : -1;
   const small = matchMedia('(max-width: 820px)');
   const N = links.length;
   let cell = 0;
@@ -41,7 +42,7 @@
       const shift = wide ? x + w[i] / 2 - (i + 0.5) * cell : 0;
       x += w[i];
       pics[i].style.transform = `translate3d(${shift.toFixed(2)}px,0,0) scale(${k.toFixed(4)})`;
-      names[i].style.transform = wide ? `translate3d(${shift.toFixed(2)}px,${(-50 * (k - 1) + 4).toFixed(2)}px,0)` : '';
+      names[i].style.transform = wide ? `translate3d(${shift.toFixed(2)}px,${(50 * (k - 1) - 4).toFixed(2)}px,0)` : '';
       links[i].style.setProperty('--x', `${shift.toFixed(2)}px`);
     });
     if (wide) {
@@ -69,11 +70,11 @@
   const read = () => {
     if (fixed > -1) { place = fixed; return; }
     const line = innerHeight * 0.45;
-    const tops = parts.map((p) => p.getBoundingClientRect().top - line);
+    const tops = parts.map((p) => (p ? p.getBoundingClientRect().top - line : Infinity));
     let on = 0;
     tops.forEach((y, i) => { if (y < 0) on = i; });
     // the growth slides over to the next picture just before its section arrives
-    const next = tops[on + 1];
+    const next = tops.slice(on + 1).find((y) => y < Infinity);
     const f = next === undefined ? 0 : Math.max(0, 1 - next / (innerHeight * 0.3));
     place = on + f * f * (3 - 2 * f) * 0.5;
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) { on = N - 1; place = on; }
