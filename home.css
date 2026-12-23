@@ -17,6 +17,8 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 .btn svg{display:inline-block;margin-left:8px;vertical-align:-2px;transition:transform .2s}
 .btn:hover svg{transform:translate(2px,-2px)}
 .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn--red{background:var(--red);border-color:var(--red)}
+.btn--red:hover{background:var(--ink);border-color:var(--ink)}
 .link{text-underline-offset:.25em;text-decoration-thickness:1px}
 .link:hover{text-decoration-thickness:2px}
 
@@ -83,6 +85,9 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 .work__text{isolation:isolate}
 .work h2{font-size:clamp(57px,6.7vw,102px);line-height:1.02}
 .pick{position:relative;display:inline-block}
+/* a name with a full stop: they stay on one line, and the selection ends before the stop */
+.full{white-space:nowrap}
+.full>.pick.is-on>.sel{width:calc(100% + .07em)}
 .work__text p{max-width:29em;margin-top:22px;text-wrap:pretty}
 .work__links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 /* One picture per project: the website on a laptop, the phone in front of it, the logo tucked beside the phone */

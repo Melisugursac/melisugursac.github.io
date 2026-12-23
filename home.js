@@ -195,7 +195,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.set, .phones').forEach((p) => { p.classList.add('is-shut'); seen.observe(p); });
 })();
 
-/* Project names: the one you have scrolled to is selected, like the words in the hero */
+/* Project names, and "hello" at the end: the one you have scrolled to is selected, like the words in the hero */
 (() => {
   const names = [...document.querySelectorAll('.pick')];
   let queued = false;
@@ -208,6 +208,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const d = Math.abs(r.top + r.height / 2 - innerHeight * 0.48);
       if (d < near) { near = d; best = n; }
     });
+    // the end of the page belongs to the last one, also when it can't reach the middle of the screen
+    if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4) best = names[names.length - 1];
     names.forEach((n) => n.classList.toggle('is-on', n === best));
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
