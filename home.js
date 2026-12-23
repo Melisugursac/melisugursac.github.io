@@ -1,7 +1,7 @@
 /* Landing page: the hero loop, the project screens and names. */
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Hero loop. idea: a seedling in pencil. product: the plant in colour. people: it becomes metal and flies apart. */
+/* Hero loop. idea: a seedling in pencil. product: the plant in colour. people: a machine replica of it, running. */
 (async () => {
   const hero = document.querySelector('.hero');
   const $ = (s) => hero.querySelector(s);
@@ -12,7 +12,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let plant;
   let TIMES;
   try {
-    const file = await import('./plant.js?v=1');
+    const file = await import('./plant.js?v=2');
     TIMES = file.TIMES;
     plant = file.createPlant(canvas);
   } catch {
