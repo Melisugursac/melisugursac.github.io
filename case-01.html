@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bayon&family=Noto+Sans:wght@400;500;600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case-study.css?v=9">
-<link rel="stylesheet" href="case-coffeehouse.css?v=23">
+<link rel="stylesheet" href="case-coffeehouse.css?v=27">
 <link rel="stylesheet" href="nav.css?v=10">
 <link rel="stylesheet" href="ending.css?v=11">
 <link rel="prefetch" href="index.html">
@@ -31,7 +31,7 @@
       <div>
         <img class="wordmark" src="img/coffeehouse/logo.svg" width="2641" height="317" alt="Coffeehouse">
         <h1>A place to believe in people.</h1>
-        <p class="lead">Coffeehouse is a social app where people open a place for their community, and others join to get closer.</p>
+        <p class="lead">Coffeehouse is a social app where people open a place around what they love, and others join to get closer.</p>
         <div class="stores">
           <a class="store" href="https://apps.apple.com/us/app/coffeehouse-social/id1626892638" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="img/coffeehouse/apple-logo.svg" width="22" height="26" alt=""><span><small>Download on the</small><b>App Store</b></span></a>
           <a class="store play" href="https://play.google.com/store/apps/details?id=world.coffeehouse.app" target="_blank" rel="noopener" aria-label="Get it on Google Play"><img src="img/coffeehouse/playstore-glyph.svg" width="23" height="26" alt=""><span><small>Get it on</small><img src="img/coffeehouse/googleplay-wordmark.svg" width="88" height="18" alt=""></span></a>
@@ -39,8 +39,8 @@
         <dl class="meta">
           <div><dt>Role</dt><dd>Co-founder, Brand &amp; <br>Product Design, <br>Frontend Development</dd></div>
           <div><dt>Scope</dt><dd>Product design, UX, UI, <br>design system, <br>React Native frontend</dd></div>
-          <div><dt>Timeline</dt><dd>First version 2022, <br>this design 2026</dd></div>
-          <div><dt>Live on</dt><dd>iOS, Android <br>and the web</dd></div>
+          <div><dt>Timeline</dt><dd>First version 2022, <br>redesign 2026</dd></div>
+          <div><dt>Live on</dt><dd>iOS, Android <br>and web</dd></div>
         </dl>
       </div>
       <div class="hero-phones" aria-hidden="true">
@@ -54,13 +54,9 @@
 
 <main id="main" data-ending="coffeehouse">
 
-<section id="overview">
-  <div class="wrap intro">
-    <h2 class="rv">A different way to belong to a community.</h2>
-    <div class="rv d1">
-      <p class="lead">Coffeehouse gives people a place to discover communities, become members and take part in the conversations and content they care about.</p>
-      <p class="lead">I defined the product with my co-founder, then led the product design and the frontend. A teammate built the backend.</p>
-    </div>
+<section id="film" aria-label="The app in 35 seconds">
+  <div class="wrap">
+    <video class="film" src="img/coffeehouse/film.mp4" poster="img/coffeehouse/film-poster.webp" width="1920" height="1080" controls muted playsinline preload="none" aria-label="A 35 second film of the app: find people who love what you love, join their Coffeehouse, get the Token, take part in the Channel and build a collection"></video>
   </div>
 </section>
 
@@ -68,32 +64,30 @@
   <div class="wrap">
     <p class="chap"><b>01</b>Rethinking the product</p>
     <h2 class="rv">How do you make an unfamiliar membership model feel simple?</h2>
-    <p class="lead rv d1">Coffeehouse introduced a different way to join a community. But in 2025 the app put Tokens and their financial-looking information at the centre, and the social side got lost behind them.</p>
+    <p class="lead rv d1">In 2025, Tokens and financial information took centre stage, pushing the social experience into the background.</p>
 
+    <h3 class="rv versus__h">One page became two places</h3>
     <div class="versus">
-      <figure class="rv"><figcaption>2025, one Tokens tab</figcaption><img class="before" src="img/coffeehouse/tokens-2025.webp" width="496" height="910" alt="The Tokens tab in 2025: a Token Portfolio with total value, daily profit and loss, and a list of Tokens with their prices"><p>Balances, profit and loss and people, all on one page. The first thing you read was a number.</p></figure>
-      <figure class="rv d1"><figcaption>Today, Coffeehouses in the navbar</figcaption><div class="phone"><div class="screen"><img src="img/coffeehouse/coffeehouses.webp?v=3" alt="The Coffeehouses tab today: your Coffeehouses, the Series from their hosts and the latest posts, with the coin balance in the top bar"><i class="ring" aria-hidden="true"></i></div></div><p>The social side has its own tab: the places you belong to, the Series from their hosts and the latest posts.</p></figure>
-      <figure class="rv d2"><figcaption>Today, the Wallet in the top bar</figcaption><div class="phone"><div class="screen"><img src="img/coffeehouse/wallet.webp?v=2" alt="The Wallet today, opened from the coins in the top bar: total value, available Coins, Token value and your Token collection" loading="lazy"></div></div><p>The financial side opens from your coins, always in the same corner, like the coin counter in a game.</p></figure>
+      <figure class="rv"><figcaption>2025 · One Tokens tab</figcaption><img class="before" src="img/coffeehouse/tokens-2025.webp" width="496" height="910" alt="The Tokens tab in 2025: a Token Portfolio with total value, daily profit and loss, and a list of Tokens with their prices"><p>Balances, profit and loss, and people all on one page. The first thing you saw was a number.</p></figure>
+      <figure class="rv d1"><figcaption>Today · Coffeehouses</figcaption><div class="phone"><div class="screen"><img src="img/coffeehouse/coffeehouses.webp?v=3" alt="The Coffeehouses tab today: your Coffeehouses, the Series from their hosts and the latest posts, with the coin balance in the top bar"><i class="ring" aria-hidden="true"></i></div></div><p>The social side has its own tab: the places you belong to, their hosts’ Series and latest posts.</p></figure>
+      <figure class="rv d2"><figcaption>Today · Wallet</figcaption><div class="phone"><div class="screen"><img src="img/coffeehouse/wallet.webp?v=2" alt="The Wallet today, opened from the coins in the top bar: total value, available Coins, Token value and your Token collection" loading="lazy"></div></div><p>Financial details live in the Wallet, opened from Coins in the top bar.</p></figure>
     </div>
 
     <div class="intro why">
-      <h3 class="rv">One page became two places</h3>
-      <div class="rv d1">
-        <p class="lead">I split the Tokens tab in two. Communities, their content and the people behind them got a tab of their own. Everything financial moved to the Wallet, behind the coins in the top bar. It feels closer to a gaming app than to a financial one.</p>
-        <p class="lead">Before our user testing, we didn’t realise the problem was the definition of the concept. So the question came before the screens: what was Coffeehouse, actually?</p>
-      </div>
+      <h3 class="rv">User testing showed the concept was unclear</h3>
+      <p class="lead rv d1">We realised the problem wasn’t just the interface. People weren’t sure what kind of product Coffeehouse was. Before refining the screens, we had to clarify the experience.</p>
     </div>
-    <ol class="paths rv">
-      <li><h4>A membership product</h4><p>It asks people to pay before they care. When the Token led, people didn’t see why they should buy one.</p></li>
-      <li><h4>A community platform</h4><p>It works for an audience that already exists. Our people needed to find each other first.</p></li>
-      <li class="pick"><h4>A social network</h4><p>People come for people and interests. Membership can come later, once they care about someone.</p></li>
+    <ol class="paths">
+      <li class="rv"><div class="bit"><img src="img/coffeehouse/app-amount.webp" width="708" height="814" alt="The card where people choose how many Coins to spend" loading="lazy"></div><h4>Membership product</h4><p>People were asked to buy a Token before understanding who or what they were joining.</p></li>
+      <li class="rv d1"><div class="bit"><img src="img/coffeehouse/app-page.webp" width="722" height="647" alt="The card of Slow Makers, with its host and 86 members" loading="lazy"></div><h4>Community platform</h4><p>A place for existing communities to gather. But Coffeehouse also needed to help people discover communities they didn’t know yet.</p></li>
+      <li class="rv d2 pick"><div class="bit"><img src="img/coffeehouse/app-post.webp" width="724" height="760" alt="A post by clararossi in The Reading Room" loading="lazy"></div><h4>Social network</h4><p>People discover each other through shared interests, then decide which Coffeehouses to join.</p></li>
     </ol>
 
-    <h3 class="rv words__h">Then the words had to change too</h3>
-    <dl class="words rv">
-      <div><dt><s>Portfolio</s><b>Token Collection</b></dt><dd>A portfolio turns what you hold into an investment. A collection shows where you belong.</dd></div>
-      <div><dt><s>Launch Token</s><b>Open Your Coffeehouse</b></dt><dd>Launching a token sounds like issuing an asset. Opening a Coffeehouse is starting a place for people.</dd></div>
-      <div><dt><s>Exclusive content</s><b>Channel and Journal Posts</b></dt><dd>Exclusive says who is left out. Channel and Journal Posts say what is inside.</dd></div>
+    <h3 class="rv words__h">The words changed too</h3>
+    <dl class="words">
+      <div class="rv"><dt><s>Portfolio</s><b>Token Collection</b></dt><dd>Portfolio suggests an investment. Collection shows the places you’re part of.</dd><dd class="bit"><img src="img/coffeehouse/app-collection.webp" width="732" height="436" alt="Three Token cards in a collection: $FILM, $READ and $SLOW" loading="lazy"></dd></div>
+      <div class="rv"><dt><s>Launch Token</s><b>Open Your Coffeehouse</b></dt><dd>Opening a Coffeehouse is about creating a place for people, not issuing an asset.</dd><dd class="bit"><img src="img/coffeehouse/app-open.webp" width="788" height="697" alt="The card that invites people to open their Coffeehouse" loading="lazy"></dd></div>
+      <div class="rv"><dt><s>Exclusive content</s><b>Channel and Journal Posts</b></dt><dd>Instead of saying who gets left out, the names explain what’s inside.</dd><dd class="bit two"><img src="img/coffeehouse/app-channel.webp" width="722" height="726" alt="A post in the Channel of Slow Makers" loading="lazy"><img src="img/coffeehouse/app-journal.webp" width="722" height="598" alt="A Journal Post for members of The Film Club" loading="lazy"></dd></div>
     </dl>
   </div>
 </section>
@@ -106,13 +100,13 @@
           <div class="walk__head">
             <p class="chap"><b>02</b>Designing the membership experience</p>
             <h2>Making membership understandable.</h2>
-            <p class="lead">Every Coffeehouse has its own Token, and holding it makes you a member. I didn’t want to explain that all at once, so each screen adds only what people need at that moment.</p>
+            <p class="lead">Every Coffeehouse has its own Token. Holding one makes you a member. Each screen introduces what people need, when they need it.</p>
           </div>
           <div class="walk__text" id="flowText">
             <div><h3>Let people look around first.</h3><p>Who hosts it, who is in it and what they talk about come before any decision. The price is one small line.</p></div>
             <div><h3>Say what membership opens.</h3><p>The price gets its space only here, next to a plain list of what members get. Not ready? The Watchlist is free, and it sits right below the purchase.</p></div>
-            <div><h3>Ask one question.</h3><p>How much do you want to spend? Any amount makes you a member, and the screen shows what goes to the host before you confirm.</p></div>
-            <div><h3>Welcome people in.</h3><p>Right after paying, a new member sees the latest conversation, with a place to write their first comment.</p></div>
+            <div><h3>Ask one question.</h3><p>There is no fixed amount to get in. Whatever people choose makes them members, and the screen shows what goes to the host before they confirm.</p></div>
+            <div><h3>Welcome people in.</h3><p>After joining, members land on the latest conversation, ready to take part.</p></div>
           </div>
         </div>
         <div class="walk__phone" aria-hidden="true">
@@ -136,8 +130,8 @@
     <h2 class="rv">Membership is what happens after joining.</h2>
     <div class="gallery">
       <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/page-2.webp?v=3" alt="Slow Makers, a Coffeehouse page open on its Channel" loading="lazy"></div></div><h3>The Channel</h3><p>The page opens on the conversation. The Token has its own tab, for when you need it.</p></div>
-      <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/series.webp?v=2" alt="Notes from the Kiln, a Series with public and members-only posts" loading="lazy"></div></div><h3>The Series</h3><p>A way for hosts to share content in parts, like a small course or the episodes of an ongoing project.</p></div>
-      <div class="item rv d2"><div class="phone sm"><div class="screen feed"><img class="feed__list" src="img/coffeehouse/journal-list.webp" width="780" height="1895" alt="Three Journal Posts in the feed: a Sneak Peek open to everyone, one for members, and one that costs 10 Coins" loading="lazy"><img src="img/coffeehouse/journal-frame.webp" alt="" loading="lazy"></div></div><h3>The Journal Posts</h3><p>Longer pieces from the host. Some are for members, others are paid once with Coins. A Sneak Peek is open to everyone, so people can try a Series first.</p></div>
+      <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/series.webp?v=2" alt="Notes from the Kiln, a Series with public and members-only posts" loading="lazy"></div></div><h3>The Series</h3><p>Series organise related content into parts, from short courses to ongoing projects.</p></div>
+      <div class="item rv d2"><div class="phone sm"><div class="screen feed"><img class="feed__list" src="img/coffeehouse/journal-list.webp" width="780" height="1895" alt="Three Journal Posts in the feed: a Sneak Peek open to everyone, one for members, and one that costs 10 Coins" loading="lazy"><img src="img/coffeehouse/journal-frame.webp" alt="" loading="lazy"></div></div><h3>The Journal Posts</h3><p>Longer pieces from the host. Some are for members, others can be purchased with Coins. Sneak Peeks let everyone preview a Series.</p></div>
     </div>
   </div>
 </section>
@@ -146,7 +140,7 @@
   <div class="wrap">
     <p class="chap"><b>03</b>Building a consistent product</p>
     <h2 class="rv">One language, from the logo to the last button.</h2>
-    <p class="lead rv d1">I designed the brand and the app as one system, then built it in React Native with Expo and TypeScript. One set of components runs on iOS and Android.</p>
+    <p class="lead rv d1">I worked with my co-founder to define the product, designed its brand and interface as one system, and built the frontend in React Native with Expo and TypeScript. A teammate developed the backend.</p>
 
     <div class="sys">
       <div class="p draw half rv">
@@ -161,34 +155,34 @@
       </g>
       <image href="img/coffeehouse/mark.webp" x="-40" y="-40" width="560" height="400"/>
     </svg>
+        <p>Two speech bubbles meet to form a coffee cup, bringing conversation and shared spaces into one mark.</p>
       </div>
       <div class="p half voice rv d1">
         <h3>Loud headlines, quiet interface</h3>
         <p class="bayon" aria-hidden="true">Get closer.</p>
-        <p>Bayon speaks for the brand. In the app, text uses the phone’s own typeface on iOS and Noto Sans on Android, so people’s posts stay easy to read.</p>
+        <p>Bayon gives the brand its voice. System type on iOS and Noto Sans on Android keep the interface familiar and readable.</p>
         <div class="dots" aria-hidden="true"><i style="background:#fb8751"></i><i style="background:#f06769"></i><i style="background:#0092ca"></i><i style="background:#3b3a40"></i><i style="background:#f8eee4"></i></div>
       </div>
 
       <div class="p kit rv">
         <div class="kit__say">
-          <h3>A design system for every Coffeehouse</h3>
-          <p>Shared buttons, tabs, chips and stickers keep the app consistent, whoever hosts the place and whatever they share.</p>
-          <div class="kit__parts" aria-hidden="true">
-            <span class="pic"><img src="img/coffeehouse/ch-film.webp" width="300" height="300" alt="" loading="lazy"><b class="tk">$FILM</b></span>
-            <div>
-              <div class="set"><span class="b pri">Join Coffeehouse</span><span class="b pair"><i class="ic">&#xf119;</i>Add to Watchlist</span></div>
-              <div class="tabs"><b>Channel</b><span>Journal</span><span>Members</span><span>Token</span></div>
-              <div class="set"><span class="c on">All</span><span class="c">Host posts</span></div>
-            </div>
+          <h3>Designed once, built for both phones</h3>
+          <p>I designed and built a shared button component with three heights, a pill shape and a minimum 44-point touch target.</p>
+          <div class="spec" role="img" aria-label="The Join Coffeehouse button drawn in its three heights, 48, 40 and 32 points. The two smaller ones keep a touch area of 44 points.">
+            <div><i>48</i><span class="b pri">Join Coffeehouse</span></div>
+            <div><i>40</i><span class="b pri m hit">Join Coffeehouse</span></div>
+            <div><i>32</i><span class="b pri s hit">Join Coffeehouse</span><em>44 to touch</em></div>
           </div>
+          <p>The same system carries through buttons, tabs, chips and stickers on both iOS and Android.</p>
         </div>
-        <div class="phone"><div class="screen"><img src="img/coffeehouse/film-page.webp?v=2" alt="The Film Club page, built from the same button, tabs and chips" loading="lazy"></div></div>
+        <figure class="ios"><figcaption>iOS</figcaption><div class="phone"><div class="screen"><img src="img/coffeehouse/film-page.webp?v=2" alt="The Film Club page on iOS, with a green Join Coffeehouse button and the phone’s own typeface" loading="lazy"></div></div></figure>
+        <figure class="android"><figcaption>Android</figcaption><div class="phone"><div class="screen"><img src="img/coffeehouse/page-android.webp" alt="The Slow Makers page on Android, with the same button in burnt orange and text in Noto Sans" loading="lazy"></div></div></figure>
       </div>
 
       <div class="p own rv">
         <div>
           <h3>Tickers to collect</h3>
-          <p>The idea came from what people keep in their journals: the ticket of a trip, the stub of a concert. Every Coffeehouse has its own ticker, cut like a sticker. The ones you collect are the Coffeehouses you have access to.</p>
+          <p>Inspired by the tickets and stubs people keep in their journals, each Coffeehouse has its own collectible ticker. Together, they represent the places you’re part of.</p>
           <ul class="journal">
             <li><img src="img/coffeehouse/ch-film.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$FILM</b>The Film Club</span></li>
             <li><img src="img/coffeehouse/ch-slow.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$SLOW</b>Slow Makers</span></li>
@@ -204,21 +198,15 @@
   </div>
 </section>
 
-<section id="outcome">
-  <div class="wrap">
-    <h2 class="rv">What people can do in the app today.</h2>
-    <ul class="outcome rv d1">
-      <li><h3>Find their people in one tab</h3><p>Their Coffeehouses, the Series from their hosts and the latest posts are together.</p></li>
-      <li><h3>Leave the numbers in the Wallet</h3><p>Coins and Tokens open from the top bar, only when people want to see them.</p></li>
-      <li><h3>Know what they get before paying</h3><p>The joining screen lists what membership opens, right under the price.</p></li>
-      <li><h3>Follow first, join later</h3><p>The Watchlist is free, and a Sneak Peek lets people read a post before becoming a member.</p></li>
-    </ul>
-  </div>
-</section>
-
 <section class="end" id="live">
   <div class="wrap">
-    <h2 class="rv">Coffeehouse is live on iOS, Android and the web.</h2>
+    <h2 class="rv">From product idea to working experience.</h2>
+    <ul class="outcome rv d1">
+      <li><h3>Brand and product</h3><p>Defined the product, language and visual identity.</p></li>
+      <li><h3>One design system</h3><p>Designed and built shared interface components.</p></li>
+      <li><h3>Frontend development</h3><p>Brought the designs to life in React Native for iOS and Android.</p></li>
+    </ul>
+    <h3 class="rv live">Coffeehouse is live on iOS, Android and the web.</h3>
     <div class="stores rv d2">
           <a class="store" href="https://apps.apple.com/us/app/coffeehouse-social/id1626892638" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="img/coffeehouse/apple-logo.svg" width="22" height="26" alt=""><span><small>Download on the</small><b>App Store</b></span></a>
           <a class="store play" href="https://play.google.com/store/apps/details?id=world.coffeehouse.app" target="_blank" rel="noopener" aria-label="Get it on Google Play"><img src="img/coffeehouse/playstore-glyph.svg" width="23" height="26" alt=""><span><small>Get it on</small><img src="img/coffeehouse/googleplay-wordmark.svg" width="88" height="18" alt=""></span></a>
@@ -227,7 +215,7 @@
   </div>
 </section>
 </main>
-<footer>The 2025 screen is the real app. Today’s screens use sample data.</footer>
+<footer>The redesigned app is live. The 2025 screen shows the original app; current screens use sample data.</footer>
 
 <nav class="dock" aria-label="Site">
   <div class="dock__float">
@@ -245,5 +233,17 @@
 <script src="ending.js?v=10"></script>
 <script src="case-study.js?v=11"></script>
 <script src="story.js?v=9"></script>
+<script>
+/* the film plays while it is on screen, without sound until someone turns it on; it never restarts by itself */
+(() => {
+  const film = document.querySelector('.film');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let mine = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !film.ended && (film.currentTime === 0 || mine)) { mine = false; film.play().catch(() => {}); }
+    else if (!e.isIntersecting && !film.paused) { mine = true; film.pause(); }
+  }, { threshold: .5 }).observe(film);
+})();
+</script>
 </body>
 </html>
