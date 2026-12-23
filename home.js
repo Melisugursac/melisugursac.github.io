@@ -1,7 +1,7 @@
-/* Landing page: the hero loop, the project screens and names. */
+/* Landing page: the hero, the project screens and names. */
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Hero loop. idea: a hand in ink lines. product: cement, moss and flowers grow over it. people: it moves. (hand.js) */
+/* Hero. idea: a hand in ink lines. product: cement, moss and flowers grow over it. people: it moves. (hand.js) */
 (async () => {
   const hero = document.querySelector('.hero');
   const $ = (s) => hero.querySelector(s);
@@ -10,7 +10,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = $('.stage__canvas');
 
   let t = 0;
-  let clock = 0; // keeps going while t loops, for the slow sway
+  let clock = 0; // keeps going while t repeats, for the slow sway
   let step = 'idea';
   let held = still;
   let seen = true;
@@ -56,7 +56,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     slow = dt > 0.026 ? slow + 1 : Math.max(0, slow - 2);
     if (slow > 24) { hand.ease(); slow = 0; }
     const pass = Math.min(dt, 0.05);
-    t = (t + pass) % TIMES.end;
+    t += pass;
+    if (t > TIMES.end) t -= TIMES.end - TIMES.again; // it grows once, then stays and keeps moving
     if (!hand.state.ready) t = Math.min(t, hand.state.drawn ? TIMES.product - 0.05 : 0); // the drawing waits for the pictures
     clock += pass;
     hand.look.x += (aim.x - hand.look.x) * Math.min(1, pass * 4);

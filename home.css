@@ -22,7 +22,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 
 [id]{scroll-margin-top:32px}#home{scroll-margin-top:100px}
 
-/* Hero: one loop, a hand drawn in pencil, then in gold and moss with flowers growing out of it (hand.js) */
+/* Hero: a hand drawn in ink, then cement and moss with flowers growing out of it (hand.js) */
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center;min-height:min(calc(100svh - 76px),860px);padding-block:0 72px}
 .grid{position:absolute;z-index:-1;left:50%;top:-76px;width:100vw;height:calc(100% + 136px);transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 50% 0/64px 64px,linear-gradient(var(--grid) 1px,transparent 1px) 50% 0/64px 64px;-webkit-mask-image:radial-gradient(ellipse 66% 68% at 50% 46%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 66% 68% at 50% 46%,#000 35%,transparent 100%)}
 .hero h1{font:600 clamp(45px,5.4vw,80px)/1.24 var(--head);letter-spacing:-.03em}

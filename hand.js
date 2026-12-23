@@ -2,13 +2,12 @@
    The sculpture was rendered once, in layers (img/hero/hand-*). The fingers bend in 20 rendered poses.
    One small WebGL canvas plays it all, so it stays light: no 3D library and no video. Lengths are pixels of the 1488 x 1500 render. */
 
-export const TIMES = { idea: 0, product: 2.5, people: 5.5, end: 15.2, still: { idea: 2.4, product: 5.5, people: 7.5 } };
+export const TIMES = { idea: 0, product: 2.5, people: 6, again: 6, end: 10.9, still: { idea: 2.4, product: 5.9, people: 7.7 } };
 const DRAW = [0.1, 2.35];     // the lines
 const CEMENT = [2.4, 3.9];    // climbs from the wrist to the fingertips
 const MOSS = [2.8, 4.5];
 const BLOOM = [3.4, 5.9];     // first stem starts, last flower is open
-const MOVE = [5.5, 13.1, 2];  // the fingers close and open again, twice
-const DOWN = [12.7, 14.8];    // back to zero
+const MOVE = [6, 9.8];        // the fingers close and open again. Then a rest, and only this part repeats: the hand stays
 
 const DIR = new URL('img/hero/', document.baseURI);
 const VER = '?v=2';
@@ -18,15 +17,12 @@ const VIEW = { x: 770, y: 712, h: 1330 };
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-const soft = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * t * (t * (t * 6 - 15) + 10); };
 const out = (x) => 1 - (1 - clamp(x)) ** 3;
 
 const PLACE = `
-uniform vec4 uView; uniform float uSink;
+uniform vec4 uView;
 const vec2 BASE = vec2(${BASE.join('.,')}.);
-vec4 place(vec2 p) { p.y += uSink; return vec4((p - uView.xy) / uView.zw * vec2(2., -2.), 0., 1.); }
-/* the ground line the hand sinks behind: the front of its base */
-float above(vec2 p) { float x = (p.x - BASE.x) / 175.; return clamp((BASE.y - 6. + 26. * sqrt(max(0., 1. - x * x)) - p.y) / 5., 0., 1.); }
+vec4 place(vec2 p) { return vec4((p - uView.xy) / uView.zw * vec2(2., -2.), 0., 1.); }
 `;
 
 const LAYER_VS = `#version 300 es
@@ -34,16 +30,16 @@ uniform vec4 uView; uniform vec4 uBox; in vec2 aAt; out vec2 vP;
 void main() { vP = mix(uBox.xy, uBox.zw, aAt); gl_Position = vec4((vP - uView.xy) / uView.zw * vec2(2., -2.), 0., 1.); }`;
 
 const GROUND_FS = `#version 300 es
-precision highp float; in vec2 vP; out vec4 o; uniform vec4 uBox; uniform sampler2D uA, uB; uniform float uFlowers, uShow, uSpread;
+precision highp float; in vec2 vP; out vec4 o; uniform vec4 uBox; uniform sampler2D uA, uB; uniform float uFlowers, uSpread;
 void main() {
   vec2 q = (vP - uBox.xy) / (uBox.zw - uBox.xy);
   float d = length((vP - vec2(${BASE.join('.,')}.)) * vec2(1., 1.6));
-  o = mix(texture(uA, q), texture(uB, q), uFlowers) * uShow * smoothstep(0., 260., uSpread * 1100. - d);
+  o = mix(texture(uA, q), texture(uB, q), uFlowers) * smoothstep(0., 260., uSpread * 1100. - d);
 }`;
 
 const HAND_FS = `#version 300 es
 precision highp float; in vec2 vP; out vec4 o;
-uniform vec4 uBox; uniform sampler2D uCement, uMoss, uMap; uniform float uCementUp, uMossUp, uCut;
+uniform vec4 uBox; uniform sampler2D uCement, uMoss, uMap; uniform float uCementUp, uMossUp;
 uniform sampler2D uFilm, uFlow; uniform float uKey, uFade; // the fingers, bending: which pose, -1 for none
 ${PLACE}
 float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -62,7 +58,7 @@ vec4 fingers(vec2 p) {
   return mix(pose(a, x), pose(b, y), f);
 }
 void main() {
-  vec2 p = vP; p.y -= uSink;
+  vec2 p = vP;
   vec2 q = box(p); vec3 m = texture(uMap, q).rgb;
   float n = noise(p / 46.) * .7 + noise(p / 17.) * .3, tuft = noise(p / 38.);
   float c = smoothstep(0., .07, uCementUp * 1.30 - .02 - m.r - n * .13);
@@ -77,7 +73,6 @@ void main() {
   float g = smoothstep(0., .20, uMossUp * 1.86 - .02 - m.r - tuft * .18 - leaf * .16 - (1. - a.a) * .28);
   a *= c;
   o = mix(a, b, g);
-  o *= mix(1., above(vP + vec2(0., (tuft - .5) * 6.)), uCut);
   if (q.x < 0. || q.y < 0. || q.x > 1. || q.y > 1.) o = vec4(0.);
 }`;
 
@@ -99,9 +94,9 @@ void main() {
 const FLOWER_VS = `#version 300 es
 in vec2 aP; in vec4 aT; in vec3 aK; out vec4 vT; out vec3 vK; out vec2 vP;
 ${PLACE}
-void main() { vT = aT; vK = aK; vP = aP + vec2(0., uSink); gl_Position = place(aP); }`;
+void main() { vT = aT; vK = aK; vP = aP; gl_Position = place(aP); }`;
 const FLOWER_FS = `#version 300 es
-precision highp float; in vec4 vT; in vec3 vK; in vec2 vP; out vec4 o; uniform sampler2D uSheet; uniform float uCut;
+precision highp float; in vec4 vT; in vec3 vK; in vec2 vP; out vec4 o; uniform sampler2D uSheet;
 ${PLACE}
 void main() {
   if (vK.x < .5) {                                                             // stem: a thin round stalk lit from the left
@@ -109,7 +104,6 @@ void main() {
     vec3 c = mix(vec3(.20, .27, .07), vec3(.47, .56, .24), clamp(l, 0., 1.)) * mix(.62, 1.05, vT.y);
     float a = clamp((1. - abs(vT.x)) * vT.z + .15, 0., 1.) * vT.w; o = vec4(c * a, a);
   } else o = mix(texture(uSheet, vT.xy), texture(uSheet, vT.zw), vK.y) * vK.z; // head: between two stages of opening
-  o *= mix(1., above(vP), uCut);
 }`;
 
 export function createHand(canvas) {
@@ -230,14 +224,14 @@ export function createHand(canvas) {
   const bind = (prog, names) => { gl.useProgram(prog.p); names.forEach(([u, t], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[t]); gl.uniform1i(prog.u[u], i); }); };
 
   /* Stems grow along their curve; the head rides on the end and opens. Everything bends more the further it is from the root */
-  const layFlowers = (t, clock, live, sinkBack) => {
+  const layFlowers = (t, clock, live) => {
     const list = data.flowers, [sw, sh] = data.sheet;
     let o = 0;
     const put = (x, y, a, b, c, d, k, m, al) => { verts[o++] = x; verts[o++] = y; verts[o++] = a; verts[o++] = b; verts[o++] = c; verts[o++] = d; verts[o++] = k; verts[o++] = m; verts[o++] = al; };
     const X = new Float32Array(N), Y = new Float32Array(N);
     for (const f of list) {
       const from = BLOOM[0] + f.start * 1.15;
-      let g = out((t - from) / 1.15) * (1 - soft(0, 1, clamp(sinkBack * 1.5 - f.start * 0.5)));
+      const g = out((t - from) / 1.15);
       if (g < 0.002) continue;
       const open = ease(0.62, 1, g) * ease(from + 0.45, from + 1.45, t);
       const c = f.c, high = (c[1] - c[2 * N - 1]) / 700;
@@ -283,14 +277,12 @@ export function createHand(canvas) {
     if (!data) return;
     const b = data.box;
     const live = ease(BLOOM[0], BLOOM[1], t);
-    const down = soft(DOWN[0], DOWN[1], t), sink = down * 960, cut = t > DOWN[0] ? 1 : 0;
-    const share = (p) => { gl.uniform4fv(p.u.uView, view); if (p.u.uBox) gl.uniform4f(p.u.uBox, b[0], b[1], b[2], b[3]); gl.uniform1f(p.u.uSink, sink); if (p.u.uCut) gl.uniform1f(p.u.uCut, cut); };
+    const share = (p) => { gl.uniform4fv(p.u.uView, view); if (p.u.uBox) gl.uniform4f(p.u.uBox, b[0], b[1], b[2], b[3]); };
 
     if (state.ready && t > CEMENT[0]) {
       bind(ground, [['uA', 'ground0'], ['uB', 'ground1']]); share(ground);
-      gl.uniform1f(ground.u.uFlowers, ease(BLOOM[0] + 0.6, BLOOM[1], t) * (1 - ease(0, 0.5, down)));
+      gl.uniform1f(ground.u.uFlowers, ease(BLOOM[0] + 0.6, BLOOM[1], t));
       gl.uniform1f(ground.u.uSpread, ease(CEMENT[0], MOSS[1], t));
-      gl.uniform1f(ground.u.uShow, 1 - ease(0.05, 0.85, down));
       gl.bindVertexArray(quads[0].vao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     const gone = ease(CEMENT[0], CEMENT[1] + 0.1, t);
@@ -300,16 +292,16 @@ export function createHand(canvas) {
       gl.uniform1f(ink.u.uT, clamp((t - DRAW[0]) / (DRAW[1] - DRAW[0])) * 1.02);
       gl.bindVertexArray(inkMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, inkCount);
     }
-    if (!state.ready || t < CEMENT[0] || down >= 1) return;
+    if (!state.ready || t < CEMENT[0]) return;
     bind(hand, [['uCement', 'cement'], ['uMoss', 'moss'], ['uMap', 'map'], ['uFilm', state.moves ? 'film' : 'moss'], ['uFlow', state.moves ? 'flow' : 'map']]); share(hand);
     gl.uniform1f(hand.u.uCementUp, ease(CEMENT[0], CEMENT[1], t));
     gl.uniform1f(hand.u.uMossUp, ease(MOSS[0], MOSS[1], t));
     const u = (t - MOVE[0]) / (MOVE[1] - MOVE[0]);
     gl.uniform1f(hand.u.uFade, clamp(Math.min(t - MOVE[0], MOVE[1] - t) / 0.4));
-    gl.uniform1f(hand.u.uKey, state.moves && u > 0 && u < 1 ? (u * MOVE[2] * FILM.n) % FILM.n : -1);
+    gl.uniform1f(hand.u.uKey, state.moves && u > 0 && u < 1 ? u * FILM.n : -1);
     gl.bindVertexArray(quads[1].vao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-    const n = layFlowers(t, clock, live, ease(0, 0.62, down));
+    const n = layFlowers(t, clock, live);
     if (!n) return;
     bind(flower, [['uSheet', 'sheet']]); share(flower);
     gl.bindVertexArray(flowerMesh.vao); gl.bindBuffer(gl.ARRAY_BUFFER, flowerMesh.vbo);
