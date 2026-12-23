@@ -1,7 +1,7 @@
 /* Landing page: the hero loop, the project screens and names. */
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Hero loop. idea: a hand sculpture in pencil. product: gold, moss and flowers. people: it moves. (hand.js) */
+/* Hero loop. idea: a hand in ink lines. product: cement, moss and flowers grow over it. people: it moves. (hand.js) */
 (async () => {
   const hero = document.querySelector('.hero');
   const $ = (s) => hero.querySelector(s);
@@ -9,23 +9,36 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pause = $('.pause');
   const canvas = $('.stage__canvas');
 
-  let hand;
-  let TIMES;
-  try {
-    const file = await import('./hand.js?v=1');
-    TIMES = file.TIMES;
-    hand = file.createHand(canvas);
-  } catch {
-    // no 3D on this device: the finished sculpture, as a picture
-    canvas.remove();
-    $('.stage__still').hidden = false;
-    pause.hidden = true;
-    return;
-  }
-
   let t = 0;
   let clock = 0; // keeps going while t loops, for the slow sway
   let step = 'idea';
+  let held = still;
+  let seen = true;
+  let frame = 0;
+  let last = 0;
+  let slow = 0;
+
+  // no WebGL on this device, or a file did not arrive: the finished sculpture, as a picture
+  function picture() {
+    canvas.remove();
+    $('.stage__still').hidden = false;
+    pause.hidden = true;
+    held = true;
+    run();
+  }
+
+  let hand;
+  let TIMES;
+  try {
+    const file = await import('./hand.js?v=2');
+    TIMES = file.TIMES;
+    hand = file.createHand(canvas);
+    hand.loading.then(() => show(), picture);
+  } catch {
+    picture();
+    return;
+  }
+
   const show = () => {
     hand.draw(t, clock);
     const now = t < TIMES.product ? 'idea' : t < TIMES.people ? 'product' : 'people';
@@ -36,11 +49,6 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   };
 
   // Running only while it can be seen; the visitor's own pause always wins
-  let held = still;
-  let seen = true;
-  let frame = 0;
-  let last = 0;
-  let slow = 0;
   const tick = (now) => {
     frame = requestAnimationFrame(tick);
     const dt = last ? (now - last) / 1000 : 0;
@@ -49,23 +57,24 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (slow > 24) { hand.ease(); slow = 0; }
     const pass = Math.min(dt, 0.05);
     t = (t + pass) % TIMES.end;
+    if (!hand.state.ready) t = Math.min(t, hand.state.drawn ? TIMES.product - 0.05 : 0); // the drawing waits for the pictures
     clock += pass;
     hand.look.x += (aim.x - hand.look.x) * Math.min(1, pass * 4);
     hand.look.y += (aim.y - hand.look.y) * Math.min(1, pass * 4);
     show();
   };
-  const run = () => {
+  function run() {
     const on = !(held || !seen || document.hidden);
     if (on && !frame) { last = 0; frame = requestAnimationFrame(tick); }
     if (!on && frame) { cancelAnimationFrame(frame); frame = 0; }
-  };
+  }
 
   words.forEach((w) => w.addEventListener('click', () => {
     t = held ? TIMES.still[w.dataset.go] : TIMES[w.dataset.go];
     show();
   }));
 
-  // The hand turns a little towards the pointer
+  // The hand leans a little towards the pointer
   const aim = { x: 0, y: 0 };
   if (matchMedia('(hover:hover)').matches) {
     hero.addEventListener('pointermove', (e) => { aim.x = (e.clientX / innerWidth) * 2 - 1; aim.y = (e.clientY / innerHeight) * 2 - 1; });
