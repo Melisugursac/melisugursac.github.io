@@ -179,6 +179,13 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .gallery .item{max-width:300px}
 .gallery .item h3{margin-top:14px}
 .gallery .item p{font-size:17px;line-height:1.5}
+/* the feed scrolls under its header and navbar, from the Sneak Peek to the paid post and up again, three times */
+.phone .screen.feed{background:#f2f4f6}
+.phone .screen .feed__list{inset:17.200% 0 auto;height:auto}
+@media (prefers-reduced-motion:no-preference){
+  .rv.in .feed__list{animation:feed 10s 1s 3 cubic-bezier(.65,0,.35,1)}
+}
+@keyframes feed{0%,20%{transform:none}38%,78%{transform:translateY(-33.500%)}96%,100%{transform:none}}
 /* the design system */
 .sys .p>p,.kit__say>p,.own p{max-width:36em}
 .sys .draw{display:flex;flex-direction:column}
