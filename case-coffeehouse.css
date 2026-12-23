@@ -144,7 +144,6 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 .intro .lead{margin-top:0}
 .intro .lead+.lead{margin-top:18px}
-#overview{padding-bottom:80px}
 /* 2025 and today */
 /* one page on the left, the two it became as a smaller pair on the right */
 .versus{display:flex;align-items:flex-start;gap:40px;margin-top:64px}
@@ -160,10 +159,12 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .ring{position:absolute;left:57%;top:6.700%;width:18.400%;height:4.600%;border:3px solid #f96541;border-radius:99px}
 .why{margin-top:110px}
 .chapter h3{font-size:36px}
-.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;margin:48px 0 0;padding:0}
+.paths{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;list-style:none;margin:48px 0 0;padding:0}
 .paths li{padding:28px;border-radius:28px;background:#f1f3f5}
-.paths .pick{background:#3b3a40;color:#fff}
+.paths .pick{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:48px 28px;background:#3b3a40;color:#fff}
 .paths h4{margin:0 0 10px;font:700 30px/1.05 Bayon,var(--font)}
+.paths .pick h4{margin:0;font-size:56px}
+.paths .pick p{font-size:21px;line-height:1.5}
 .words__h{margin-top:110px}
 .words{margin:28px 0 0}
 .words>div{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:26px 0;border-top:1px solid #d0d8e0}
@@ -175,8 +176,7 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .walk .chap{margin-bottom:22px}
 .walk__say h2{max-width:none}
 .walk__text h3{max-width:none}
-#token{padding-top:40px}
-.own .journal{margin-top:0}
+#inside{padding-top:40px}
 .gallery .item{max-width:300px}
 .gallery .item h3{margin-top:14px}
 .gallery .item p{font-size:17px;line-height:1.5}
@@ -195,13 +195,25 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .voice .bayon{margin:auto 0 20px;font-size:clamp(84px,9.4vw,136px);line-height:.95}
 .dots{display:flex;gap:10px;margin-top:24px}
 .dots i{width:44px;height:44px;border-radius:50%}
-.sys .kit{display:grid;grid-template-columns:1fr 340px;gap:64px;padding:40px 40px 0;overflow:hidden}
-.kit .phone{width:340px;border-radius:52px;padding:11px;margin-bottom:-190px}
-.kit .screen{border-radius:42px}
-.kit__parts{display:grid;grid-template-columns:150px 1fr;gap:36px;align-items:center;margin:64px 0 56px}
-.kit__parts .pic img{display:block;width:100%;height:auto;border:11px solid #fff;border-radius:34%;box-shadow:0 8px 20px rgb(54 89 102/.28);transform:rotate(-6deg)}
-.kit__parts .tabs{margin-bottom:22px}
-.kit__parts .b{white-space:nowrap}
+.draw p{margin-top:20px}
+.sys .kit{display:grid;grid-template-columns:1fr 290px 290px;gap:32px;padding:40px 40px 0;overflow:hidden}
+.kit figure{margin:0 0 -150px}
+.kit .android{margin-top:56px;margin-bottom:-206px}
+.kit figcaption{margin-bottom:14px;text-align:center;font-weight:600;font-size:15px}
+.kit .phone{width:100%;border-radius:45px;padding:9px}
+.kit .screen{border-radius:36px}
+.kit .android .phone{border-radius:34px}
+.kit .android .screen{border-radius:26px}
+.kit__say{padding-bottom:40px}
+/* the button as it was drawn: heights on the left, the touch area dashed around the small ones */
+.spec{display:grid;gap:26px;margin:40px 0 36px}
+.spec>div{display:flex;align-items:center;gap:16px}
+.spec i{position:relative;align-self:stretch;display:flex;align-items:center;width:46px;font:600 15px/1 var(--font);color:#00719c}
+.spec i::after{content:"";position:absolute;right:0;top:0;bottom:0;width:9px;border:solid #0092ca;border-width:1.5px 0;background:linear-gradient(#0092ca,#0092ca) 50%/1.5px 100% no-repeat}
+.spec .hit{position:relative}
+.spec .hit::after{content:"";position:absolute;inset:-2px 0;border:1.5px dashed #0092ca;border-radius:99px}
+.spec .s.hit::after{inset:-6px 0}
+.spec em{white-space:nowrap;font:600 15px/1 var(--font);color:#00719c}
 .sys .own{display:grid;grid-template-columns:1fr 400px;gap:72px;align-items:center}
 .own>img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 14px 34px -10px rgb(20 24 28/.24)}
 /* the journal page: ticket stubs kept from every Coffeehouse */
@@ -211,9 +223,10 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .journal img{display:block;width:100%;height:auto;border-radius:9px}
 .journal span{display:grid;gap:6px;justify-items:start;margin-left:12px;padding-left:14px;border-left:2px dashed #d5dce1;font-size:14px;line-height:18px;color:#65717b}
 .journal .tk{position:static;transform:rotate(-4deg);font-size:34px;line-height:1.100;margin:0}
-.outcome{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px;list-style:none;margin:56px 0 0;padding:0}
+.outcome{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 40px;list-style:none;margin:56px 0 0;padding:0}
 .outcome li{padding-top:20px;border-top:2px solid var(--ink)}
-.outcome h3{font-size:36px}
+.outcome h3{font-size:34px}
+.live{margin:88px 0 0;font-size:44px}
 .outcome p{margin-top:10px;font-size:19px;max-width:30em}
 .end h2{max-width:20ch}
 @media (min-width:1200px){.meta{gap:24px;font-size:14px}.meta dd{white-space:nowrap}}
@@ -233,10 +246,15 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
   .sys .half{grid-column:1/-1}
   .voice .bayon{margin-top:12px}
   .sys .kit,.sys .own{grid-template-columns:minmax(0,1fr)}
-  .sys .kit{gap:0;padding-bottom:0}
-  .kit .phone{width:min(280px,100%);margin:0 auto -150px}
-  .kit__parts{grid-template-columns:minmax(0,1fr);gap:44px;margin:32px 0 40px}
-  .kit__parts .pic{width:130px}
+  .sys .kit{gap:28px;padding-bottom:0}
+  .kit figure,.kit .android{width:min(280px,100%);margin:0 auto}
+  .kit .android{margin-bottom:-150px}
+  .kit__say{padding-bottom:0}
+  .paths .pick{grid-template-columns:1fr;gap:14px;padding:32px 24px}
+  .paths .pick h4{font-size:40px}
+  .paths .pick p{font-size:18px}
+  .spec i{width:38px}.spec>div{gap:12px}
+  .live{margin-top:56px;font-size:34px}
   .sys .own{gap:32px}
   .journal{gap:20px;padding:28px 18px;margin-top:28px;grid-template-columns:1fr}
   .journal li{max-width:270px;grid-template-columns:36% 1fr}
@@ -253,8 +271,7 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
   .versus figure{width:25%}
   .versus figure>p{font-size:16px}
   .versus figcaption{font-size:14px}
-  .kit__parts{grid-template-columns:minmax(0,1fr)}
-  .kit__parts .pic{width:130px}
+  .sys .kit{grid-template-columns:1fr 250px 250px;gap:24px}
   .sys .own{grid-template-columns:1fr 320px;gap:48px}
 }
 /* a short laptop screen: the joining chapter still fits next to the phone */
