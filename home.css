@@ -22,7 +22,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 
 [id]{scroll-margin-top:var(--nav)}#home{scroll-margin-top:200px}#about{scroll-margin-top:72px}
 
-/* Hero: one loop, from the sketch of the logo, to the logo, to the app in use */
+/* Hero: a hand drawn in ink, then cement and moss with flowers growing out of it (hand.js) */
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center;min-height:min(calc(100svh - var(--nav)),860px);padding-block:0 72px}
 .grid{position:absolute;z-index:-1;left:50%;top:calc(var(--nav)*-1);width:100vw;height:calc(100% + var(--nav) + 60px);transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 50% 0/64px 64px,linear-gradient(var(--grid) 1px,transparent 1px) 50% 0/64px 64px;-webkit-mask-image:radial-gradient(ellipse 66% 68% at 50% 46%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 66% 68% at 50% 46%,#000 35%,transparent 100%)}
 .hero h1{font:600 clamp(45px,5.4vw,80px)/1.24 var(--head);letter-spacing:-.03em}
@@ -39,24 +39,16 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 .hero__cta{margin-top:28px}
 
 .hero__show{min-width:0}
-.stage{position:relative;container-type:size;aspect-ratio:600/660;width:min(100%,calc((100svh - 190px)*.909),620px);margin-inline:auto}
-.pencil path{fill:none;stroke:#3a3836;stroke-linecap:round;stroke-linejoin:round}
-.pencil .line{stroke-width:1.7;stroke-opacity:.72}
-.pencil .hatch{stroke-width:1.5;stroke-opacity:.3}
-.pencil .guide{stroke-width:1.1;stroke-opacity:.3}
+.stage{position:relative;aspect-ratio:600/660;width:min(100%,calc((100svh - var(--nav) - 114px)*.909),620px);margin-inline:auto}
+/* The canvas is larger than the stage, so the flowers and the shadow have room */
+.stage__canvas,.stage__still{position:absolute;left:-30%;top:-12%;width:160%;height:124%;max-width:none;z-index:-1;pointer-events:none}
+.stage__still[hidden]{display:none}
 .hero__cap{display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;color:var(--soft)}
 .pause{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
 .pause[hidden]{display:none}
 .pause:hover{color:var(--red)}
 .pause svg{width:20px;height:20px;fill:currentColor}
 .i-play,.is-paused .i-pause{display:none}.is-paused .i-play{display:block}
-
-/* The app icon: the sketch and the finished logo share one drawing, so one turns into the other in place */
-.icon{position:absolute;left:calc(80/600*100%);top:calc(120/660*100%);width:calc(440/600*100%);aspect-ratio:1}
-.icon svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.icon__tile{position:absolute;inset:0;border-radius:22.500%;background:#fff;box-shadow:0 0 0 1px rgb(59 58 64/.07),0 calc(100cqw*.075) calc(100cqw*.12) calc(100cqw*-.045) rgb(59 58 64/.42),0 calc(100cqw*.012) calc(100cqw*.03) rgb(59 58 64/.1);opacity:0}
-.stroke{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 2;opacity:0}
-.painted{opacity:0}
 
 /* Coming from the end of a case, the app icon (ending.css) waits in the middle of the screen, then flies into the picture of its project */
 .hero__text>*,.hero__cap,.grid{transition:opacity .7s .25s}
@@ -66,72 +58,6 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 /* until the scroll that ended the case has died down, it can't carry the home page past the project */
 .is-held{overflow:hidden}
 @media (hover:hover){.is-held{scrollbar-gutter:stable}}
-
-/* The phone comes out of thin air: a soft edge opens from the icon outwards while the picture comes into focus */
-@property --air{syntax:"<percentage>";inherits:false;initial-value:100%}
-.air{position:absolute;inset:-12%;visibility:hidden;-webkit-mask-image:radial-gradient(circle at 50% 52%,#000 calc(var(--air) - 45%),transparent var(--air));mask-image:radial-gradient(circle at 50% 52%,#000 calc(var(--air) - 45%),transparent var(--air))}
-.device{position:absolute;left:calc(222/744*100%);top:calc(89.200/818.400*100%);width:calc(300/744*100%);height:calc(640/818.400*100%);padding:calc(100cqw*8/600);border-radius:calc(100cqw*46/600);background:#111;box-shadow:0 calc(100cqw*.055) calc(100cqw*.09) calc(100cqw*-.035) rgb(28 27 26/.42)}
-
-/* The Coffeehouse app, drawn at 390 points wide. --a is one of those points on the stage */
-.app{--a:calc(100cqw*.728/600);position:relative;height:100%;border-radius:calc(100cqw*38/600);overflow:hidden;background:#f1f3f5;font:400 calc(var(--a)*14)/1.43 -apple-system,BlinkMacSystemFont,'SF Pro Text','Noto Sans',system-ui,sans-serif;color:#3b3a40;text-align:left}
-.app svg{width:calc(var(--a)*var(--z,24));height:calc(var(--a)*var(--z,24));fill:currentColor;flex:none}
-.app img{border-radius:50%;object-fit:cover;flex:none}
-.app em,.app i{font-style:normal}
-.app__bar{display:flex;align-items:center;gap:calc(var(--a)*12);padding:calc(var(--a)*26) calc(var(--a)*16) calc(var(--a)*10)}
-.app__search{flex:1;display:flex;align-items:center;gap:calc(var(--a)*8);height:calc(var(--a)*40);padding-inline:calc(var(--a)*12);border-radius:99px;background:#fff;color:#626f7a;white-space:nowrap}
-.app__search svg{--z:18}
-.app__card{margin-inline:calc(var(--a)*16);padding:calc(var(--a)*16);border:calc(var(--a)*2) solid #fff;border-radius:calc(var(--a)*24);background:radial-gradient(ellipse 45% 50% at 10% 0,#ffd21f66,transparent),radial-gradient(ellipse 45% 50% at 90% 8%,#ee726966,transparent),#fff}
-.app__id{display:flex;align-items:center;gap:calc(var(--a)*4)}
-.app__id>div{display:grid;gap:calc(var(--a)*5)}
-.app__id strong{font-size:calc(var(--a)*20);line-height:1.2;font-weight:700}
-.app__id div span{font-size:calc(var(--a)*12);line-height:1.33;color:#626f7a}
-.app__pic{position:relative;display:grid;justify-items:center;width:calc(var(--a)*104);margin:0 0 calc(var(--a)*12) calc(var(--a)*-12)}
-.app__pic img{width:calc(var(--a)*80);height:calc(var(--a)*80);border:calc(var(--a)*3) solid #fff;box-shadow:0 1px 4px rgb(59 58 64/.14)}
-.app .app__tick{position:absolute;bottom:calc(var(--a)*-12);width:calc(var(--a)*104);height:calc(var(--a)*30);overflow:visible;transform:rotate(-4deg);filter:drop-shadow(0 calc(var(--a)*1.500) calc(var(--a)*2) rgb(28 27 31/.22));stroke:#fff;stroke-width:4.800;stroke-linejoin:round;paint-order:stroke}
-.app .app__price{display:flex;align-items:center;gap:calc(var(--a)*5)}
-.app__price b{font-weight:500;font-size:calc(var(--a)*14);color:#3b3a40}.app__price small{font-size:calc(var(--a)*12)}
-.app__price i{width:calc(var(--a)*13);height:calc(var(--a)*13);margin-left:calc(var(--a)*-3);border-radius:50%;background:linear-gradient(140deg,#ffd21f,#ee7269)}
-.app__price em{font-weight:500;color:#1c7a4a}
-.app__chips{display:flex;gap:calc(var(--a)*8);margin-top:calc(var(--a)*14);font-size:calc(var(--a)*12);line-height:1.33;color:#626f7a;white-space:nowrap}
-.app__chips>span{display:flex;align-items:center;gap:calc(var(--a)*4);padding:calc(var(--a)*4) calc(var(--a)*10) calc(var(--a)*4) calc(var(--a)*4);border:1px solid #e5e7eb;border-radius:99px;background:#fff}
-.app__chips img{width:calc(var(--a)*20);height:calc(var(--a)*20)}
-.app__chips b{font-weight:500;color:#3b3a40}
-.app__members img{outline:calc(var(--a)*1.500) solid #fff}
-.app__members img+img{margin-left:calc(var(--a)*-10)}
-.app__new{display:block;height:calc(var(--a)*20);width:calc(var(--a)*20*var(--open,0));margin-right:calc(var(--a)*(-4 - 6*var(--open,0)))}
-.app__count{font-variant-numeric:tabular-nums}
-.app__brief{margin-top:calc(var(--a)*12)}
-.app__acts2{display:flex;gap:calc(var(--a)*12);margin-top:calc(var(--a)*18);font-weight:500;white-space:nowrap}
-.app__acts2>span{flex:1;height:calc(var(--a)*44);border-radius:99px}
-.app__join{display:grid;place-items:center;background:linear-gradient(173deg,#f96541 37%,#ee3d50 95%);color:#fff}
-.app__join>span{grid-area:1/1}
-.app__watch{display:flex;align-items:center;justify-content:center;gap:calc(var(--a)*6);border:1px solid #d5dae0;background:#fff}
-.app__tabs{display:flex;justify-content:space-between;padding:calc(var(--a)*16) calc(var(--a)*20) 0;border-bottom:1px solid #e2e6ea;color:#626f7a;font-weight:500}
-.app__tabs>*{padding-bottom:calc(var(--a)*9)}
-.app__tabs b{color:#3b3a40;font-weight:600;box-shadow:0 calc(var(--a)*2.500) #fb8751}
-.app__filter{display:flex;align-items:center;gap:calc(var(--a)*8);padding:calc(var(--a)*12) calc(var(--a)*16) calc(var(--a)*10);font-weight:500}
-.app__filter b,.app__filter span{padding:calc(var(--a)*5) calc(var(--a)*14);border-radius:99px;background:#fff;font-weight:500}
-.app__filter b{background:#3b3a40;color:#fff}
-.app__filter i{display:flex;align-items:center;gap:calc(var(--a)*4);margin-left:auto}
-.app__post{margin:0 calc(var(--a)*8) calc(var(--a)*8);padding:calc(var(--a)*14) calc(var(--a)*16) calc(var(--a)*12);border-radius:calc(var(--a)*24);background:#fff}
-.app__by{display:flex;align-items:center;gap:calc(var(--a)*7);color:#626f7a;font-size:calc(var(--a)*12)}
-.app__by img{width:calc(var(--a)*32);height:calc(var(--a)*32)}
-.app__by b{font-size:calc(var(--a)*14);font-weight:500;color:#3b3a40}
-.app__by em{padding:calc(var(--a)*1) calc(var(--a)*6);border-radius:calc(var(--a)*8);background:#ecf0f4;font-size:calc(var(--a)*11);font-weight:500;color:#3b3a40}
-.app__post p{margin-top:calc(var(--a)*8)}
-.app__acts{display:flex;align-items:center;gap:calc(var(--a)*5);margin-top:calc(var(--a)*10);font-size:calc(var(--a)*12);color:#626f7a}
-.app__acts svg+svg,.app__acts svg:nth-of-type(2){margin-left:calc(var(--a)*12)}
-.app__write{position:absolute;inset:auto 0 calc(var(--a)*82);display:flex;gap:calc(var(--a)*6);align-items:center;padding:calc(var(--a)*8) calc(var(--a)*10);border-top:1px solid #e2e8ee;background:#fff;color:#626f7a}
-.app__write>i{display:grid;place-items:center;width:calc(var(--a)*40);height:calc(var(--a)*40);border-radius:50%;background:#f1f3f5;color:#3b3a40}
-.app__field{flex:1;display:grid;align-items:center;height:calc(var(--a)*44);padding-inline:calc(var(--a)*14);border:1px solid #d5dae0;border-radius:99px}
-.app__field span{grid-area:1/1;display:flex;align-items:center;gap:calc(var(--a)*8)}
-.app__nav{position:absolute;inset:auto 0 0;height:calc(var(--a)*82);display:grid;grid-template-columns:1fr 1fr 1.1fr 1fr 1fr;align-items:center;justify-items:center;padding:0 calc(var(--a)*6) calc(var(--a)*18);border-top:1px solid #e2e8ee;background:#fff;color:#626f7a;font-size:calc(var(--a)*11);line-height:1.3}
-.app__nav span{display:grid;justify-items:center;gap:calc(var(--a)*2)}
-.app__nav .is-on{color:#3b3a40}
-.app__nav img{width:calc(var(--a)*24);height:calc(var(--a)*24)}
-.app__nav i{display:grid;place-items:center;width:calc(var(--a)*50);height:calc(var(--a)*50);border-radius:50%;background:#3b3a40;color:#fff}
-.app__nav i svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.app__touch{position:absolute;left:28%;top:32%;width:calc(var(--a)*40);height:calc(var(--a)*40);border-radius:50%;background:rgb(59 58 64/.28);border:calc(var(--a)*2) solid #fff;opacity:0}
 
 /* Projects: name, kind and year, what it is, the challenge, the links, next to three screens.
    The sides swap from one project to the next. The layout follows the project sheets of "Marginalia" by
@@ -189,6 +115,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
   .hero__text{display:contents}
   .hero__show{order:1}
   .stage{width:min(100%,430px)}
+  .stage__canvas{-webkit-mask-image:linear-gradient(transparent 7%,#000 17%);mask-image:linear-gradient(transparent 7%,#000 17%)}
   .hero__lead{order:2;margin-top:0;font-size:18px}
   .hero__cta{order:3;margin-top:0;justify-self:start}
   .work,.about{grid-template-columns:minmax(0,1fr)}
