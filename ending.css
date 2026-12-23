@@ -2,7 +2,9 @@
 .ending,.is-landing body::after,.from-case body::after{--t:min(44vmin,320px);position:fixed;z-index:5;left:50%;top:50%;width:var(--t);height:var(--t);translate:-50% -50%;border-radius:calc(var(--t)*.225);background:#fff;box-shadow:0 0 0 1px rgb(59 58 64/.07),0 calc(var(--t)*.102) calc(var(--t)*.164) calc(var(--t)*-.061) rgb(59 58 64/.42),0 calc(var(--t)*.016) calc(var(--t)*.041) rgb(59 58 64/.1);pointer-events:none}
 .ending::before,.is-landing body::after,.from-coffeehouse body::after{background:#fff url(img/coffeehouse/mark.webp) 73.300% 55.200%/94.200% auto no-repeat}
 .ending--indaco::before,.from-indaco body::after{background:#fff url(img/indaco/mark.webp) 50%/54% auto no-repeat}
-.ending--beautyline::before,.from-beautyline body::after{background:#fff url(img/beautyline/mark.webp) 50%/64% auto no-repeat}
+/* Beautyline is a brand, not an app: its logo with the wordmark, without an icon around it */
+.ending--beautyline,.from-beautyline body::after{border-radius:0;background:none;box-shadow:none}
+.ending--beautyline::before,.from-beautyline body::after{aspect-ratio:640/664;width:auto;background:url(img/work/beautyline-logo.webp) 50%/contain no-repeat}
 .ending--useless::before,.from-useless body::after{background:#fff url(img/useless/mark.webp) 50%/54% auto no-repeat}
 .is-landing body::after,.from-case body::after{content:""}
 .from-case.is-home body::after{content:none}

@@ -63,6 +63,10 @@ h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
 .from-case .hero~*{transition:opacity .6s}
 .is-landing :is(.hero__text>*,.hero__cap,.grid,.hero__show,.hero~*){opacity:0;transition:none}
 
+/* until the scroll that ended the case has died down, it can't carry the home page past the project */
+.is-held{overflow:hidden}
+@media (hover:hover){.is-held{scrollbar-gutter:stable}}
+
 /* The phone comes out of thin air: a soft edge opens from the icon outwards while the picture comes into focus */
 @property --air{syntax:"<percentage>";inherits:false;initial-value:100%}
 .air{position:absolute;inset:-12%;visibility:hidden;-webkit-mask-image:radial-gradient(circle at 50% 52%,#000 calc(var(--air) - 45%),transparent var(--air));mask-image:radial-gradient(circle at 50% 52%,#000 calc(var(--air) - 45%),transparent var(--air))}
