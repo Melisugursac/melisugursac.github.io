@@ -11,7 +11,7 @@
 /* Dock: cut-out pictures that grow under the cursor and with the scroll. The links never move, so hovering
    stays steady; nav.js moves only the pictures, the names and the bar behind them. */
 .dock,.dock *,.top{box-sizing:border-box}
-.dock{--line:#e4e1dd;--red:oklch(52% .2 22);color:#1c1b1a;font-family:'Inter Tight',system-ui,sans-serif;position:fixed;z-index:20;inset:auto 0 max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.dock{--line:#e4e1dd;--red:oklch(52% .2 22);color:#1c1b1a;font-family:'Figtree',system-ui,sans-serif;position:fixed;z-index:20;inset:auto 0 max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
 .dock__float{position:relative;animation:dock 4s ease-in-out infinite;will-change:transform}
 .dock:hover .dock__float{animation-play-state:paused}
 @keyframes dock{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}

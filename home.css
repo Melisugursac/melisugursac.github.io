@@ -1,5 +1,5 @@
-/* Landing page. One serif for names and titles, one sans for the rest, on white. */
-:root{--ink:#1c1b1a;--soft:#66625d;--line:#e4e1dd;--grid:#dedede;--red:oklch(52% .2 22);--tint:oklch(52% .2 22/.17);--serif:'DM Serif Display',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--ease:cubic-bezier(.65,0,.2,1)}
+/* Landing page. SUSE for names and titles, Figtree for the rest, on white. */
+:root{--ink:#1c1b1a;--soft:#66625d;--line:#e4e1dd;--grid:#dedede;--red:oklch(52% .2 22);--tint:oklch(52% .2 22/.17);--head:'SUSE',system-ui,sans-serif;--sans:'Figtree',system-ui,sans-serif;--ease:cubic-bezier(.65,0,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -11,7 +11,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:4px}
 .wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(20px,4vw,56px)}
 .skip{position:absolute;left:-999px;z-index:9}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px}
-h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
+h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 .btn{display:inline-block;padding:12px 24px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:17px;line-height:1.5;white-space:nowrap}
 .btn--line{background:#fff;color:var(--ink)}
 .btn svg{display:inline-block;margin-left:8px;vertical-align:-2px;transition:transform .2s}
@@ -25,7 +25,7 @@ h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
 /* Hero: one loop, from the sketch of the logo, to the logo, to the app in use */
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center;min-height:min(calc(100svh - 76px),860px);padding-block:0 72px}
 .grid{position:absolute;z-index:-1;left:50%;top:-76px;width:100vw;height:calc(100% + 136px);transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 50% 0/64px 64px,linear-gradient(var(--grid) 1px,transparent 1px) 50% 0/64px 64px;-webkit-mask-image:radial-gradient(ellipse 66% 68% at 50% 46%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 66% 68% at 50% 46%,#000 35%,transparent 100%)}
-.hero h1{font:400 clamp(44px,5.3vw,78px)/1.24 var(--serif);letter-spacing:-.015em}
+.hero h1{font:600 clamp(45px,5.4vw,80px)/1.24 var(--head);letter-spacing:-.03em}
 .hero h1 span{display:block;white-space:nowrap}
 .hero h1 button{position:relative;font:inherit;letter-spacing:inherit;line-height:1.05;border-radius:0}
 /* A text selection: tint, a bar at each end, a knob top left and bottom right */
@@ -140,7 +140,7 @@ h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
 .work{align-items:center;padding-block:clamp(48px,5vw,76px)}
 .work:nth-of-type(even) .work__text{order:1}
 .work__text{isolation:isolate}
-.work h2{font-size:clamp(56px,6.6vw,100px);line-height:1.02}
+.work h2{font-size:clamp(57px,6.7vw,102px);line-height:1.02}
 .pick{position:relative;display:inline-block}
 .work__text p{max-width:29em;margin-top:22px;text-wrap:pretty}
 .work__links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
@@ -175,7 +175,7 @@ h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
 .about__text h2+p{margin-top:22px}
 
 .cv{padding-top:clamp(56px,6vw,88px)}
-.cv h2{font-size:clamp(28px,2.4vw,34px)}
+.cv h2{font-size:clamp(28px,2.4vw,35px)}
 .cv__head{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .cv ol{margin-top:20px}
 .cv li{display:grid;grid-template-columns:9.5em minmax(0,1fr) calc(50% - clamp(32px,5vw,80px)/2);gap:2px 24px;align-items:baseline;padding-block:9px;font-size:16px;line-height:1.45}
@@ -184,7 +184,7 @@ h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
 .cv p{text-wrap:pretty}
 
 .contact{padding-block:clamp(88px,9vw,136px) 140px}
-.contact h2{font-size:clamp(56px,9vw,136px);line-height:1}
+.contact h2{font-size:clamp(57px,9.2vw,139px);line-height:1}
 .contact ul{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px;font-size:20px}
 .contact a{display:inline-block;padding:8px 0}
 
@@ -193,7 +193,7 @@ h2{font:400 clamp(34px,3.6vw,52px)/1.08 var(--serif);letter-spacing:-.01em}
   .top{height:60px}
   .hero{grid-template-columns:minmax(0,1fr);gap:20px;min-height:0;padding-block:8px 64px}
   .grid{height:680px}
-  .hero h1{font-size:clamp(40px,11.8vw,64px)}
+  .hero h1{font-size:clamp(40px,12vw,65px)}
   .hero__text{display:contents}
   .hero__show{order:1}
   .stage{width:min(100%,430px)}
