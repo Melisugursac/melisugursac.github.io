@@ -162,7 +162,7 @@ td.grp{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:upperc
 .scrolly .step h3{font-size:clamp(28px,3vw,40px);font-weight:800;margin-top:10px;max-width:16ch}
 .scrolly .step p{margin-top:16px;color:var(--ink-2);max-width:44ch}
 .scrolly .step .chip{display:inline-flex;margin-top:18px;background:var(--mint-soft);color:#0E3D31;font-size:14px;font-weight:600;border-radius:999px;padding:6px 14px;align-self:flex-start}
-.sticky{position:sticky;top:calc(50vh - 340px);height:680px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.sticky{position:sticky;top:max(50vh - 340px,var(--nav));height:680px;display:flex;flex-direction:column;align-items:center;gap:18px}
 .sticky .phone{width:300px}
 .sticky .screen img{opacity:0;transform:scale(1.015);transition:opacity .55s var(--ease),transform .7s var(--ease)}
 .sticky .screen img.on{opacity:1;transform:none}
@@ -305,7 +305,7 @@ td.grp{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:upperc
 .end .lead{margin:24px auto 0;color:rgba(255,255,255,.8)}
 .end h2{margin:0 auto}
 .end .eyebrow{color:var(--mint)}
-body>footer,.leave__page>footer{background:var(--ink);color:rgba(255,255,255,.5);font-size:13px;text-align:center;padding:0 0 130px}
+body>footer,.leave__page>footer{background:var(--ink);color:rgba(255,255,255,.5);font-size:13px;text-align:center;padding:0 0 56px}
 
 /* ---------- responsive ---------- */
 @media (max-width:980px){
@@ -347,7 +347,7 @@ body{background:#fff}
 .skip{position:absolute;left:-999px;z-index:9}.skip:focus{left:16px;top:12px;background:#fff;color:var(--ink);padding:8px 12px}
 /* phones: a smaller screen on top, so each step has room to be read under it */
 @media (max-width:980px){
-  .sticky{top:0;padding:12px 0 14px;gap:12px;background:#fff}
+  .sticky{top:0;padding:calc(var(--nav) + 4px) 0 14px;gap:12px;background:#fff}
   .sticky .phone{width:min(190px,22svh);border-radius:26px;padding:5px}
   .sticky .phone .screen{border-radius:21px}
   .scrolly .steps{padding:4vh 0 18vh}
