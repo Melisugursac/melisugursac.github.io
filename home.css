@@ -23,7 +23,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 [id]{scroll-margin-top:var(--nav)}#home{scroll-margin-top:200px}#about{scroll-margin-top:72px}
 
 /* Hero: a hand drawn in ink, then cement and moss with flowers growing out of it (hand.js) */
-.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center;min-height:min(calc(100svh - var(--nav)),860px);padding-block:0 72px}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center;min-height:min(calc(100svh - var(--nav)),1300px)}
 .grid{position:absolute;z-index:-1;left:50%;top:calc(var(--nav)*-1);width:100vw;height:calc(100% + var(--nav) + 60px);transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 50% 0/64px 64px,linear-gradient(var(--grid) 1px,transparent 1px) 50% 0/64px 64px;-webkit-mask-image:radial-gradient(ellipse 66% 68% at 50% 46%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 66% 68% at 50% 46%,#000 35%,transparent 100%)}
 .hero h1{font:600 clamp(45px,5.4vw,80px)/1.24 var(--head);letter-spacing:-.03em}
 .hero h1 span{display:block;white-space:nowrap}
@@ -37,13 +37,15 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 .hero h1 button:not([aria-pressed=true]):hover{color:var(--red)}
 .hero__lead{max-width:28em;margin-top:28px;font-size:20px;line-height:1.5}
 
-/* Scroll to explore: small capitals and a line running down. With the first scroll
+/* Scroll to explore: small capitals and a line running down to the bottom of the screen. With the first scroll
    the letters lift away in a blur, one after the other, and the line drains down (home.js sets is-gone).
    The letters follow "Blur Out Up" by Eduardo Calvo (MIT), https://21st.dev/@educalvolpz/components/blur-out-up */
-.cue{--out:cubic-bezier(.23,1,.32,1);display:block;width:fit-content;margin-top:32px;color:#96918b;font-size:13px;font-weight:500;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:pre;transition:opacity .7s .25s,visibility 0s}
+.hero__text{align-self:stretch;display:grid;grid-template-rows:.55fr auto auto minmax(136px,1fr)}
+.hero__text::before{content:""}
+.cue{--out:cubic-bezier(.23,1,.32,1);display:flex;flex-direction:column;width:fit-content;margin-top:52px;color:var(--soft);font-size:13px;font-weight:500;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:pre;transition:opacity .7s .25s,visibility 0s}
 .cue__text{display:block;transition:color .2s}
 .cue__text b{display:inline-block;font-weight:inherit;transition:opacity .45s var(--out),transform .45s var(--out),filter .45s var(--out);transition-delay:calc(var(--i)*18ms)}
-.cue__line{position:relative;display:block;overflow:hidden;width:1px;height:64px;margin-top:12px;background:#d3cfca;transform-origin:50% 100%;transition:transform .6s var(--out)}
+.cue__line{position:relative;display:block;overflow:hidden;flex:1;width:1px;margin-top:14px;background:#b3aea8;transform-origin:50% 100%;transition:transform .6s var(--out)}
 .cue__line::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,var(--ink));transform:translateY(-100%);animation:cue 2.6s cubic-bezier(.77,0,.175,1) infinite}
 @keyframes cue{70%,100%{transform:translateY(100%)}}
 .cue.is-gone{visibility:hidden;pointer-events:none;transition:opacity .7s .25s,visibility 0s .8s}
@@ -51,7 +53,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 .is-gone .cue__line{transform:scaleY(0)}
 @media (hover:hover){.cue:hover .cue__text{color:var(--ink)}}
 
-.hero__show{min-width:0}
+.hero__show{min-width:0;margin-bottom:72px}
 .stage{position:relative;aspect-ratio:600/660;width:min(100%,calc((100svh - var(--nav) - 114px)*.909),620px);margin-inline:auto}
 /* The canvas is larger than the stage, so the flowers and the shadow have room */
 .stage__canvas,.stage__still{position:absolute;left:-30%;top:-12%;width:160%;height:124%;max-width:none;z-index:-1;pointer-events:none}
@@ -122,16 +124,17 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 
 @media (max-width:820px){
   body{font-size:17px}
-  .hero{grid-template-columns:minmax(0,1fr);gap:20px;min-height:0;padding-block:8px 64px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:20px;min-height:0;padding-block:8px 12px}
   .grid{height:680px}
   .hero h1{font-size:clamp(34px,11.4vw,65px)}
   .work h2{font-size:clamp(46px,14.6vw,102px)}
   .hero__text{display:contents}
-  .hero__show{order:1}
+  .hero__text::before{content:none}
+  .hero__show{order:1;margin-bottom:0}
   .stage{width:min(100%,430px)}
   .stage__canvas{-webkit-mask-image:linear-gradient(transparent 7%,#000 17%);mask-image:linear-gradient(transparent 7%,#000 17%)}
   .hero__lead{order:2;margin-top:0;font-size:18px}
-  .cue{order:3;margin-top:4px}
+  .cue{order:3;height:160px;margin-top:16px}
   .work,.about{grid-template-columns:minmax(0,1fr)}
   .work{padding-block:44px}
   .work__links{gap:10px}

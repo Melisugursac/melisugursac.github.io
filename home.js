@@ -112,8 +112,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     return b;
   }));
   const check = () => {
-    const end = cue.getBoundingClientRect().bottom + scrollY;
-    const limit = end > innerHeight ? end - innerHeight * 0.8 : 24;
+    const end = text.getBoundingClientRect().bottom + scrollY;
+    const limit = end > innerHeight ? end - innerHeight * 0.6 : 24;
     // two limits, so it can't flicker around one of them
     if (scrollY > limit) cue.classList.add('is-gone');
     else if (scrollY < limit - 16) cue.classList.remove('is-gone');
