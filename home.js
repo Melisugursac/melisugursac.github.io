@@ -53,7 +53,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     frame = requestAnimationFrame(tick);
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
-    slow = dt > 0.026 ? slow + 1 : Math.max(0, slow - 2);
+    slow = dt > 0.037 ? slow + 1 : Math.max(0, slow - 2);
+    // only below about 27 frames a second: phones saving battery run at a steady 30, and there it stays sharp
     if (slow > 24) { hand.ease(); slow = 0; }
     const pass = Math.min(dt, 0.05);
     t += pass; // it grows once, then stays and keeps moving

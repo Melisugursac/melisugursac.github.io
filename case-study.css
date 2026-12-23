@@ -56,7 +56,7 @@ p{margin:0}
 .hero{background:var(--coral);color:#fff;padding:56px 0 0;overflow:hidden;position:relative}
 .hero::before{content:"";position:absolute;width:1100px;height:1100px;border-radius:50%;background:#E57A6C;right:-380px;top:-300px}
 .hero .wrap{position:relative}
-.topbar a.back{color:#fff;text-decoration:none}.topbar a.back:hover{text-decoration:underline}
+.topbar a.back{color:#fff;text-decoration:none;padding:11px 0}.topbar a.back:hover{text-decoration:underline}
 .topbar{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;opacity:.9}
 .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:end;margin-top:72px}
 .hero h1{font-size:clamp(42px,6vw,80px);font-weight:800;letter-spacing:-.035em;margin-top:34px;max-width:12ch}
@@ -176,7 +176,7 @@ td.grp{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:upperc
 .demo .label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .demo .stage{flex:1;display:flex;align-items:center;justify-content:center;background:var(--paper);border-radius:var(--r-m);padding:28px;position:relative;overflow:hidden}
 .demo .note{font-size:15px;color:var(--ink-2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--action);color:#fff;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(0,120,92,.28);transition:transform .15s,background .2s}
+.btn{flex-shrink:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--action);color:#fff;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(0,120,92,.28);transition:transform .15s,background .2s}
 .btn:active{transform:scale(.97)}
 .btn.sec{background:#fff;color:var(--ink);box-shadow:none;border:1.5px solid #DDE1E4}
 .btn.sm{height:36px;padding:0 16px;font-size:14px;box-shadow:none}
@@ -353,3 +353,25 @@ body{background:#fff}
   .scrolly .steps{padding:4vh 0 18vh}
   .scrolly .step{min-height:46svh;justify-content:flex-start;padding-top:20px}
 }
+
+/* phones: tables and maps of the app fit the screen; the journey still scrolls, its title and opportunities stay in view */
+@media (max-width:600px){
+  table{min-width:0;font-size:14px}
+  th,td{padding:12px 4px}
+  th:first-child,td:first-child{padding-left:14px}
+  td.grp{padding:8px 14px}
+  thead th{font-size:11px;line-height:1.25;vertical-align:bottom}
+  .dot+small{display:block;margin:2px 0 0;font-size:12px;line-height:1.2}
+  .ia{padding:28px 12px}
+  .ia-inner{min-width:0;gap:22px}
+  .ia-row{flex-wrap:wrap;gap:10px}
+  .node{padding:10px 12px;min-width:0}
+  .journey{padding:28px 22px}
+  .journey .label,.opps{position:sticky;left:0;width:calc(100vw - 84px)}
+  .stage:has(.navdemo){padding:28px 6px}
+  .navdemo{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .navdemo button .ic,.navdemo .ind{width:min(56px,100%)}
+  .navdemo .ind{width:min(56px,calc(20% - 2px))}
+  .navdemo button{min-width:0;font-size:11px}
+}
+@media (max-width:350px){.navdemo button{font-size:9.5px}}

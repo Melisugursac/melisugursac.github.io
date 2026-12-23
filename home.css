@@ -111,7 +111,8 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
   body{font-size:17px}
   .hero{grid-template-columns:minmax(0,1fr);gap:20px;min-height:0;padding-block:8px 64px}
   .grid{height:680px}
-  .hero h1{font-size:clamp(40px,12vw,65px)}
+  .hero h1{font-size:clamp(34px,11.4vw,65px)}
+  .work h2{font-size:clamp(46px,14.6vw,102px)}
   .hero__text{display:contents}
   .hero__show{order:1}
   .stage{width:min(100%,430px)}
