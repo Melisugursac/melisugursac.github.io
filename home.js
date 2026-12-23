@@ -31,9 +31,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let hand;
   let TIMES;
   try {
-    const file = await import('./hand.js?v=6');
+    const file = await import('./hand.js?v=7');
     TIMES = file.TIMES;
-    hand = file.createHand(canvas, { all: pointer });
+    hand = file.createHand(canvas, { led: pointer });
     hand.loading.then(() => show(), picture);
   } catch {
     picture();
@@ -61,7 +61,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     t += pass; // it grows once, then stays and keeps moving
     if (!hand.state.ready) t = Math.min(t, hand.state.drawn ? TIMES.product - 0.05 : 0); // the drawing waits for the pictures
     clock += pass;
-    hand.look.x += (aim.x - hand.look.x) * Math.min(1, pass * 3);
+    hand.look.x += (aim.x - hand.look.x) * Math.min(1, pass * (hold ? 12 : 3));
     hand.look.y += (aim.y - hand.look.y) * Math.min(1, pass * 3);
     show();
   };
@@ -77,10 +77,27 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   }));
 
   // The hand turns towards the pointer
-  let aim = { x: 0, y: 0 };
+  let aim = { x: hand.rest, y: 0 };
+  let hold = null;
   if (pointer) {
     addEventListener('pointermove', (e) => { if (seen) aim = hand.towards(e.clientX, e.clientY); }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { aim = { x: 0, y: 0 }; });
+    document.documentElement.addEventListener('pointerleave', () => { aim = { x: hand.rest, y: 0 }; });
+  } else { // with a finger: drag it round sideways; up and down still scrolls the page
+    const stage = $('.stage');
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button') || !e.isPrimary) return;
+      hold = { id: e.pointerId, x: e.clientX, from: hand.grab(clock) };
+      aim = { x: hold.from, y: 0 };
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (hold?.id !== e.pointerId) return;
+      aim.x = hand.pull(hold.from, (e.clientX - hold.x) / stage.clientWidth);
+      if (!frame) { hand.look.x = aim.x; show(); }
+    });
+    const drop = () => { hold = null; };
+    stage.addEventListener('pointerup', drop);
+    stage.addEventListener('pointercancel', drop);
   }
   new ResizeObserver(() => { hand.resize(); show(); }).observe(canvas);
 

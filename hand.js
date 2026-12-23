@@ -1,5 +1,5 @@
 /* The hero: a hand drawn joint by joint, then cement, moss and flowers grow over the drawing, and it turns towards the pointer.
-   The sculpture was rendered from 12 angles (img/hero/hand-v*). They are laid over a light 3D shape of the same hand,
+   The sculpture was rendered from 11 angles (img/hero/hand-v*). They are laid over a light 3D shape of the same hand,
    so it can stand at any angle in between and its fingers can really bend.
    One small WebGL canvas plays it all: no 3D library and no video. Lengths are pixels of the 1488 x 1500 render. */
 
@@ -13,8 +13,9 @@ const MOVE = 4.7;            // from here the fingers move, one after the other,
 const DIR = new URL('img/hero/', document.baseURI);
 const VER = '?v=4';
 const WAVE = 5;               // seconds for one wave through the fingers
-const TURNS = { from: 12, step: 12, count: 12, start: 1, edge: 156 }; // degrees of the first picture, between two, how many, which one is the angle of the drawing, and what these pictures have extra on the left
+const TURNS = { from: 12, step: 12, count: 11, start: 1, edge: 156 }; // degrees of the first picture, between two, how many, which one is the angle of the drawing, and what these pictures have extra on the left
 const BASE = [905, 1262];     // where the arm meets the ground
+const REST = -13;             // degrees it stands at without a pointer. A pointer turns it 90 in all, drift included
 const VIEW = { x: 800, y: 712, h: 1330 };
 const SHADE = { box: [260, 860, 1640, 1420], cols: 2, rows: 6 }; // the shadows on the ground, one for each angle, in one sheet
 
@@ -154,7 +155,7 @@ void main() {
   else o = mix(texture(uHeads, vT.xy), texture(uHeads, vT.zw), vK.y) * vK.z;                   // open: between two angles
 }`;
 
-export function createHand(canvas, { all = true } = {}) { // all: every angle; otherwise only the few around the first, for a slow turn by itself
+export function createHand(canvas, { led = true } = {}) { // led: a pointer turns it. Otherwise it turns slowly by itself, with only the angles that needs, until it is dragged
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'low-power' });
   if (!gl) throw new Error('no WebGL2');
   const program = (vs, fs) => {
@@ -301,23 +302,28 @@ export function createHand(canvas, { all = true } = {}) { // all: every angle; o
   })();
   // the angles come last, the nearest first: nothing waits for them. It can turn as far as they have arrived
   const have = [TURNS.start, TURNS.start];
+  let drag;
+  const dragged = new Promise((ok) => { drag = ok; });
   loading.then(async () => {
     const S = TURNS.start, two = (k) => String(k).padStart(2, '0');
     await Promise.all([texture('heads', 'hand-heads', true), texture('shade', 'hand-shade'), texture(`v${S}`, `hand-v${two(S)}`, true)]);
     state.moves = true; late = now;
     await texture(`v${S - 1}`, `hand-v${two(S - 1)}`, true); have[0] = S - 1;
-    for (let k = S + 1; k < (all ? TURNS.count : S + 3); k++) { await texture(`v${k}`, `hand-v${two(k)}`, true); have[1] = k; }
+    for (let k = S + 1; k < TURNS.count; k++) {
+      if (k === S + 3 && !led) await dragged;
+      await texture(`v${k}`, `hand-v${two(k)}`, true); have[1] = k;
+    }
     state.all = true;
   }).catch(() => {});
 
   let now = 0, late = 0; // on a slow connection the fingers start when the pictures are here
-  const look = { x: 0, y: 0 }; // x: turn on the base, in degrees; y: lean from the wrist, in radians
+  const look = { x: REST, y: 0 }; // x: turn on the base, in degrees; y: lean from the wrist, in radians
   /* Where to look for a pointer at this place on the screen. Left of the hand it points left, in front it opens towards you, right of it it points right */
   const towards = (clientX, clientY) => {
     const r = canvas.getBoundingClientRect(), k = VIEW.h / r.height;
     const x = VIEW.x + (clientX - r.left - r.width / 2) * k - BASE[0], y = VIEW.y + (clientY - r.top - r.height / 2) * k - BASE[1];
     const side = clamp(x / Math.hypot(x, 420) * 1.12, -1, 1);
-    return { x: -60 - side * (side < 0 ? 72 : 54), y: clamp((Math.atan2(x, Math.max(260, -y)) - side * 0.45) * 0.2, -0.1, 0.1) };
+    return { x: REST - 42 - side * 42, y: clamp((Math.atan2(x, Math.max(260, -y)) - side * 0.45) * 0.2, -0.1, 0.1) };
   };
   const view = new Float32Array(4);
   let quality = 1, px = 1;
@@ -392,6 +398,15 @@ export function createHand(canvas, { all = true } = {}) { // all: every angle; o
     return o;
   };
 
+  const drift = (clock) => (led ? Math.sin(clock * 0.45) * 3 : Math.sin(clock * 0.4) * 17 + 7);
+  /* A finger takes hold of it: from where it stands now, and from here on it only turns when dragged */
+  const grab = (clock) => {
+    if (!led) { const at = look.x + drift(clock); led = true; look.x = at - drift(clock); drag(); }
+    return look.x;
+  };
+  /* Dragged sideways by this much of the width of the hand: the side facing you goes with the finger */
+  const pull = (from, share) => clamp(from - share * 100, REST - 84, REST);
+
   const draw = (t, clock = t) => {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST);
@@ -400,7 +415,7 @@ export function createHand(canvas, { all = true } = {}) { // all: every angle; o
     const live = ease(BLOOM[0], BLOOM[1], t);
     const free = state.moves ? ease(late ? late + 0.2 : MOVE + 0.5, late ? late + 1.6 : BLOOM[1] + 0.6, t) : 0;
     const far = [TURNS.from - have[0] * TURNS.step, TURNS.from - have[1] * TURNS.step];
-    const deg = clamp((look.x + (all ? Math.sin(clock * 0.45) * 5 : Math.sin(clock * 0.4) * 17 - 6)) * free, far[1], far[0]);
+    const deg = clamp((look.x + drift(clock)) * free, far[1], far[0]);
     const spot = (TURNS.from - deg) / TURNS.step, k0 = Math.min(Math.floor(spot + 1e-4), have[1]), k1 = Math.min(k0 + 1, have[1]), between = clamp(spot - k0);
     const leanBy = look.y + Math.sin(clock * 0.6) * 0.012 * live;
     const share = (p) => { gl.uniform4fv(p.u.uView, view); if (p.u.uBox) gl.uniform4f(p.u.uBox, b[0], b[1], b[2], b[3]); if (p.u.uLean) gl.uniform1f(p.u.uLean, leanBy); };
@@ -458,5 +473,5 @@ export function createHand(canvas, { all = true } = {}) { // all: every angle; o
     gl.depthMask(true);
   };
 
-  return { draw, resize, look, towards, loading, state, ease: () => { if (quality > 0.55) { quality *= 0.82; resize(); } } };
+  return { rest: REST, grab, pull, draw, resize, look, towards, loading, state, ease: () => { if (quality > 0.55) { quality *= 0.82; resize(); } } };
 }
