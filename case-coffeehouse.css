@@ -1,8 +1,14 @@
 /* Coffeehouse on the case study page: Pumpkin and Jet, Bayon headlines, the app's own button. */
-:root{--ink:#3b3a40;--ink-2:#48474d;--coral:#fb8751;--mint:#fb8751;--action:#c9341f;--mint-soft:#fdeee3;--sun:#ffd21f;--font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Noto Sans',system-ui,sans-serif}
+/* fonts come from this site, so every phone and computer shows the same ones */
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bayon';src:url(fonts/bayon-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Figtree';src:url(fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{--ink:#3b3a40;--ink-2:#48474d;--coral:#fb8751;--mint:#fb8751;--action:#c9341f;--mint-soft:#fdeee3;--sun:#ffd21f;--font:'Inter',system-ui,sans-serif}
 .eyebrow{color:var(--action)}
-h1,h2,.bayon{font-family:Bayon,var(--font);font-weight:700;letter-spacing:.005em}
-h2{font-size:clamp(44px,5.600vw,76px);line-height:1;max-width:17ch;text-wrap:balance}
+h1,h2,.bayon{font-family:Bayon,var(--font);font-weight:400;-webkit-text-stroke:.012em currentColor;letter-spacing:.005em}
+h2{-webkit-text-stroke-width:.018em;font-size:clamp(44px,5.600vw,76px);line-height:1;max-width:17ch;text-wrap:balance}
 .hero{color:var(--ink)}
 .hero::before{background:#fd9a68}
 .hero .lead{color:var(--ink)}
@@ -22,7 +28,7 @@ h2{font-size:clamp(44px,5.600vw,76px);line-height:1;max-width:17ch;text-wrap:bal
 .end,.leave__page>footer,body>footer{background:#fb8751;color:var(--ink)}
 .end .lead{color:var(--ink)}
 /* one header everywhere: a title, one line under it, and the phones on the same left and right edges */
-h2{font-size:clamp(44px,5vw,68px);max-width:none}
+h2{-webkit-text-stroke-width:.018em;font-size:clamp(44px,5vw,68px);max-width:none}
 h2+.lead{margin-top:18px;max-width:34em}
 .gallery .item,.ob-row .item{align-items:flex-start;text-align:left}
 @media (min-width:981px){
@@ -100,7 +106,7 @@ h2+.lead{margin-top:18px;max-width:34em}
   .hero::before{width:820px;height:820px;right:auto;left:50%;margin-left:-410px;top:auto;bottom:-330px}
 }
 /* every header is Bayon, and no words fade in: they are at full strength from the start */
-h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
+h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;letter-spacing:.005em}
 .lead{color:var(--ink)}
 .rv{opacity:1}
 /* App Store and Google Play, as on coffeehouse.world */
@@ -138,7 +144,7 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .tabs>*{padding:10px 0 12px;font-weight:500}
 .tabs b{box-shadow:0 2.5px 0 -.5px #f96541}
 /* chapters: a number and a name, on a line that opens each one */
-.chap{display:flex;align-items:baseline;gap:14px;margin:0 0 28px;padding-top:22px;border-top:2px solid var(--ink);font:700 30px/1.05 Bayon,var(--font)}
+.chap{display:flex;align-items:baseline;gap:14px;margin:0 0 28px;padding-top:22px;border-top:2px solid var(--ink);font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor}
 .chap b{font-weight:inherit;color:var(--action)}
 .stats h2,.chapter h2{max-width:20ch}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
@@ -167,7 +173,7 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .bit img{display:block;width:100%;max-width:330px;height:auto;margin:0 auto;border-radius:16px;filter:drop-shadow(0 8px 18px rgb(20 24 28/.16))}
 .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;margin:48px 0 0;padding:0}
 .paths li{padding:12px 12px 28px;border-radius:32px;background:#f1f3f5}
-.paths h4{margin:26px 16px 8px;font:700 34px/1.05 Bayon,var(--font)}
+.paths h4{margin:26px 16px 8px;font:400 34px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor}
 .paths p{margin:0 16px;font-size:18px;line-height:1.45}
 .paths .pick{background:#3b3a40;color:#fff}
 .paths .pick .bit{background:linear-gradient(173deg,#fde3d3,#f9d6d2)}
@@ -176,7 +182,7 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .words__h{margin-top:110px}
 .words{margin:36px 0 0}
 .words>div{display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:auto 1fr;column-gap:64px;padding:32px 0;border-top:1px solid #d0d8e0}
-.words dt{align-self:end;padding-top:40px;font:700 48px/1 Bayon,var(--font)}
+.words dt{align-self:end;padding-top:40px;font:400 48px/1 Bayon,var(--font);-webkit-text-stroke:.022em currentColor}
 .words s{display:block;margin-bottom:8px;font-size:28px;color:#626f7a;text-decoration-thickness:2px}
 .words b{font-weight:inherit}
 .words dd{margin:16px 0 0;max-width:24em;font-size:20px;line-height:1.5}

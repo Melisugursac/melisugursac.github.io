@@ -101,6 +101,28 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   run();
 })();
 
+/* Scroll to explore: gone with the first scroll, back at the top of the page. On a phone it starts below the
+   screen, so there it goes once it has been in view. */
+(() => {
+  const cue = document.querySelector('.cue');
+  const text = cue.querySelector('.cue__text');
+  text.replaceChildren(...[...text.textContent].map((letter, i) => {
+    const b = document.createElement('b');
+    b.textContent = letter;
+    b.style.setProperty('--i', i);
+    return b;
+  }));
+  const check = () => {
+    const end = text.getBoundingClientRect().bottom + scrollY;
+    const limit = end > innerHeight ? end - innerHeight * 0.6 : 24;
+    // two limits, so it can't flicker around one of them
+    if (scrollY > limit) cue.classList.add('is-gone');
+    else if (scrollY < limit - 16) cue.classList.remove('is-gone');
+  };
+  addEventListener('scroll', check, { passive: true });
+  check();
+})();
+
 /* Coming from the end of a case: the home page opens on that project, and the icon flies into its picture */
 (() => {
   const page = document.documentElement.classList;
