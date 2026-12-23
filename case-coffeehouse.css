@@ -175,7 +175,8 @@ h3{font:700 30px/1.05 Bayon,var(--font);letter-spacing:.005em}
 .walk .chap{margin-bottom:22px}
 .walk__say h2{max-width:none}
 .walk__text h3{max-width:none}
-#inside{padding-top:40px}
+#token{padding-top:40px}
+.own .journal{margin-top:0}
 .gallery .item{max-width:300px}
 .gallery .item h3{margin-top:14px}
 .gallery .item p{font-size:17px;line-height:1.5}

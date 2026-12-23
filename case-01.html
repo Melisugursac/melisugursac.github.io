@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coffeehouse, Melis Uğursaç</title>
-<meta name="description" content="How Coffeehouse went from looking like a trading app to a place people belong to: product design, brand and frontend by Melis Uğursaç.">
+<meta name="description" content="Coffeehouse is a social app where people discover communities, become members and get closer to the people and things they care about. Product design, brand and frontend by Melis Uğursaç.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Coffeehouse">
 <meta property="og:description" content="Making an unfamiliar membership model feel simple: product design, brand and frontend.">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bayon&family=Noto+Sans:wght@400;500;600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case-study.css?v=9">
-<link rel="stylesheet" href="case-coffeehouse.css?v=23">
+<link rel="stylesheet" href="case-coffeehouse.css?v=24">
 <link rel="stylesheet" href="nav.css?v=10">
 <link rel="stylesheet" href="ending.css?v=11">
 <link rel="prefetch" href="index.html">
@@ -31,7 +31,7 @@
       <div>
         <img class="wordmark" src="img/coffeehouse/logo.svg" width="2641" height="317" alt="Coffeehouse">
         <h1>A place to believe in people.</h1>
-        <p class="lead">Coffeehouse is a social app where people open a place for their community, and others join to get closer.</p>
+        <p class="lead">Coffeehouse is a social app where people discover communities, become members and get closer to the people and things they care about.</p>
         <div class="stores">
           <a class="store" href="https://apps.apple.com/us/app/coffeehouse-social/id1626892638" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="img/coffeehouse/apple-logo.svg" width="22" height="26" alt=""><span><small>Download on the</small><b>App Store</b></span></a>
           <a class="store play" href="https://play.google.com/store/apps/details?id=world.coffeehouse.app" target="_blank" rel="noopener" aria-label="Get it on Google Play"><img src="img/coffeehouse/playstore-glyph.svg" width="23" height="26" alt=""><span><small>Get it on</small><img src="img/coffeehouse/googleplay-wordmark.svg" width="88" height="18" alt=""></span></a>
@@ -58,8 +58,14 @@
   <div class="wrap intro">
     <h2 class="rv">A different way to belong to a community.</h2>
     <div class="rv d1">
-      <p class="lead">Coffeehouse gives people a place to discover communities, become members and take part in the conversations and content they care about.</p>
-      <p class="lead">I defined the product with my co-founder, then led the product design and the frontend. A teammate built the backend.</p>
+      <p class="lead">Every Coffeehouse belongs to a host. People can look around for free, and become members to take part.</p>
+    </div>
+  </div>
+  <div class="wrap" id="inside">
+    <div class="gallery">
+      <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/page-2.webp?v=4" alt="Slow Makers, a Coffeehouse page open on its Channel" loading="lazy"></div></div><h3>The Channel</h3><p>The conversation between the host and the members. A Coffeehouse opens on it.</p></div>
+      <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/series.webp?v=2" alt="Notes from the Kiln, a Series with public and members-only posts" loading="lazy"></div></div><h3>The Series</h3><p>A way for hosts to share content in parts, like a small course or the episodes of an ongoing project.</p></div>
+      <div class="item rv d2"><div class="phone sm"><div class="screen feed"><img class="feed__list" src="img/coffeehouse/journal-list.webp" width="780" height="1895" alt="Three Journal Posts in the feed: a Sneak Peek open to everyone, one for members, and one that costs 10 Coins" loading="lazy"><img src="img/coffeehouse/journal-frame.webp" alt="" loading="lazy"></div></div><h3>The Journal Posts</h3><p>Longer pieces from the host. Some are for members, others are paid once with Coins. A Sneak Peek is open to everyone, so people can try a Series first.</p></div>
     </div>
   </div>
 </section>
@@ -131,13 +137,26 @@
   </div>
 </section>
 
-<section id="inside">
+<section id="token">
   <div class="wrap">
-    <h2 class="rv">Membership is what happens after joining.</h2>
-    <div class="gallery">
-      <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/page-2.webp?v=3" alt="Slow Makers, a Coffeehouse page open on its Channel" loading="lazy"></div></div><h3>The Channel</h3><p>The page opens on the conversation. The Token has its own tab, for when you need it.</p></div>
-      <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/series.webp?v=2" alt="Notes from the Kiln, a Series with public and members-only posts" loading="lazy"></div></div><h3>The Series</h3><p>A way for hosts to share content in parts, like a small course or the episodes of an ongoing project.</p></div>
-      <div class="item rv d2"><div class="phone sm"><div class="screen feed"><img class="feed__list" src="img/coffeehouse/journal-list.webp" width="780" height="1895" alt="Three Journal Posts in the feed: a Sneak Peek open to everyone, one for members, and one that costs 10 Coins" loading="lazy"><img src="img/coffeehouse/journal-frame.webp" alt="" loading="lazy"></div></div><h3>The Journal Posts</h3><p>Longer pieces from the host. Some are for members, others are paid once with Coins. A Sneak Peek is open to everyone, so people can try a Series first.</p></div>
+    <div class="intro">
+      <h2 class="rv">One Token, one Coffeehouse.</h2>
+      <p class="lead rv d1">Every Token has a ticker, cut like a sticker. The idea came from what people keep in their journals: the ticket of a trip, the stub of a concert. The ones you collect are the Coffeehouses you have access to.</p>
+    </div>
+    <div class="sys">
+      <div class="p own rv">
+        <div>
+          <ul class="journal">
+            <li><img src="img/coffeehouse/ch-film.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$FILM</b>The Film Club</span></li>
+            <li><img src="img/coffeehouse/ch-slow.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$SLOW</b>Slow Makers</span></li>
+            <li><img src="img/coffeehouse/ch-read.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$READ</b>The Reading Room</span></li>
+            <li><img src="img/coffeehouse/ch-run.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$RUN</b>Sunday Runners</span></li>
+            <li><img src="img/coffeehouse/ch-pour.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$POUR</b>Slow Pour</span></li>
+            <li><img src="img/coffeehouse/ch-keys.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$KEYS</b>Late Keys</span></li>
+          </ul>
+        </div>
+        <img src="img/coffeehouse/ticket.webp?v=2" width="720" height="983" alt="The ticket people share to invite others to Slow Makers" loading="lazy">
+      </div>
     </div>
   </div>
 </section>
@@ -146,7 +165,7 @@
   <div class="wrap">
     <p class="chap"><b>03</b>Building a consistent product</p>
     <h2 class="rv">One language, from the logo to the last button.</h2>
-    <p class="lead rv d1">I designed the brand and the app as one system, then built it in React Native with Expo and TypeScript. One set of components runs on iOS and Android.</p>
+    <p class="lead rv d1">I defined the product with my co-founder, designed the product experience and built its frontend in React Native, working with a separate backend developer.</p>
 
     <div class="sys">
       <div class="p draw half rv">
@@ -183,22 +202,6 @@
           </div>
         </div>
         <div class="phone"><div class="screen"><img src="img/coffeehouse/film-page.webp?v=2" alt="The Film Club page, built from the same button, tabs and chips" loading="lazy"></div></div>
-      </div>
-
-      <div class="p own rv">
-        <div>
-          <h3>Tickers to collect</h3>
-          <p>The idea came from what people keep in their journals: the ticket of a trip, the stub of a concert. Every Coffeehouse has its own ticker, cut like a sticker. The ones you collect are the Coffeehouses you have access to.</p>
-          <ul class="journal">
-            <li><img src="img/coffeehouse/ch-film.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$FILM</b>The Film Club</span></li>
-            <li><img src="img/coffeehouse/ch-slow.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$SLOW</b>Slow Makers</span></li>
-            <li><img src="img/coffeehouse/ch-read.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$READ</b>The Reading Room</span></li>
-            <li><img src="img/coffeehouse/ch-run.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$RUN</b>Sunday Runners</span></li>
-            <li><img src="img/coffeehouse/ch-pour.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$POUR</b>Slow Pour</span></li>
-            <li><img src="img/coffeehouse/ch-keys.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$KEYS</b>Late Keys</span></li>
-          </ul>
-        </div>
-        <img src="img/coffeehouse/ticket.webp?v=2" width="720" height="983" alt="The ticket people share to invite others to Slow Makers" loading="lazy">
       </div>
     </div>
   </div>
