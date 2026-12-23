@@ -30,7 +30,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let hand;
   let TIMES;
   try {
-    const file = await import('./hand.js?v=2');
+    const file = await import('./hand.js?v=3');
     TIMES = file.TIMES;
     hand = file.createHand(canvas);
     hand.loading.then(() => show(), picture);
@@ -74,7 +74,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     show();
   }));
 
-  // The hand leans a little towards the pointer
+  // The flowers lean a little towards the pointer
   const aim = { x: 0, y: 0 };
   if (matchMedia('(hover:hover)').matches) {
     hero.addEventListener('pointermove', (e) => { aim.x = (e.clientX / innerWidth) * 2 - 1; aim.y = (e.clientY / innerHeight) * 2 - 1; });
