@@ -121,7 +121,7 @@ const FLIP = {
   ask: 'Heads or tails? Decide what each side means, then flip.',
   vote: 'Vote in secret',
   first: '{name}, vote in secret. Nobody peek!',
-  next: 'Vote saved. Pass it to {name}. Heads or tails?',
+  next: 'Vote taken. Pass it to {name}. Heads or tails?',
   sides: ['Heads', 'Tails'],
   secret: 'Your votes stay secret.',
   go: 'Flip the coin',

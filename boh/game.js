@@ -150,7 +150,7 @@ function paintScene(){
   if(S.v==='draw.run'){const ex=sp.niki,y=feet-13;pt(ex-12,y-1,24,18,'k');pt(ex-11,y,22,14,'w');pt(ex-13,y+14,26,3,'l');
     const n=mv?tick%60:14;for(let i=0;i<n;i++)pt(ex-9+i%18,y+3+Math.floor(i/18)*4+Math.round(Math.sin(i*1.7)),1,1,'r');cx.drawImage(thing('pencil'),ex-14+n%18,y-22+Math.floor(n/18)*4,24,30)}
 }
-const turn=()=>S.v==='players'?S.who:null;
+const turn=()=>S.v==='players'?S.who:S.v==='vote'?players()[S.i]:null;
 function people(){if(S.v==='draw.niki'||S.v.startsWith('flip.')){$('#who').innerHTML='';return}const sp=spots(),a=turn(),b=$('#scene').getBoundingClientRect(),h=Math.min(wide.matches?(50+FLOOR-feetAt())*X:50*X+24,b.height-4),w=(players().length>2?26:32)*X,ov=$('#over');
   ov.style.bottom=Math.max(0,Math.min(h+(FLOOR-TOP>110&&!wide.matches?5*X:0),b.height-ov.offsetHeight))+'px';
   $('#who').innerHTML=players().map(p=>{const act=p!=='vis'&&S.v==='players'?(p===S.who?'look':'who'):'trick',n=label(p);
@@ -334,7 +334,7 @@ const DO={
  flip(){fresh('flip')},toss(){toss()},again(){S.voted?fresh('flip'):toss(1)},
  vote(){go('vote',{i:0,at:0})},
  // The next page looks the same, so a double tap must not vote for the next player
- voted(){if(Date.now()-S.at<500)return;S.i+1<players().length?go('vote',{i:S.i+1,at:Date.now()}):toss(0,1)},
+ voted(){if(Date.now()-S.at<700)return;S.i+1<players().length?go('vote',{i:S.i+1,at:Date.now()}):toss(0,1)},
  keep(){G.pending={text:S.tries[S.n],mode:'fetch'};S={v:'home',msg:''};draw()},
  did(){reward(G.pending.text,G.pending.mode)},
  skipped(){const id='p'+Date.now();G.picks[id]={what:G.pending.text,mode:G.pending.mode,did:false,at:Date.now()};G.pending=null;S={v:'home',msg:T.HOME.notDone};draw()},
