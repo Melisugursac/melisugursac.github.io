@@ -7,7 +7,7 @@
   const links = [...dock.querySelectorAll('a')];
   const pics = links.map((a) => a.querySelector('i'));
   const names = links.map((a) => a.querySelector('span'));
-  // on the landing page the links are its sections, except the CV, which is a file; on a case page they lead
+  // on the landing page the links are its sections, except the CV, which is a file, and Boh, which is its own page; on a case page they lead
   // back there and Work stays marked
   const parts = links.map((a) => (a.getAttribute('href')[0] === '#' ? document.querySelector(a.hash) : null));
   const fixed = parts.every((p) => !p) ? links.findIndex((a) => a.hasAttribute('aria-current')) : -1;

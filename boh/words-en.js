@@ -107,43 +107,22 @@ const HOME = {
   menu: 'Menu',
   visitor: '+ Visitor',
   buttons: {
-    flip: ['Flip', 'This or that'],
+    flip: ['Flip', 'Heads or tails'],
     fetch: ['Fetch', 'Bring us an idea'],
     draw: ['Draw', 'What to draw'],
     ask: ['Ask', 'Yes or no'],
   },
 };
 
-// Flip. {n} is a player's name, {w} is the winner.
+// Flip
 // What stands between two spoken options, as in "sushi or pizza"
 const OR = ['or', 'versus', 'vs', 'vs.'];
-const PAIRS = [['Stay in', 'Go out'], ['Cook', 'Order'], ['Movie', 'Series']];
 const FLIP = {
-  pair: '{a} or {b}',
-  ask: 'This or that? Tell me.',
-  say: 'Say it, like "sushi or pizza"',
-  first: 'This',
-  second: 'That',
-  heads: 'Heads',
-  tails: 'Tails',
-  secret: 'Pick sides in secret',
-  alone: 'Flip the coin',
-  heardBoth: '{a} or {b}? Got it.',
-  heardOne: '{a}. Or what?',
-  pass: 'Give the phone to {n}. Everyone else, no peeking!',
-  ready: '{n} is ready',
-  pick: 'Quick, which one are you hoping for?',
-  toss: 'You want different things. Up it goes!',
-  tossAlone: 'Up it goes! Which one are you hoping for?',
-  both: '{w}! You both picked it. You already knew.',
-  all: '{w}! You all picked it. You already knew.',
-  gut: '{w}, then. The coin only helped you notice.',
-  coin: '{side}! It\'s {w}. The coin has spoken.',
-  coinPlain: '{side}! The coin has spoken.',
-  coinAlone: '{side}! It\'s {w}. Happy, or a tiny bit sad?',
-  coinAlonePlain: '{side}! Happy, or a tiny bit sad?',
+  air: 'Up it goes!',
+  heads: 'Heads!',
+  tails: 'Tails!',
+  again: 'Flip again',
   ok: 'OK, Niki',
-  other: 'I hoped for {w}',
 };
 
 // Treats
@@ -284,17 +263,11 @@ const DRAW = {
 
 // Ask
 const ASK = {
-  ask: 'Ask me anything with a yes or a no.',
-  say: 'Ask out loud',
-  type: 'Or type it',
-  example: 'Should we go out tonight?',
-  roll: 'Roll the ball',
   rolling: 'Rolling, rolling...',
   stopped: 'The ball has stopped.',
-  heard: '{t}? Good question.',
-  again: 'Ask something else',
+  again: 'Ask again',
   ok: 'OK, Niki',
 };
 
-(window.WORDS ??= {}).en = { WATCH, HANG, PROMPTS, HINTS, CARD_RULES, MIX, ANSWERS, SWAP, TRICKS, NAMES, HOME, OR, PAIRS, FLIP, TREATS, TREAT, LISTEN, VOICE, MENU, PLACES, THINGS, PLAYERS, VISITOR, COMMON, FETCH, DRAW, ASK };
+(window.WORDS ??= {}).en = { WATCH, HANG, PROMPTS, HINTS, CARD_RULES, MIX, ANSWERS, SWAP, TRICKS, NAMES, HOME, OR, FLIP, TREATS, TREAT, LISTEN, VOICE, MENU, PLACES, THINGS, PLAYERS, VISITOR, COMMON, FETCH, DRAW, ASK };
 }

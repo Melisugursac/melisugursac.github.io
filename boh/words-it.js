@@ -107,43 +107,22 @@ const HOME = {
   menu: 'Menu',
   visitor: '+ Ospite',
   buttons: {
-    flip: ['Moneta', 'Questo o quello'],
+    flip: ['Moneta', 'Testa o croce'],
     fetch: ['Riporta', 'Portaci un’idea'],
     draw: ['Disegna', 'Cosa disegnare'],
     ask: ['Chiedi', 'Sì o no'],
   },
 };
 
-// Moneta. {n} è il nome di chi gioca, {w} è l'opzione che vince.
+// Moneta
 // Cosa sta tra due opzioni dette a voce, come in "sushi o pizza"
 const OR = ['o', 'oppure', 'contro', 'vs', 'vs.'];
-const PAIRS = [['Restare', 'Uscire'], ['Cucinare', 'Ordinare'], ['Film', 'Serie']];
 const FLIP = {
-  pair: '{a} o {b}',
-  ask: 'Questo o quello? Dimmi.',
-  say: 'Dillo a voce: "sushi o pizza"',
-  first: 'Questo',
-  second: 'Quello',
-  heads: 'Testa',
-  tails: 'Croce',
-  secret: 'Scegliete in segreto',
-  alone: 'Lancia la moneta',
-  heardBoth: '{a} o {b}? Capito.',
-  heardOne: '{a}. Oppure?',
-  pass: 'Date il telefono a {n}. Gli altri non guardino!',
-  ready: '{n} c’è',
-  pick: 'Veloce, cosa speri che esca?',
-  toss: 'Volete cose diverse. Si lancia!',
-  tossAlone: 'Si lancia! Cosa speri che esca?',
-  both: '{w}! Avete scelto la stessa cosa. Lo sapevate già.',
-  all: '{w}! Avete scelto tutti la stessa cosa. Lo sapevate già.',
-  gut: 'Allora {w}. La moneta ti ha solo aiutato a capirlo.',
-  coin: '{side}! Vince {w}. La moneta ha deciso.',
-  coinPlain: '{side}! La moneta ha deciso.',
-  coinAlone: '{side}! Vince {w}. Ti piace, o ci resti un po’ male?',
-  coinAlonePlain: '{side}! Ti piace, o ci resti un po’ male?',
+  air: 'Si lancia!',
+  heads: 'Testa!',
+  tails: 'Croce!',
+  again: 'Lancia ancora',
   ok: 'Va bene, Niki',
-  other: 'Speravo in {w}',
 };
 
 // Regali
@@ -284,17 +263,11 @@ const DRAW = {
 
 // Chiedi
 const ASK = {
-  ask: 'Chiedimi qualcosa da sì o no.',
-  say: 'Chiedilo a voce',
-  type: 'O scrivilo',
-  example: 'Usciamo stasera?',
-  roll: 'Fai rotolare la palla',
   rolling: 'Rotola, rotola...',
   stopped: 'La palla si è fermata.',
-  heard: '{t}? Bella domanda.',
-  again: 'Chiedi un’altra cosa',
+  again: 'Chiedi ancora',
   ok: 'Va bene, Niki',
 };
 
-(window.WORDS ??= {}).it = { WATCH, HANG, PROMPTS, HINTS, CARD_RULES, MIX, ANSWERS, SWAP, TRICKS, NAMES, HOME, OR, PAIRS, FLIP, TREATS, TREAT, LISTEN, VOICE, MENU, PLACES, THINGS, PLAYERS, VISITOR, COMMON, FETCH, DRAW, ASK };
+(window.WORDS ??= {}).it = { WATCH, HANG, PROMPTS, HINTS, CARD_RULES, MIX, ANSWERS, SWAP, TRICKS, NAMES, HOME, OR, FLIP, TREATS, TREAT, LISTEN, VOICE, MENU, PLACES, THINGS, PLAYERS, VISITOR, COMMON, FETCH, DRAW, ASK };
 }

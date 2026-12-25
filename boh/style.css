@@ -67,6 +67,13 @@ input::placeholder{color:#a898b4;opacity:1}
 #clock canvas{height:42px;margin:8px auto 12px}
 noscript{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
 
+/* The coin has the whole window; only the result and two buttons sit below it */
+.film #ui{padding-top:0;text-align:center}
+.film.air #ui{visibility:hidden}
+.side{margin:0;font-size:64px;line-height:1.1;font-weight:700;color:var(--yellow);text-shadow:4px 0 var(--ink),-4px 0 var(--ink),0 4px var(--ink),0 -4px var(--ink),4px 4px var(--ink),-4px 4px var(--ink),4px -4px var(--ink),-4px -4px var(--ink),0 9px var(--ink)}
+.film .two{margin-top:12px}.film .two button{min-height:64px}
+@media (prefers-reduced-motion:no-preference){.film:not(.air) #ui{animation:pop .25s steps(4)}@keyframes pop{from{transform:scale(.6);opacity:0}}}
+
 /* Phones with the browser's bars showing: smaller buttons, so more fits without scrolling */
 @media (max-height:740px){
   header{min-height:60px;padding-block:6px}
@@ -82,10 +89,11 @@ noscript{position:fixed;inset:0;display:grid;place-items:center;padding:24px;tex
 }
 /* A phone on its side: the scene on the left, the buttons on the right */
 @media (orientation:landscape) and (max-height:500px){
-  #app{max-width:none;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr)}
+  #app:not(.film){max-width:none;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr)}
   #top,#scene,#say{grid-column:1}
-  #ui,#ui.wait{grid-column:2;grid-row:1/-1;min-height:0;align-self:center;max-height:100%}
+  #app:not(.film) #ui{grid-column:2;grid-row:1/-1;min-height:0;align-self:center;max-height:100%}
   #scene{min-height:0!important}
+  .film .side{font-size:44px}.film .two button{min-height:48px}
   #say{margin-bottom:12px}
   #over #say{margin:0}
 }
