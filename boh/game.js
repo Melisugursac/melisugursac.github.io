@@ -69,11 +69,15 @@ const addOwn=t=>{t=clean(t).slice(0,60);if(t&&!G.own.includes(t)&&G.own.length<2
 
 // ---------- scene ----------
 // The picture fills the whole window. The open part, between the top bar and the buttons, runs from TOP to FLOOR,
-// and everyone stands inside the column that holds the buttons (from OX, CW wide).
+// and everyone stands inside a stage (from OX, CW wide): the column of the buttons, or the middle of a wide window.
 const cv=$('#c'),cx=cv.getContext('2d');let W=125,H=100,X=3,OX=0,CW=125,TOP=0,FLOOR=100;
-function fit(){const b=$('#scene').getBoundingClientRect(),dpr=window.devicePixelRatio||1;X=Math.round((b.width>=400&&b.height-$('#over').offsetHeight>=330?4:3)*dpr)/dpr;
+const wide=matchMedia('(min-width:760px) and (min-height:501px)');
+// On a wide window everyone grows with it. The size depends on the window only, so it stays the same on every screen
+const wideX=()=>Math.max(4,Math.min(10,Math.floor((innerHeight-255)/85),Math.floor(innerWidth/140)));
+function fit(){const big=wide.matches&&wideX();$('#scene').style.minHeight=(62*(big||3)+$('#over').offsetHeight+(turn()?24:0))+'px';
+  const b=$('#scene').getBoundingClientRect(),dpr=window.devicePixelRatio||1;X=Math.round((big||(b.width>=400&&b.height-$('#over').offsetHeight>=330?4:3))*dpr)/dpr;
   const w=Math.ceil(innerWidth/X),h=Math.ceil(innerHeight/X),now=[w,h,b.left,b.top,b.width,b.height].join();
-  if(W&&now===cv.dataset.fit)return;cv.dataset.fit=now;W=w;H=h;OX=b.left/X;CW=b.width/X;TOP=Math.round(b.top/X);FLOOR=Math.round(b.bottom/X);
+  if(W&&now===cv.dataset.fit)return;cv.dataset.fit=now;W=w;H=h;CW=Math.min(b.width/X,big?170:1e3);OX=(b.left+b.width/2)/X-CW/2;TOP=Math.round(b.top/X);FLOOR=Math.round(b.bottom/X);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}cv.style.width=W*X+'px';cv.style.height=H*X+'px';cx.imageSmoothingEnabled=false;people();paint()}
 const feetAt=()=>FLOOR-(FLOOR-TOP>110?15:10);
 const spots=()=>{const ps=players(),at=ps.length>2?{niki:.405,a:.13,b:.68,vis:.89,r:.68}:ps.length>1?{niki:.5,a:.17,[ps[1]]:.83,r:.83}:{niki:.64,a:.28,r:1};const o={};for(const k in at)o[k]=Math.round(OX+CW*at[k]);return o};
@@ -147,10 +151,10 @@ function paintScene(){
     const n=mv?tick%60:14;for(let i=0;i<n;i++)pt(ex-9+i%18,y+3+Math.floor(i/18)*4+Math.round(Math.sin(i*1.7)),1,1,'r');cx.drawImage(thing('pencil'),ex-14+n%18,y-22+Math.floor(n/18)*4,24,30)}
 }
 const turn=()=>S.v==='players'?S.who:null;
-function people(){if(S.v==='draw.niki'||S.v.startsWith('flip.')){$('#who').innerHTML='';return}const sp=spots(),a=turn(),b=$('#scene').getBoundingClientRect(),h=Math.min(50*X+24,b.height-4),wide=(players().length>2?26:32)*X,ov=$('#over');
-  ov.style.bottom=Math.max(0,Math.min(h+(FLOOR-TOP>110?5*X:0),b.height-ov.offsetHeight))+'px';
+function people(){if(S.v==='draw.niki'||S.v.startsWith('flip.')){$('#who').innerHTML='';return}const sp=spots(),a=turn(),b=$('#scene').getBoundingClientRect(),h=Math.min(wide.matches?(50+FLOOR-feetAt())*X:50*X+24,b.height-4),w=(players().length>2?26:32)*X,ov=$('#over');
+  ov.style.bottom=Math.max(0,Math.min(h+(FLOOR-TOP>110&&!wide.matches?5*X:0),b.height-ov.offsetHeight))+'px';
   $('#who').innerHTML=players().map(p=>{const act=p!=='vis'&&S.v==='players'?(p===S.who?'look':'who'):'trick',n=label(p);
-    return`<button id="w-${p}" style="left:${sp[p]*X-b.left}px;height:${h}px;width:${wide}px" class="${a===p?'on':''}" data-do="${act}" data-arg="${p}" aria-label="${esc(n+'. '+({who:T.PLAYERS.hintWho,look:T.PLAYERS.hintLook}[act]||T.HOME.tapPlayer))}"><span>${esc(n)}</span></button>`}).join('')+
+    return`<button id="w-${p}" style="left:${sp[p]*X-b.left}px;height:${h}px;width:${w}px" class="${a===p?'on':''}" data-do="${act}" data-arg="${p}" aria-label="${esc(n+'. '+({who:T.PLAYERS.hintWho,look:T.PLAYERS.hintLook}[act]||T.HOME.tapPlayer))}"><span>${esc(n)}</span></button>`}).join('')+
   `<button id="w-niki" style="left:${sp.niki*X-b.left}px;height:${h}px;width:${34*X}px" data-do="pet" aria-label="Niki. ${S.v==='draw.run'?T.DRAW.stuck:T.HOME.tapNiki}"><span>Niki</span></button>`}
 
 // ---------- the coin ----------
@@ -268,11 +272,10 @@ function draw(){
   const ui=$('#ui'),top=ui.scrollTop;ui.innerHTML=VIEWS[S.v]();ui.className=ui.innerHTML?'':'wait';ui.scrollTop=ui.dataset.v===S.v?top:0;ui.dataset.v=S.v;const home=S.v==='home';
   // On Home and when a treat arrives, Niki talks just above the avatars: "Did we do it?" and her answer share one spot
   const p=home&&G.pending,box=$('#say');box.style.minHeight='';ui.before(box);$('#over').innerHTML=p?`<p>${T.HOME.did} <b>${esc(p.text)}</b></p><div class="two">${b('did',T.HOME.yes,'yellow')}${b('skipped',T.HOME.no)}</div>`:'';
-  const film=S.v.startsWith('flip.');box.className=p||film?'sr':'';$('#app').className=film?'film'+(S.v==='flip.toss'?' air':''):'';
+  const film=S.v.startsWith('flip.');box.className=p||film?'sr':'';$('#app').className=film?'film'+(S.v==='flip.toss'?' air':''):home||S.first?'':'inner';
   if(!p&&(home||S.v==='treat')){$('#over').append(box);const t=$('#txt'),now=t.textContent;t.textContent=full;box.style.minHeight=box.offsetHeight+'px';t.textContent=now}
-  $('#scene').style.minHeight=(186+$('#over').offsetHeight+(turn()?24:0))+'px';
   const logo=`<h1><canvas id="logo" width="${LOGO[0].length}" height="${LOGO.length}" role="img" aria-label="Boh"></canvas></h1>`;
-  $('#top').innerHTML=S.first?logo:home?logo+(visitor()?b('bye',T.VISITOR.leave):b('visitor',T.HOME.visitor))+b('menu',T.HOME.menu):b('back','<span aria-hidden="true">&lt;</span> '+T.COMMON.back,'back')+(BACK[S.v]&&S.v!=='menu'?b('home',T.COMMON.home):'');
+  $('#top').innerHTML=S.first?logo:home?logo+(visitor()?b('bye',T.VISITOR.leave):b('visitor',T.HOME.visitor))+b('menu',T.HOME.menu):logo+b('back','<span aria-hidden="true">&lt;</span> '+T.COMMON.back,'back')+(BACK[S.v]&&S.v!=='menu'?b('home',T.COMMON.home):'');
   const lg=$('#logo');if(lg){const x=lg.getContext('2d');LOGO.forEach((row,j)=>[...row].forEach((c,i)=>{if(LOGO_COLORS[c]){x.fillStyle=LOGO_COLORS[c];x.fillRect(i,j,1,1)}}))}
   ui.querySelectorAll('[data-spr]').forEach(c=>c.getContext('2d').drawImage(thing(c.dataset.spr),0,0));
   ui.querySelectorAll('[data-who]').forEach(c=>c.getContext('2d').drawImage(person(c.dataset.who),0,0));
