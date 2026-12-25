@@ -354,8 +354,8 @@ const DO={
  did(){reward(G.pending.text,G.pending.mode)},
  skipped(){const id='p'+Date.now();G.picks[id]={what:G.pending.text,mode:G.pending.mode,did:false,at:Date.now()};G.pending=null;S={v:'home',msg:T.HOME.notDone};draw()},
  fetch(){fresh('fetch')},own(){go('fetch.own')},add(){const f=$('#f-own');addOwn(f.value);draw();$('#f-own').focus()},unown(i){G.own.splice(+i,1);saveCast();draw()},
- // Up to ten ideas a round, never the same one twice; those not shown lately come first
- dig(k){const pool=[...new Set(k==='own'?G.own:forUs(k==='watch'?T.WATCH:T.HANG).map(plain))],old=t=>k!=='own'&&G.recent.includes(t),tries=[...sample(pool.filter(t=>!old(t)),10),...sample(pool.filter(old),10)].slice(0,10);
+ // Up to ten ideas a round, never the same one twice; new ones come first, then those shown longest ago
+ dig(k){const pool=[...new Set(k==='own'?G.own:forUs(k==='watch'?T.WATCH:T.HANG).map(plain))],old=t=>k!=='own'&&G.recent.includes(t),tries=[...sample(pool.filter(t=>!old(t)),10),...pool.filter(old).sort((x,y)=>G.recent.lastIndexOf(x)-G.recent.lastIndexOf(y))].slice(0,10);
   snd.dig();go('fetch.dig',{kind:k,tries,n:0,until:Date.now()+(still.matches?200:900)})},
  nope(){snd.dig();go('fetch.dig',{n:S.n+1,until:Date.now()+(still.matches?200:900)})},
  draw(){fresh('draw')},chal(){go('draw.cards',{cards:deal()})},card(i){go('draw.time',{card:S.cards[i],from:'draw.cards'})},
