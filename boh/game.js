@@ -354,7 +354,8 @@ const DO={
  did(){reward(G.pending.text,G.pending.mode)},
  skipped(){const id='p'+Date.now();G.picks[id]={what:G.pending.text,mode:G.pending.mode,did:false,at:Date.now()};G.pending=null;S={v:'home',msg:T.HOME.notDone};draw()},
  fetch(){fresh('fetch')},own(){go('fetch.own')},add(){const f=$('#f-own');addOwn(f.value);draw();$('#f-own').focus()},unown(i){G.own.splice(+i,1);saveCast();draw()},
- dig(k){const pool=k==='own'?G.own:forUs(k==='watch'?T.WATCH:T.HANG).map(plain),f=pool.filter(t=>!G.recent.includes(t));const tries=sample(k!=='own'&&f.length>2?f:pool,3);if(k!=='own')seen(tries);
+ // Up to ten ideas a round, never the same one twice; those not shown lately come first
+ dig(k){const pool=[...new Set(k==='own'?G.own:forUs(k==='watch'?T.WATCH:T.HANG).map(plain))],old=t=>k!=='own'&&G.recent.includes(t),tries=[...sample(pool.filter(t=>!old(t)),10),...sample(pool.filter(old),10)].slice(0,10);
   snd.dig();go('fetch.dig',{kind:k,tries,n:0,until:Date.now()+(still.matches?200:900)})},
  nope(){snd.dig();go('fetch.dig',{n:S.n+1,until:Date.now()+(still.matches?200:900)})},
  draw(){fresh('draw')},chal(){go('draw.cards',{cards:deal()})},card(i){go('draw.time',{card:S.cards[i],from:'draw.cards'})},
@@ -379,7 +380,7 @@ function step(){tick++;const now=Date.now();
   if(shown<full.length){shown=Math.min(full.length,shown+4);$('#txt').textContent=full.slice(0,shown)}
   if(ping.until&&now>=ping.until){ping.until=0;if(S.v==='home'&&!G.pending)VIEWS.home()}
   if(S.v==='flip.toss'&&now>=S.land)go('flip.end',{got:played('flip')});
-  if(S.v==='fetch.dig'&&now>=S.until){ping.hop=now+700;go('fetch.one')}
+  if(S.v==='fetch.dig'&&now>=S.until){ping.hop=now+700;if(S.kind!=='own')seen([S.tries[S.n]]);go('fetch.one')}
   if(S.v==='ask.roll'&&now>=S.until){snd.win();ping.hop=now+700;go('ask.end',{got:played('ask')})}
   if(G.visitor&&!visitor()&&S.v==='home'){G.visitor=null;draw()}
   clock();if(!document.hidden)paint()}
