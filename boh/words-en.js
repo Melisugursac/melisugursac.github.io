@@ -110,7 +110,7 @@ const HOME = {
     flip: ['Flip', 'Heads or tails'],
     fetch: ['Fetch', 'Bring us an idea'],
     draw: ['Draw', 'What to draw'],
-    ask: ['Ask', 'Yes or no'],
+    ask: ['Ask', 'Any question'],
   },
 };
 
@@ -118,6 +118,13 @@ const HOME = {
 // What stands between two spoken options, as in "sushi or pizza"
 const OR = ['or', 'versus', 'vs', 'vs.'];
 const FLIP = {
+  ask: 'Heads or tails? Decide what each side means, then flip.',
+  vote: 'Vote in secret',
+  first: '{name}, vote in secret. Nobody peek!',
+  next: 'Vote saved. Pass it to {name}. Heads or tails?',
+  sides: ['Heads', 'Tails'],
+  secret: 'Your votes stay secret.',
+  go: 'Flip the coin',
   air: 'Up it goes!',
   heads: 'Heads!',
   tails: 'Tails!',
@@ -263,6 +270,8 @@ const DRAW = {
 
 // Ask
 const ASK = {
+  ask: 'Think of a question. Take your time, then roll the ball.',
+  go: 'Roll the ball',
   rolling: 'Rolling, rolling...',
   stopped: 'The ball has stopped.',
   again: 'Ask again',
