@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Boh</title>
+<meta name="description" content="Niki, a small 8-bit dog, helps one or two people decide when they're stuck. Flip a coin, fetch an idea, draw something, or ask the ball.">
+<meta property="og:title" content="Boh">
+<meta property="og:description" content="Niki, a small 8-bit dog, helps you decide when you're stuck.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8fd4f2">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="app">
+<header id="top"></header>
+<div id="scene"><div id="who"></div><div id="over"></div></div>
+<div id="say"><p id="txt" aria-hidden="true"></p><span id="live" class="sr" aria-live="polite"></span></div>
+<main id="ui"></main>
+</div>
+<noscript>Niki needs JavaScript to play. Turn it on in your browser's settings.</noscript>
+<script src="words-en.js"></script>
+<script src="words-it.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+<script src="web.js"></script>
+</body></html>

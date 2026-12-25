@@ -7,13 +7,16 @@
   const links = [...dock.querySelectorAll('a')];
   const pics = links.map((a) => a.querySelector('i'));
   const names = links.map((a) => a.querySelector('span'));
-  // on the landing page the links are its sections, except the CV, which is a file; on a case page they lead
+  // on the landing page the links are its sections, except the CV, which is a file, and Boh, which is its own page; on a case page they lead
   // back there and Work stays marked
   const parts = links.map((a) => (a.getAttribute('href')[0] === '#' ? document.querySelector(a.hash) : null));
   const fixed = parts.every((p) => !p) ? links.findIndex((a) => a.hasAttribute('aria-current')) : -1;
   const small = matchMedia('(max-width: 820px)');
   const N = links.length;
-  let cell = 0;
+  let cells = []; // each link's width, its picture's width and where it starts
+  let sizes = [];
+  let starts = [];
+  let full = 0;
   let left = 0;
   const now = { at: 0, size: 0, hand: 0 }; // where the growth sits (in pictures), how much, and whether the cursor holds it
   const to = { at: 0, size: 0, hand: 0 };
@@ -30,16 +33,16 @@
       return 1 + now.size * Math.exp(-far * far);
     });
     // grown pictures push their neighbours aside; the point under the cursor stays under the cursor
-    const w = scale.map((k) => (wide ? cell + 50 * (k - 1) : cell));
+    const w = scale.map((k, i) => (wide ? cells[i] + sizes[i] * (k - 1) : cells[i]));
     const total = w.reduce((a, b) => a + b, 0);
     const spot = Math.min(Math.max(now.at + 0.5, 0), N - 0.001);
     const n = Math.floor(spot);
     const before = w.slice(0, n).reduce((a, b) => a + b, 0) + w[n] * (spot - n);
-    const middle = (cell * N - total) / 2;
-    let x = middle + (spot * cell - before - middle) * now.hand;
+    const middle = (full - total) / 2;
+    let x = middle + (starts[n] + cells[n] * (spot - n) - before - middle) * now.hand;
     const start = x;
     scale.forEach((k, i) => {
-      const shift = wide ? x + w[i] / 2 - (i + 0.5) * cell : 0;
+      const shift = wide ? x + w[i] / 2 - starts[i] - cells[i] / 2 : 0;
       x += w[i];
       pics[i].style.transform = `translate3d(${shift.toFixed(2)}px,0,0) scale(${k.toFixed(4)})`;
       names[i].style.transform = wide ? `translate3d(${shift.toFixed(2)}px,${(50 * (k - 1) - 4).toFixed(2)}px,0)` : '';
@@ -47,7 +50,7 @@
     });
     if (wide) {
       bar.style.left = `${(start - 11).toFixed(2)}px`;
-      bar.style.right = `${(cell * N - start - total - 11).toFixed(2)}px`;
+      bar.style.right = `${(full - start - total - 11).toFixed(2)}px`;
     } else {
       bar.style.left = '';
       bar.style.right = '';
@@ -102,15 +105,20 @@
   }, { passive: true });
 
   const measure = () => {
-    cell = links[0].offsetWidth;
-    left = (document.documentElement.clientWidth - cell * N) / 2;
+    cells = links.map((a) => a.offsetWidth);
+    sizes = pics.map((p) => p.offsetWidth);
+    full = cells.reduce((a, b) => a + b, 0);
+    starts = cells.map((_, i) => cells.slice(0, i).reduce((a, b) => a + b, 0));
+    left = (document.documentElement.clientWidth - full) / 2;
     read();
     paint();
   };
   const hold = (e) => {
     if (e.pointerType === 'touch' || small.matches) return;
     over = true;
-    to.at = Math.min(Math.max((e.clientX - left) / cell, 0), N) - 0.5;
+    const x = Math.min(Math.max(e.clientX - left, 0), full);
+    const i = starts.findLastIndex((s) => s <= x);
+    to.at = i + (x - starts[i]) / cells[i] - 0.5;
     to.size = 1.1;
     to.hand = 1;
     wake();
