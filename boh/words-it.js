@@ -110,7 +110,7 @@ const HOME = {
     flip: ['Moneta', 'Testa o croce'],
     fetch: ['Riporta', 'Portaci un’idea'],
     draw: ['Disegna', 'Cosa disegnare'],
-    ask: ['Chiedi', 'Sì o no'],
+    ask: ['Chiedi', 'Qualsiasi domanda'],
   },
 };
 
@@ -118,6 +118,13 @@ const HOME = {
 // Cosa sta tra due opzioni dette a voce, come in "sushi o pizza"
 const OR = ['o', 'oppure', 'contro', 'vs', 'vs.'];
 const FLIP = {
+  ask: 'Testa o croce? Prima si decide cosa vale ogni faccia, poi si lancia.',
+  vote: 'Vota in segreto',
+  first: '{name}, vota in segreto. Non sbirciate!',
+  next: 'Voto preso. Ora tocca a {name}. Testa o croce?',
+  sides: ['Testa', 'Croce'],
+  secret: 'I vostri voti restano segreti.',
+  go: 'Lancia la moneta',
   air: 'Si lancia!',
   heads: 'Testa!',
   tails: 'Croce!',
@@ -263,6 +270,8 @@ const DRAW = {
 
 // Chiedi
 const ASK = {
+  ask: 'Pensa a una domanda, con calma. Poi fai rotolare la palla.',
+  go: 'Fai rotolare la palla',
   rolling: 'Rotola, rotola...',
   stopped: 'La palla si è fermata.',
   again: 'Chiedi ancora',

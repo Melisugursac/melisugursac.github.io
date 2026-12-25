@@ -69,11 +69,15 @@ const addOwn=t=>{t=clean(t).slice(0,60);if(t&&!G.own.includes(t)&&G.own.length<2
 
 // ---------- scene ----------
 // The picture fills the whole window. The open part, between the top bar and the buttons, runs from TOP to FLOOR,
-// and everyone stands inside the column that holds the buttons (from OX, CW wide).
+// and everyone stands inside a stage (from OX, CW wide): the column of the buttons, or the middle of a wide window.
 const cv=$('#c'),cx=cv.getContext('2d');let W=125,H=100,X=3,OX=0,CW=125,TOP=0,FLOOR=100;
-function fit(){const b=$('#scene').getBoundingClientRect(),dpr=window.devicePixelRatio||1;X=Math.round((b.width>=400&&b.height-$('#over').offsetHeight>=330?4:3)*dpr)/dpr;
+const wide=matchMedia('(min-width:760px) and (min-height:501px)');
+// On a wide window everyone grows with it. The size depends on the window only, so it stays the same on every screen
+const wideX=()=>Math.max(4,Math.min(10,Math.floor((innerHeight-255)/85),Math.floor(innerWidth/140)));
+function fit(){const big=wide.matches&&wideX();$('#scene').style.minHeight=(62*(big||3)+$('#over').offsetHeight+(turn()?24:0))+'px';
+  const b=$('#scene').getBoundingClientRect(),dpr=window.devicePixelRatio||1;X=Math.round((big||(b.width>=400&&b.height-$('#over').offsetHeight>=330?4:3))*dpr)/dpr;
   const w=Math.ceil(innerWidth/X),h=Math.ceil(innerHeight/X),now=[w,h,b.left,b.top,b.width,b.height].join();
-  if(W&&now===cv.dataset.fit)return;cv.dataset.fit=now;W=w;H=h;OX=b.left/X;CW=b.width/X;TOP=Math.round(b.top/X);FLOOR=Math.round(b.bottom/X);
+  if(W&&now===cv.dataset.fit)return;cv.dataset.fit=now;W=w;H=h;CW=Math.min(b.width/X,big?170:1e3);OX=(b.left+b.width/2)/X-CW/2;TOP=Math.round(b.top/X);FLOOR=Math.round(b.bottom/X);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}cv.style.width=W*X+'px';cv.style.height=H*X+'px';cx.imageSmoothingEnabled=false;people();paint()}
 const feetAt=()=>FLOOR-(FLOOR-TOP>110?15:10);
 const spots=()=>{const ps=players(),at=ps.length>2?{niki:.405,a:.13,b:.68,vis:.89,r:.68}:ps.length>1?{niki:.5,a:.17,[ps[1]]:.83,r:.83}:{niki:.64,a:.28,r:1};const o={};for(const k in at)o[k]=Math.round(OX+CW*at[k]);return o};
@@ -141,15 +145,16 @@ function paintScene(){
   if(who)trickFront(act,sp[who],sp.niki,feet,tt);
   if(digging&&mv)for(let i=0;i<9;i++)pt(sp.niki-22+(i*19+tick*7)%44,feet-((tick*3+i*11)%26),2,2,i%2?'d':'O');
   if(S.v==='fetch.one')put(thing('bone'),sp.niki,feet+9);
+  if((S.v==='flip'||S.v==='vote'))put(thing('coin'),sp.niki,feet+8);
   if(S.v.startsWith('ask')){const roll=S.v==='ask.roll'&&mv?Math.round(Math.sin(tick*.9)*13):0;put(thing('eight'),sp.niki+roll,feet+10)}
   if(S.v==='draw.run'){const ex=sp.niki,y=feet-13;pt(ex-12,y-1,24,18,'k');pt(ex-11,y,22,14,'w');pt(ex-13,y+14,26,3,'l');
     const n=mv?tick%60:14;for(let i=0;i<n;i++)pt(ex-9+i%18,y+3+Math.floor(i/18)*4+Math.round(Math.sin(i*1.7)),1,1,'r');cx.drawImage(thing('pencil'),ex-14+n%18,y-22+Math.floor(n/18)*4,24,30)}
 }
-const turn=()=>S.v==='players'?S.who:null;
-function people(){if(S.v==='draw.niki'||S.v.startsWith('flip.')){$('#who').innerHTML='';return}const sp=spots(),a=turn(),b=$('#scene').getBoundingClientRect(),h=Math.min(50*X+24,b.height-4),wide=(players().length>2?26:32)*X,ov=$('#over');
-  ov.style.bottom=Math.max(0,Math.min(h+(FLOOR-TOP>110?5*X:0),b.height-ov.offsetHeight))+'px';
+const turn=()=>S.v==='players'?S.who:S.v==='vote'?players()[S.i]:null;
+function people(){if(S.v==='draw.niki'||S.v.startsWith('flip.')){$('#who').innerHTML='';return}const sp=spots(),a=turn(),b=$('#scene').getBoundingClientRect(),h=Math.min(wide.matches?(50+FLOOR-feetAt())*X:50*X+24,b.height-4),w=(players().length>2?26:32)*X,ov=$('#over');
+  ov.style.bottom=Math.max(0,Math.min(h+(FLOOR-TOP>110&&!wide.matches?5*X:0),b.height-ov.offsetHeight))+'px';
   $('#who').innerHTML=players().map(p=>{const act=p!=='vis'&&S.v==='players'?(p===S.who?'look':'who'):'trick',n=label(p);
-    return`<button id="w-${p}" style="left:${sp[p]*X-b.left}px;height:${h}px;width:${wide}px" class="${a===p?'on':''}" data-do="${act}" data-arg="${p}" aria-label="${esc(n+'. '+({who:T.PLAYERS.hintWho,look:T.PLAYERS.hintLook}[act]||T.HOME.tapPlayer))}"><span>${esc(n)}</span></button>`}).join('')+
+    return`<button id="w-${p}" style="left:${sp[p]*X-b.left}px;height:${h}px;width:${w}px" class="${a===p?'on':''}" data-do="${act}" data-arg="${p}" aria-label="${esc(n+'. '+({who:T.PLAYERS.hintWho,look:T.PLAYERS.hintLook}[act]||T.HOME.tapPlayer))}"><span>${esc(n)}</span></button>`}).join('')+
   `<button id="w-niki" style="left:${sp.niki*X-b.left}px;height:${h}px;width:${34*X}px" data-do="pet" aria-label="Niki. ${S.v==='draw.run'?T.DRAW.stuck:T.HOME.tapNiki}"><span>Niki</span></button>`}
 
 // ---------- the coin ----------
@@ -203,13 +208,13 @@ function paintFilm(){
   coinAt(x+shake,y,r,turned)}
 function roll(){cancelAnimationFrame(film);const next=()=>{if(S.v!=='flip.toss'&&!(S.v==='flip.end'&&Date.now()<S.land+700))return;paintFilm();film=requestAnimationFrame(next)};next()}
 // Both sides are equally likely. "turns" and "fall" are chosen so the coin ends on the side that won.
-function toss(again){const win=rnd(2),fall=rnd(2)?1:-1,turns=14+((win+(fall>0?1:0))%2),start=Date.now();
+function toss(again,voted){const win=rnd(2),fall=rnd(2)?1:-1,turns=14+((win+(fall>0?1:0))%2),start=Date.now();
   const sp=spots();homeView=again?null:{top:TOP,floor:FLOOR,x:sp.niki,y:feetAt()-10};beat=0;if(!again)snd.whoosh();
-  go('flip.toss',{win,fall,turns,start,again:!!again,land:start+(still.matches?500:FILM.end)});if(homeView)[homeView.TOP,homeView.FLOOR]=[TOP,FLOOR];roll()}
+  go('flip.toss',{win,fall,turns,start,again:!!again,voted:!!voted,land:start+(still.matches?500:FILM.end)});if(homeView)[homeView.TOP,homeView.FLOOR]=[TOP,FLOOR];roll()}
 
 // ---------- screens ----------
 // Where Back goes from each screen. Anything not listed goes home.
-const BACK={'fetch.own':'fetch','fetch.dig':()=>S.kind==='own'?'fetch.own':'fetch','fetch.one':()=>S.kind==='own'?'fetch.own':'fetch','draw.cards':'draw','draw.mix':'draw','draw.time':()=>S.from||'draw','draw.run':'draw.time','draw.show':'draw.run','draw.niki':'draw.show',players:'menu',things:'menu',scenes:'menu'};
+const BACK={vote:'flip','flip.toss':'flip','flip.end':'flip','ask.roll':'ask','ask.end':'ask','fetch.own':'fetch','fetch.dig':()=>S.kind==='own'?'fetch.own':'fetch','fetch.one':()=>S.kind==='own'?'fetch.own':'fetch','draw.cards':'draw','draw.mix':'draw','draw.time':()=>S.from||'draw','draw.run':'draw.time','draw.show':'draw.run','draw.niki':'draw.show',players:'menu',things:'menu',scenes:'menu'};
 const b=(act,text,cls='',arg='')=>`<button id="b-${act}${arg}" class="${cls}" data-do="${act}" data-arg="${esc(arg)}">${text}</button>`;
 const ic=(id,k=2)=>`<canvas data-spr="${id}" width="24" height="30" style="width:${24*k}px;height:${30*k}px"></canvas>`;
 const mic=t=>`<button id="b-mic" class="mic" data-do="mic" data-label="${t}"><svg width="18" height="24" viewBox="0 0 9 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 0h3v6H3zM1 4h1v3H1zM7 4h1v3H7zM2 7h5v1H2zM4 8h1v2H4zM2 10h5v1H2z"/></svg><span>${t}</span></button>`;
@@ -238,9 +243,12 @@ const VIEWS={
  things(){const n=Object.keys(G.treats).length,ps=Object.values(G.picks),f=ps.filter(p=>p.did).length;say(n?T.THINGS.some:T.THINGS.none);
   return(n?`<div class="three">${TREATS.filter(t=>G.treats[t[0]]).map(([id])=>`<button id="b-t-${id}" class="pick ${has(id)?'sel':''}" data-do="wear" data-arg="${id}" aria-pressed="${!!has(id)}">${ic(id)}<small>${T.TREATS[id]}</small></button>`).join('')}</div>`:'')+
   `<p class="note">${[fill(T.THINGS.count,{n,all:TREATS.length}),ps.length?fill(T.THINGS.followed,{n:f,all:ps.length}):'',T.THINGS.room].filter(Boolean).join(' ')}</p>`},
+ flip(){const W=T.FLIP;say(W.ask);return b('toss',W.go,'tall red')+(players().length>1?b('vote',W.vote):'')},
+ // Everyone votes on the same two buttons; a vote is never kept or shown
+ vote(){const W=T.FLIP;say(fill(S.i?W.next:W.first,{name:label(players()[S.i])}));return`<div class="two">${b('voted',W.sides[0],'tall',0)}${b('voted',W.sides[1],'tall',1)}</div>`},
  // While the coin turns, the result's place is kept free but hidden, so nothing moves when it lands
  'flip.toss'(){say(T.FLIP.air);return result()},
- 'flip.end'(){say([T.FLIP.heads,T.FLIP.tails][S.win]);return result()},
+ 'flip.end'(){say([T.FLIP.heads,T.FLIP.tails][S.win]+(S.voted?' '+T.FLIP.secret:''));return result()},
  fetch(){const W=T.FETCH;say(W.ask);return b('dig',W.watch,'tall blue','watch')+b('dig',W.hang,'tall red','hang')+b('own',W.own+(G.own.length?` (${G.own.length})`:''))},
  'fetch.own'(){const W=T.FETCH;say(G.own.length>1?W.ownMany:W.ownFew);return mic(W.say)+`<div class="row name"><label>${W.label}<input id="f-own" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="${W.type}"></label><button id="b-add" data-do="add">${W.add}</button></div>
   ${G.own.length?`<div class="chips">${G.own.map((t,i)=>`<button id="b-own${i}" data-do="unown" data-arg="${i}" aria-label="${esc(fill(W.remove,{t}))}">${esc(t)} ×</button>`).join('')}</div>`:''}${b('dig',W.go,'tall yellow','own')}`},
@@ -254,6 +262,7 @@ const VIEWS={
  'draw.run'(){const W=T.DRAW;say(S.line||fill(W.go,{t:S.card.text}));return`<div class="note"><div id="clock" role="timer"><canvas></canvas></div>${esc(S.card.text)}.${S.card.rule?' '+esc(fill(W.rule,{r:S.card.rule})):''}</div><div class="two">${b('hint',W.stuck,'blue')}${b('show',alone()?W.doneAlone:W.done,'yellow')}</div>`},
  'draw.show'(){const W=T.DRAW;say(alone()?W.showAlone:W.show);return b('reveal',alone()?W.yoursAlone:W.yours,'tall yellow')},
  'draw.niki'(){const W=T.DRAW;say(fill(W.niki,{t:S.card.text}));return b('drew',W.did,'tall yellow')+b('draw',W.again)},
+ ask(){const W=T.ASK;say(W.ask);return b('roll',W.go,'tall purple')},
  'ask.roll'(){say(T.ASK.rolling);return''},
  'ask.end'(){const W=T.ASK;say(W.stopped);return`<p class="idea">${esc(S.ans)}</p>`+b('ask',W.again,'purple tall')+b('home',W.ok)},
  treat(){const t=T.TREATS[S.got];say(t?fill(T.TREAT.got,{t}):T.TREAT.none);return(t?`<div class="gift">${ic(S.got,4)}</div>`:'')+b('home',T.TREAT.ok,'tall yellow')}
@@ -263,11 +272,10 @@ function draw(){
   const ui=$('#ui'),top=ui.scrollTop;ui.innerHTML=VIEWS[S.v]();ui.className=ui.innerHTML?'':'wait';ui.scrollTop=ui.dataset.v===S.v?top:0;ui.dataset.v=S.v;const home=S.v==='home';
   // On Home and when a treat arrives, Niki talks just above the avatars: "Did we do it?" and her answer share one spot
   const p=home&&G.pending,box=$('#say');box.style.minHeight='';ui.before(box);$('#over').innerHTML=p?`<p>${T.HOME.did} <b>${esc(p.text)}</b></p><div class="two">${b('did',T.HOME.yes,'yellow')}${b('skipped',T.HOME.no)}</div>`:'';
-  const film=S.v.startsWith('flip.');box.className=p||film?'sr':'';$('#app').className=film?'film'+(S.v==='flip.toss'?' air':''):'';
+  const film=S.v.startsWith('flip.');box.className=p||film?'sr':'';$('#app').className=film?'film'+(S.v==='flip.toss'?' air':''):home||S.first?'':'inner';
   if(!p&&(home||S.v==='treat')){$('#over').append(box);const t=$('#txt'),now=t.textContent;t.textContent=full;box.style.minHeight=box.offsetHeight+'px';t.textContent=now}
-  $('#scene').style.minHeight=(186+$('#over').offsetHeight+(turn()?24:0))+'px';
   const logo=`<h1><canvas id="logo" width="${LOGO[0].length}" height="${LOGO.length}" role="img" aria-label="Boh"></canvas></h1>`;
-  $('#top').innerHTML=S.first?logo:home?logo+(visitor()?b('bye',T.VISITOR.leave):b('visitor',T.HOME.visitor))+b('menu',T.HOME.menu):b('back','<span aria-hidden="true">&lt;</span> '+T.COMMON.back,'back')+(BACK[S.v]&&S.v!=='menu'?b('home',T.COMMON.home):'');
+  $('#top').innerHTML=S.first?logo:home?logo+(visitor()?b('bye',T.VISITOR.leave):b('visitor',T.HOME.visitor))+b('menu',T.HOME.menu):logo+b('back','<span aria-hidden="true">&lt;</span> '+T.COMMON.back,'back')+(BACK[S.v]&&S.v!=='menu'?b('home',T.COMMON.home):'');
   const lg=$('#logo');if(lg){const x=lg.getContext('2d');LOGO.forEach((row,j)=>[...row].forEach((c,i)=>{if(LOGO_COLORS[c]){x.fillStyle=LOGO_COLORS[c];x.fillRect(i,j,1,1)}}))}
   ui.querySelectorAll('[data-spr]').forEach(c=>c.getContext('2d').drawImage(thing(c.dataset.spr),0,0));
   ui.querySelectorAll('[data-who]').forEach(c=>c.getContext('2d').drawImage(person(c.dataset.who),0,0));
@@ -322,7 +330,11 @@ const DO={
  sound(){G.sound=!G.sound;draw();snd.tap()},
  wear(id){const t=TREATS.find(t=>t[0]===id),on=!has(id);if(on&&t[2]!=='room')putAway(t[2]);G.treats[id]={...G.treats[id],on};draw();$('#b-t-'+id)?.focus()},
  mic(){hear(HEARD[S.v])},
- flip(){S={v:'home'};toss()},again(){toss(1)},
+ // Flip and Ask wait on their own page until someone starts them
+ flip(){fresh('flip')},toss(){toss()},again(){S.voted?fresh('flip'):toss(1)},
+ vote(){go('vote',{i:0,at:0})},
+ // The next page looks the same, so a double tap must not vote for the next player
+ voted(){if(Date.now()-S.at<700)return;S.i+1<players().length?go('vote',{i:S.i+1,at:Date.now()}):toss(0,1)},
  keep(){G.pending={text:S.tries[S.n],mode:'fetch'};S={v:'home',msg:''};draw()},
  did(){reward(G.pending.text,G.pending.mode)},
  skipped(){const id='p'+Date.now();G.picks[id]={what:G.pending.text,mode:G.pending.mode,did:false,at:Date.now()};G.pending=null;S={v:'home',msg:T.HOME.notDone};draw()},
@@ -336,8 +348,8 @@ const DO={
  mins(m){const now=Date.now();snd.win();go('draw.run',{mins:+m,start:now,end:now+m*60000,line:'',swap:S.card.rule&&S.card.rule===plain(T.SWAP)?now+120000:0})},
  hint(){S.line=sample(T.HINTS.filter(h=>h!==S.line),1)[0];say(S.line);store()},
  show(){go('draw.show')},reveal(){snd.coin();go('draw.niki')},drew(){reward(S.card.text,'draw')},
- // The question stays in the players' heads: one tap and the ball rolls
- ask(){S={v:'home'};const a=plain(sample(forUs(T.ANSWERS),1)[0]).replace(/\{([ab])\}/,(m,k)=>label(players()[k==='a'?0:1]));snd.dig();go('ask.roll',{ans:a,until:Date.now()+(still.matches?200:1500)})}
+ ask(){fresh('ask')},
+ roll(){const a=plain(sample(forUs(T.ANSWERS),1)[0]).replace(/\{([ab])\}/,(m,k)=>label(players()[k==='a'?0:1]));snd.dig();go('ask.roll',{ans:a,until:Date.now()+(still.matches?200:1500)})}
 };
 // A tap while the coin turns goes straight to the landing
 const hurry=()=>{const by=FILM.edge-(Date.now()-S.start);if(by>0){S.start-=by;S.land-=by}};
