@@ -210,7 +210,7 @@ function roll(){cancelAnimationFrame(film);const next=()=>{if(S.v!=='flip.toss'&
 // Both sides are equally likely. "turns" and "fall" are chosen so the coin ends on the side that won.
 function toss(again,voted){const win=rnd(2),fall=rnd(2)?1:-1,turns=14+((win+(fall>0?1:0))%2),start=Date.now();
   const sp=spots();homeView=again?null:{top:TOP,floor:FLOOR,x:sp.niki,y:feetAt()-10};beat=0;if(!again)snd.whoosh();
-  go('flip.toss',{win,fall,turns,start,again:!!again,voted:!!voted,land:start+(still.matches?500:FILM.end)});if(homeView)[homeView.TOP,homeView.FLOOR]=[TOP,FLOOR];roll()}
+  go('flip.toss',{win,fall,turns,start,got:null,again:!!again,voted:!!voted,land:start+(still.matches?500:FILM.end)});if(homeView)[homeView.TOP,homeView.FLOOR]=[TOP,FLOOR];roll()}
 
 // ---------- screens ----------
 // Where Back goes from each screen. Anything not listed goes home.
@@ -218,12 +218,15 @@ const BACK={vote:'flip','flip.toss':'flip','flip.end':'flip','ask.roll':'ask','a
 const b=(act,text,cls='',arg='')=>`<button id="b-${act}${arg}" class="${cls}" data-do="${act}" data-arg="${esc(arg)}">${text}</button>`;
 const ic=(id,k=2)=>`<canvas data-spr="${id}" width="24" height="30" style="width:${24*k}px;height:${30*k}px"></canvas>`;
 const mic=t=>`<button id="b-mic" class="mic" data-do="mic" data-label="${t}"><svg width="18" height="24" viewBox="0 0 9 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 0h3v6H3zM1 4h1v3H1zM7 4h1v3H7zM2 7h5v1H2zM4 8h1v2H4zM2 10h5v1H2z"/></svg><span>${t}</span></button>`;
+const LOCK='<svg class="lock" width="20" height="24" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1426" d="M2 0h6v5h2v7H0V5h2z"/><path fill="#f8cc4c" d="M3 1h4v1H3zM3 2h1v4H3zM6 2h1v4H6zM1 6h8v5H1z"/><path fill="#1b1426" d="M4 7h2v3H4z"/></svg>';
 const cols=['blue','yellow','red'];
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const mixText=()=>[T.MIX.who[S.mix[0]][0],T.MIX.what[S.mix[1]][0],T.MIX.where[S.mix[2]]];
 const pic=k=>`<canvas data-who="${k}" width="30" height="50" style="width:60px;height:100px"></canvas>`;
 const either=(act,list,on)=>`<div class="two">${list.map(([k,t])=>`<button id="b-${k}" class="${k===on?'blue':''}" data-do="${act||k}" data-arg="${k}" aria-pressed="${k===on}">${t}</button>`).join('')}</div>`;
-const result=()=>`<p class="side" aria-hidden="true">${[T.FLIP.heads,T.FLIP.tails][S.win]}</p><div class="two">${b('home',T.FLIP.ok)}${b('again',T.FLIP.again,'yellow')}</div>`;
+// While the coin is in the air the note already takes its place, unseen, so the coin doesn't move when it lands
+const news=id=>id?`<p class="note news">${ic(id,1)}<span>${fill(T.TREAT.fresh,{t:T.TREATS[id]})}</span></p>`:'';
+const result=()=>`<p class="side" aria-hidden="true">${[T.FLIP.heads,T.FLIP.tails][S.win]}</p>${news(S.v==='flip.toss'?due('flip',G.counts.flip+1):S.got)}<div class="two">${b('home',T.FLIP.ok)}${b('again',T.FLIP.again,'yellow')}</div>`;
 // Each screen: what Niki says, and the buttons below her
 const VIEWS={
  home(){const p=G.pending,known=seats().filter(k=>k!=='vis'&&G.cast[k].name).map(label);
@@ -240,9 +243,10 @@ const VIEWS={
   <div class="three">${AVATARS.map(k=>`<button id="b-av-${k}" class="pick ${k===c.av?'sel':''}" data-do="av" data-arg="${k}" aria-pressed="${k===c.av}" aria-label="${W.looks[k]}">${pic(k)}</button>`).join('')}</div>
   ${next?b('next',W.next,'yellow tall done'):b('ready2',solo?W.doneSolo:W.doneDuo,'yellow tall done')}`},
  scenes(){say(T.PLACES.ask);return`<div class="two">${SCENES.map(k=>`<button id="b-sc-${k}" class="pick ${k===G.scene?'sel':''}" data-do="scene" data-arg="${k}" aria-pressed="${k===G.scene}"><canvas data-bg="${k}" width="66" height="50" style="width:132px;height:100px"></canvas>${T.PLACES[k]}</button>`).join('')}</div>`},
- things(){const n=Object.keys(G.treats).length,ps=Object.values(G.picks),f=ps.filter(p=>p.did).length;say(n?T.THINGS.some:T.THINGS.none);
-  return(n?`<div class="three">${TREATS.filter(t=>G.treats[t[0]]).map(([id])=>`<button id="b-t-${id}" class="pick ${has(id)?'sel':''}" data-do="wear" data-arg="${id}" aria-pressed="${!!has(id)}">${ic(id)}<small>${T.TREATS[id]}</small></button>`).join('')}</div>`:'')+
-  `<p class="note">${[fill(T.THINGS.count,{n,all:TREATS.length}),ps.length?fill(T.THINGS.followed,{n:f,all:ps.length}):'',T.THINGS.room].filter(Boolean).join(' ')}</p>`},
+ things(){const W=T.THINGS,mine=TREATS.map(t=>t[0]).filter(id=>G.treats[id]),n=mine.length,left=LOCKED.filter(id=>!G.treats[id]),ps=Object.values(G.picks),f=ps.filter(p=>p.did).length;
+  say(n?W.some:W.none);
+  return`<div class="treats">${mine.map(id=>`<button id="b-t-${id}" class="pick ${has(id)?'sel':''}" data-do="wear" data-arg="${id}" aria-pressed="${!!has(id)}">${ic(id)}<b>${T.TREATS[id]}</b><small>${has(id)?W.on:W.off}</small></button>`).join('')}${left.map(id=>{const[game,of]=UNLOCK[id];return`<div class="pick locked">${ic(id)}${LOCK}<b><span class="sr">${W.locked}: </span>${T.TREATS[id]}</b><small>${how(id)}</small>${of>1?`<small class="far">${fill(W.far,{n:Math.min(G.counts[game],of),all:of})}</small>`:''}</div>`}).join('')}</div>`+
+  `<p class="note">${[fill(W.count,{n,all:TREATS.length}),ps.length?fill(W.followed,{n:f,all:ps.length}):'',W.room].filter(Boolean).join(' ')}</p>`},
  flip(){const W=T.FLIP;say(W.ask);return b('toss',W.go,'tall red')+(players().length>1?b('vote',W.vote):'')},
  // Everyone votes on the same two buttons; a vote is never kept or shown
  vote(){const W=T.FLIP;say(fill(S.i?W.next:W.first,{name:label(players()[S.i])}));return`<div class="two">${b('voted',W.sides[0],'tall',0)}${b('voted',W.sides[1],'tall',1)}</div>`},
@@ -264,8 +268,10 @@ const VIEWS={
  'draw.niki'(){const W=T.DRAW;say(fill(W.niki,{t:S.card.text}));return b('drew',W.did,'tall yellow')+b('draw',W.again)},
  ask(){const W=T.ASK;say(W.ask);return b('roll',W.go,'tall purple')},
  'ask.roll'(){say(T.ASK.rolling);return''},
- 'ask.end'(){const W=T.ASK;say(W.stopped);return`<p class="idea">${esc(S.ans)}</p>`+b('ask',W.again,'purple tall')+b('home',W.ok)},
- treat(){const t=T.TREATS[S.got];say(t?fill(T.TREAT.got,{t}):T.TREAT.none);return(t?`<div class="gift">${ic(S.got,4)}</div>`:'')+b('home',T.TREAT.ok,'tall yellow')}
+ 'ask.end'(){const W=T.ASK;say(W.stopped);return`<p class="idea">${esc(S.ans)}</p>`+news(S.got)+b('ask',W.again,'purple tall')+b('home',W.ok)},
+ treat(){const id=S.got,W=T.TREAT,next=LOCKED.find(id=>UNLOCK[id][0]===S.mode&&!G.treats[id]),n=next&&UNLOCK[next][1]-G.counts[S.mode];
+  say(id?fill(W.got,{t:T.TREATS[id]}):next?fill(n>1?W.more:W.one,{n,t:T.TREATS[next]}):LOCKED.some(id=>!G.treats[id])?W.others:W.none);
+  return(id?`<div class="gift">${ic(id,4)}</div>`:'')+b('home',T.TREAT.ok,'tall yellow')}
 };
 function go(v,more={}){if(v!==S.v)ping.until=0;if(ear&&v!==S.v)ear.stop();S={...S,...more,v};draw()}
 function draw(){
@@ -291,10 +297,19 @@ function clock(){const c=$('#clock');if(!c)return;const now=Date.now(),show=t=>{
 const seen=l=>{G.recent=[...G.recent,...l].slice(-60)};
 const deal=()=>{const rules=sample(forUs(T.CARD_RULES),3).map(plain),all=forUs(T.PROMPTS,p=>p.text).map(p=>({...p,text:plain(p.text)})),c=[0,1,2].map(l=>{const p=all.filter(p=>p.level===l),f=p.filter(p=>!G.recent.includes(p.text));return{...sample(f.length?f:p,1)[0],rule:rules[l]}});seen(c.map(p=>p.text));return c};
 const spinTo=(i,not)=>{const n=[T.MIX.who,T.MIX.what,T.MIX.where][i].length;let k=rnd(n);if(k===not)k=(k+1)%n;return k};
+// Each treat belongs to one game and arrives when that game has been played this many times
+const UNLOCK={bandana:['flip',1],bow:['flip',5],crown:['flip',15],plant:['ask',1],fishbowl:['ask',5],cactus:['ask',15],ball:['fetch',1],rug:['fetch',2],garland:['fetch',4],radio:['fetch',6],beret:['draw',1],painting:['draw',2],duck:['draw',4],lamp:['draw',6]};
+const LOCKED=Object.keys(UNLOCK);
+const due=(game,n)=>LOCKED.find(id=>UNLOCK[id][0]===game&&UNLOCK[id][1]<=n&&!G.treats[id]);
+const how=id=>{const[game,n]=UNLOCK[id];return fill(T.THINGS.how[game][n>1?1:0],{n})};
+// One more round of a game: says which treat it brought, if any
+function played(game){const n=++G.counts[game],id=due(game,n);if(!id)return null;const slot=TREATS.find(t=>t[0]===id)[1];if(slot!=='room')putAway(slot);G.treats[id]={on:true,at:Date.now()};return id}
+// Saves from before the counts existed: past ideas and drawings count, and what they earned waits in the treats list
+function catchUp(){if(G.counts)return;G.counts={flip:0,ask:0,fetch:0,draw:0};Object.values(G.picks).forEach(p=>{if(p.did&&p.mode in G.counts)G.counts[p.mode]++});
+  for(const game in G.counts)for(let id;id=due(game,G.counts[game]);)G.treats[id]={on:false,at:Date.now()}}
 function reward(what,mode){const id='p'+Date.now();G.picks[id]={what,mode,did:true,at:Date.now()};
-  const next=TREATS.find(t=>!G.treats[t[0]]);if(next){if(next[2]!=='room')putAway(next[2]);G.treats[next[0]]={on:true,at:Date.now()}}
-  G.pending=null;ping.cheer=ping.hop=Date.now()+2500;snd.win();S={v:'home'};go('treat',{got:next?.[0]||null})}
-const putAway=slot=>TREATS.forEach(t=>{if(t[2]===slot&&has(t[0])){G.treats[t[0]]={...G.treats[t[0]],on:false}}});
+  G.pending=null;ping.cheer=ping.hop=Date.now()+2500;snd.win();const got=played(mode);S={v:'home'};go('treat',{got,mode})}
+const putAway=slot=>TREATS.forEach(t=>{if(t[1]===slot&&has(t[0])){G.treats[t[0]]={...G.treats[t[0]],on:false}}});
 const fresh=v=>{S={v:'home'};go(v)};
 
 const DO={
@@ -328,7 +343,7 @@ const DO={
   ping.act=ping.act==='play'?'nap':'play';const nap=ping.act==='nap';ping.until=Date.now()+(nap?12000:4000);(nap?snd.nap:snd.bark)();
   if(S.v==='home'&&!G.pending)say(nap?T.HOME.nap:T.HOME.play)},
  sound(){G.sound=!G.sound;draw();snd.tap()},
- wear(id){const t=TREATS.find(t=>t[0]===id),on=!has(id);if(on&&t[2]!=='room')putAway(t[2]);G.treats[id]={...G.treats[id],on};draw();$('#b-t-'+id)?.focus()},
+ wear(id){const t=TREATS.find(t=>t[0]===id),on=!has(id);if(on&&t[1]!=='room')putAway(t[1]);G.treats[id]={...G.treats[id],on};draw();$('#b-t-'+id)?.focus()},
  mic(){hear(HEARD[S.v])},
  // Flip and Ask wait on their own page until someone starts them
  flip(){fresh('flip')},toss(){toss()},again(){S.voted?fresh('flip'):toss(1)},
@@ -363,16 +378,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='f-
 function step(){tick++;const now=Date.now();
   if(shown<full.length){shown=Math.min(full.length,shown+4);$('#txt').textContent=full.slice(0,shown)}
   if(ping.until&&now>=ping.until){ping.until=0;if(S.v==='home'&&!G.pending)VIEWS.home()}
-  if(S.v==='flip.toss'&&now>=S.land)go('flip.end');
+  if(S.v==='flip.toss'&&now>=S.land)go('flip.end',{got:played('flip')});
   if(S.v==='fetch.dig'&&now>=S.until){ping.hop=now+700;go('fetch.one')}
-  if(S.v==='ask.roll'&&now>=S.until){snd.win();ping.hop=now+700;go('ask.end')}
+  if(S.v==='ask.roll'&&now>=S.until){snd.win();ping.hop=now+700;go('ask.end',{got:played('ask')})}
   if(G.visitor&&!visitor()&&S.v==='home'){G.visitor=null;draw()}
   clock();if(!document.hidden)paint()}
 // Older saves can hold a screen that no longer exists: those start at home.
 const usable=s=>s&&VIEWS[s.v]&&!(/^draw\.(time|run|show|niki)/.test(s.v)&&!s.card)&&!(s.v==='draw.cards'&&!s.cards?.[0]?.rule)&&!(/^fetch\.(dig|one)$/.test(s.v)&&!s.tries);
 function start(){
   try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){G={...G,...o.G};if(!SCENES.includes(G.scene))G.scene='park';if(usable(o.S)&&(Date.now()-o.at<3*3600e3||o.S.v.startsWith('draw.')))S=o.S}}catch{}
-  speak();
+  catchUp();speak();
   // The very first time, the players introduce themselves
   if(!G.cast.at){if(!S.first)S={v:'players',who:'a',first:1}}else if(S.v==='home')S={v:'home',hi:true};
   draw();setInterval(step,100);

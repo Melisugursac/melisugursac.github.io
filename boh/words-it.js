@@ -151,6 +151,10 @@ const TREATS = {
 };
 const TREAT = {
   got: 'Per me? {t}! Il giorno più bello di sempre.',
+  fresh: 'Nuovo regalo: {t}',
+  one: 'Che bello! Ancora una volta e mi arriva questo: {t}.',
+  more: 'Che bello! Ancora {n} volte e mi arriva questo: {t}.',
+  others: 'Che bello! Gli altri giochi hanno ancora dei regali per me.',
   none: 'Ho tutto quello che un cane può volere. Grattini sulla pancia, per favore.',
   ok: 'Brava Niki',
 };
@@ -178,8 +182,19 @@ const MENU = {
 const PLACES = { ask: 'Dove andiamo?', park: 'Parco', room: 'Salotto', beach: 'Spiaggia', night: 'Terrazza' };
 const THINGS = {
   some: 'Queste sono le mie cose. Toccane una per metterla o toglierla.',
-  none: 'Ancora niente. Se fate come dico io, arrivano i regali.',
+  none: 'Quando si gioca, arrivano i regali. Guarda quanti!',
   count: 'Regali: {n} su {all}.',
+  on: 'In uso',
+  off: 'Non in uso',
+  locked: 'Da sbloccare',
+  far: '{n} su {all}',
+  // Come si sblocca un regalo: una volta, o {n} volte
+  how: {
+    flip: ['Lancia la moneta', 'Lancia la moneta {n} volte'],
+    ask: ['Chiedi alla palla', 'Chiedi alla palla {n} volte'],
+    fetch: ['Realizza un’idea di Niki', 'Realizza {n} idee di Niki'],
+    draw: ['Finisci un disegno', 'Finisci {n} disegni'],
+  },
   followed: 'Avete dato retta a Niki {n} volte su {all}.',
   room: 'Il quadro, il pesce, la radio e la lampada si vedono in salotto.',
 };
