@@ -244,8 +244,8 @@ const VIEWS={
   ${next?b('next',W.next,'yellow tall done'):b('ready2',solo?W.doneSolo:W.doneDuo,'yellow tall done')}`},
  scenes(){say(T.PLACES.ask);return`<div class="two">${SCENES.map(k=>`<button id="b-sc-${k}" class="pick ${k===G.scene?'sel':''}" data-do="scene" data-arg="${k}" aria-pressed="${k===G.scene}"><canvas data-bg="${k}" width="66" height="50" style="width:132px;height:100px"></canvas>${T.PLACES[k]}</button>`).join('')}</div>`},
  things(){const W=T.THINGS,mine=TREATS.map(t=>t[0]).filter(id=>G.treats[id]),n=mine.length,left=LOCKED.filter(id=>!G.treats[id]),ps=Object.values(G.picks),f=ps.filter(p=>p.did).length;
-  say(!n?W.none:left.length?W.some:W.all);
-  return`<div class="treats">${mine.map(id=>`<button id="b-t-${id}" class="pick ${has(id)?'sel':''}" data-do="wear" data-arg="${id}" aria-pressed="${!!has(id)}">${ic(id)}<b>${T.TREATS[id]}</b><small>${has(id)?W.on:W.off}</small></button>`).join('')}${left.map(id=>{const[game,of]=UNLOCK[id];return`<div class="pick locked">${ic(id)}${LOCK}<b><span class="sr">${W.locked} </span>${T.TREATS[id]}</b><small>${how(id)}</small>${of>1?`<small class="far">${fill(W.far,{n:Math.min(G.counts[game],of),of})}</small>`:''}</div>`}).join('')}</div>`+
+  say(n?W.some:W.none);
+  return`<div class="treats">${mine.map(id=>`<button id="b-t-${id}" class="pick ${has(id)?'sel':''}" data-do="wear" data-arg="${id}" aria-pressed="${!!has(id)}">${ic(id)}<b>${T.TREATS[id]}</b><small>${has(id)?W.on:W.off}</small></button>`).join('')}${left.map(id=>{const[game,of]=UNLOCK[id];return`<div class="pick locked">${ic(id)}${LOCK}<b><span class="sr">${W.locked}: </span>${T.TREATS[id]}</b><small>${how(id)}</small>${of>1?`<small class="far">${fill(W.far,{n:Math.min(G.counts[game],of),all:of})}</small>`:''}</div>`}).join('')}</div>`+
   `<p class="note">${[fill(W.count,{n,all:TREATS.length}),ps.length?fill(W.followed,{n:f,all:ps.length}):'',W.room].filter(Boolean).join(' ')}</p>`},
  flip(){const W=T.FLIP;say(W.ask);return b('toss',W.go,'tall red')+(players().length>1?b('vote',W.vote):'')},
  // Everyone votes on the same two buttons; a vote is never kept or shown
@@ -269,8 +269,8 @@ const VIEWS={
  ask(){const W=T.ASK;say(W.ask);return b('roll',W.go,'tall purple')},
  'ask.roll'(){say(T.ASK.rolling);return''},
  'ask.end'(){const W=T.ASK;say(W.stopped);return`<p class="idea">${esc(S.ans)}</p>`+news(S.got)+b('ask',W.again,'purple tall')+b('home',W.ok)},
- treat(){const id=S.got,next=LOCKED.find(id=>UNLOCK[id][0]===S.mode&&!G.treats[id]);
-  say(id?fill(T.TREAT.got,{t:T.TREATS[id]}):next?fill(T.TREAT.next[UNLOCK[next][1]-G.counts[S.mode]>1?1:0],{n:UNLOCK[next][1]-G.counts[S.mode],t:T.TREATS[next]}):T.TREAT.none);
+ treat(){const id=S.got,W=T.TREAT,next=LOCKED.find(id=>UNLOCK[id][0]===S.mode&&!G.treats[id]),n=next&&UNLOCK[next][1]-G.counts[S.mode];
+  say(id?fill(W.got,{t:T.TREATS[id]}):next?fill(n>1?W.more:W.one,{n,t:T.TREATS[next]}):LOCKED.some(id=>!G.treats[id])?W.others:W.none);
   return(id?`<div class="gift">${ic(id,4)}</div>`:'')+b('home',T.TREAT.ok,'tall yellow')}
 };
 function go(v,more={}){if(v!==S.v)ping.until=0;if(ear&&v!==S.v)ear.stop();S={...S,...more,v};draw()}

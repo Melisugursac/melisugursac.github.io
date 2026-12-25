@@ -150,9 +150,11 @@ const TREATS = {
   cactus: 'Brave cactus',
 };
 const TREAT = {
-  fresh: 'New treat: {t}',
-  next: ['Good! One more like this and I get a treat: {t}.', 'Good! {n} more like this and I get a treat: {t}.'],
   got: 'For me? {t}! Best day ever.',
+  fresh: 'New treat: {t}',
+  one: 'Good job! One more time and I get this: {t}.',
+  more: 'Good job! {n} more times and I get this: {t}.',
+  others: 'Good job! The other games still have treats for me.',
   none: 'I have everything a dog could want. Belly rub, please.',
   ok: 'Good dog',
 };
@@ -179,15 +181,20 @@ const MENU = {
 };
 const PLACES = { ask: 'Where should we hang out?', park: 'Park', room: 'Living room', beach: 'Beach', night: 'Rooftop' };
 const THINGS = {
-  some: 'These are my things. Tap one to put it on or away. The rest are still locked.',
-  all: 'I have them all! Tap one to put it on or away.',
-  none: 'All locked for now. Play with me and I get treats.',
+  some: 'These are my things. Tap one to put it on or away.',
+  none: 'I get treats when you play. Look at all these!',
+  count: '{n} of {all} treats.',
   on: 'On',
   off: 'Put away',
-  locked: 'Locked:',
-  far: '{n} of {of}',
-  how: {flip: ['Flip the coin', 'Flip the coin {n} times'], ask: ['Ask the ball', 'Ask the ball {n} times'], fetch: ['Do an idea I fetched', 'Do {n} ideas I fetched'], draw: ['Finish a drawing', 'Finish {n} drawings']},
-  count: '{n} of {all} treats.',
+  locked: 'Locked',
+  far: '{n} of {all}',
+  // How to unlock a treat: once, or {n} times
+  how: {
+    flip: ['Flip the coin', 'Flip the coin {n} times'],
+    ask: ['Ask the ball', 'Ask the ball {n} times'],
+    fetch: ["Do one of Niki's ideas", "Do {n} of Niki's ideas"],
+    draw: ['Finish a drawing', 'Finish {n} drawings'],
+  },
   followed: 'You followed Niki {n} out of {all} times.',
   room: 'The painting, fishbowl, radio and lamp show in the living room.',
 };
