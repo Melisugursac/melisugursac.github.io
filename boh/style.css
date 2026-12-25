@@ -1,0 +1,98 @@
+/* Boh. The scene fills the window (#c); everything else floats over it in one column. */
+@font-face{font-family:'Pixelify Sans';font-weight:400 700;font-display:swap;src:url(pixelify-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Pixelify Sans';font-weight:400 700;font-display:swap;src:url(pixelify-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:dark;--ink:#1b1426;--white:#fff6e9;--red:#c22f40;--yellow:#f8cc4c;--blue:#2f62c0;--purple:#6a4198;--dim:#cdbfd0;--button:#3a2c4d;--float:0 0 0 3px var(--ink),0 6px 0 3px #1b142655;--bevel:inset 0 -4px 0 #0005,inset 0 3px 0 #fff3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{margin:0;font-variant-ligatures:none;color:var(--white);font:18px/1.35 "Pixelify Sans","Courier New",monospace}
+canvas{image-rendering:pixelated;display:block}
+#c{position:fixed;left:0;top:0}
+#app{position:relative;height:100%;height:100dvh;max-width:520px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+/* Top bar */
+header{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:8px 16px;min-height:64px}
+h1{margin:0;flex:1 0 auto}
+#logo{width:102px;height:56px}
+.back{margin-inline-end:auto}
+
+/* The players, and what sits above them */
+#scene{position:relative;flex:1 0 auto;min-height:186px}
+#who button{position:absolute;bottom:0;transform:translateX(-50%);background:none;border:0;box-shadow:none;padding:0;min-width:44px;display:flex;align-items:flex-end;justify-content:center;font-size:14px;color:var(--ink)}
+#who span{background:var(--white);padding:0 4px;line-height:20px;margin-bottom:4px;white-space:nowrap}
+#who .on span{background:var(--yellow)}
+#over:not(:empty){position:absolute;inset:auto 0 0;display:grid;gap:14px;padding:12px 16px}
+#over>p{margin:0;padding:8px 12px;background:var(--ink);border:3px solid var(--white);box-shadow:var(--float);text-align:center;overflow-wrap:anywhere}
+#over>p b{color:var(--yellow)}
+
+/* What Niki says */
+#say{flex:none;margin:10px 16px 0;padding:10px 14px;border:3px solid var(--white);background:var(--ink);box-shadow:var(--float);min-height:74px;position:relative;overflow-wrap:anywhere}
+#over #say{margin:0;min-height:50px}
+#say p{margin:0}
+.sr,#say.sr{position:absolute;margin:0;padding:0;border:0;min-height:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Buttons and boxes */
+#ui{flex:0 1 auto;display:grid;align-content:start;gap:14px;padding:16px;overflow-y:auto;scrollbar-width:none}
+#ui.wait{min-height:190px}
+button,input{font:inherit;font-variant-ligatures:none;color:var(--white);border-radius:0}
+button{cursor:pointer;min-height:48px;padding:6px 14px;background:var(--button);border:0;box-shadow:var(--bevel),var(--float);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button:active{box-shadow:inset 0 4px 0 #0005,0 0 0 3px var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+#who button:active{box-shadow:none}
+button:disabled{background:#5b5068;color:#b9aec2;cursor:default}
+.red{background:var(--red)}.yellow{background:var(--yellow);color:var(--ink)}.blue{background:var(--blue)}.purple{background:var(--purple)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}.chips button{overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}.name{align-items:end}
+.mid{min-height:56px;font-size:21px}
+.tall{min-height:84px;font-size:21px;overflow-wrap:anywhere}
+.tile{display:grid;justify-items:center;align-content:start;padding:4px 8px 12px;line-height:1.2}.tile b{font-size:24px}.tile span{font-size:16px}
+.big{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;text-align:start;padding:9px 14px 12px}
+.big b{display:block;font-size:24px;line-height:1.1}
+.card{text-align:start;display:grid;gap:2px;padding-bottom:12px}.card small{font-size:15px}
+.pick{display:grid;justify-items:center;gap:6px;padding:12px 6px;overflow-wrap:anywhere}.pick small{font-size:15px;line-height:1.25}
+.sel{outline:3px solid var(--yellow);outline-offset:-3px}
+.sel:focus-visible{outline-offset:3px}
+.done{position:sticky;bottom:0;min-height:60px}
+.mic{display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;background:var(--white);color:var(--ink)}.mic.live{background:var(--red);color:var(--white)}
+label,.note,.idea{background:var(--ink);box-shadow:var(--float)}
+label{display:grid;gap:4px;padding:8px;font-size:16px;color:var(--dim)}
+input{width:100%;min-height:48px;background:#2b2038;border:3px solid #6d5a80;padding:6px 10px;font-size:18px}
+input::placeholder{color:#a898b4;opacity:1}
+.name button{min-height:64px}
+.note{margin:0;padding:8px 12px;color:var(--dim);font-size:16px}
+.idea{margin:0;padding:14px;border:3px solid var(--white);font-size:26px;line-height:1.15;text-align:center;font-weight:600;overflow-wrap:anywhere;color:var(--yellow)}
+.gift{display:grid;justify-items:center}
+#clock canvas{height:42px;margin:8px auto 12px}
+noscript{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+
+/* Phones with the browser's bars showing: smaller buttons, so more fits without scrolling */
+@media (max-height:740px){
+  header{min-height:60px;padding-block:6px}
+  #say{min-height:50px;padding-block:7px}
+  #over:not(:empty){padding-block:8px;gap:12px}
+  #ui{padding-block:12px;gap:12px}
+  .two,.three,.row{gap:12px}
+  .tall{min-height:60px}
+  .tile{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;column-gap:8px;padding:8px 8px 11px;text-align:start}
+  .tile canvas{grid-row:span 2;width:36px!important;height:45px!important}
+  .tile b{font-size:22px;align-self:end}.tile span{font-size:14px;align-self:start}
+  .pick{padding-block:8px}
+}
+/* A phone on its side: the scene on the left, the buttons on the right */
+@media (orientation:landscape) and (max-height:500px){
+  #app{max-width:none;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr)}
+  #top,#scene,#say{grid-column:1}
+  #ui,#ui.wait{grid-column:2;grid-row:1/-1;min-height:0;align-self:center;max-height:100%}
+  #scene{min-height:0!important}
+  #say{margin-bottom:12px}
+  #over #say{margin:0}
+}
+/* The narrowest phones */
+@media (max-width:360px){
+  header{gap:10px;padding-inline:12px}
+  header button{padding-inline:9px;font-size:16px}
+  .tile{column-gap:6px;padding-inline:6px}
+  .tile b{font-size:19px}
+}
