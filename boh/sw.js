@@ -1,7 +1,7 @@
 // Lets Boh open without internet. Online, visitors always get the files as they are on the website now;
 // the copy kept here is only used when the website can't be reached. Nothing to change after an update.
 const NAME='boh:'+self.registration.scope;
-const FILES=['./','style.css','words-en.js','words-it.js','art.js','game.js','web.js','app.webmanifest','icon-180.png','icon-192.png','icon-512.png','pixelify-latin.woff2','pixelify-latin-ext.woff2'];
+const FILES=['./','style.css','words-en.js','words-it.js','art.js','game.js','web.js','app.webmanifest','icon-180.png','icon-192.png','icon-512.png','pixelify-latin.woff2','pixelify-latin-ext.woff2','five.woff2'];
 const HOME=new URL('./',self.location).href;
 const keyOf=url=>{const u=new URL(url);u.search='';u.hash='';return u.href===HOME+'index.html'?HOME:u.href};
 // Some hosts redirect; a redirected answer can't be used to open a page, so keep a plain copy
