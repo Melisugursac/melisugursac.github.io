@@ -2,9 +2,145 @@
 // Italian is in words-it.js. Words in {curly brackets} are filled in by the game: keep them as they are.
 {
 // Start an idea with + if it needs at least two people. Niki skips it when someone plays alone.
-const WATCH = `Spirited Away|Paddington 2|The Grand Budapest Hotel|Knives Out|Everything Everywhere All at Once|The Princess Bride|Amélie|Ratatouille|Hunt for the Wilderpeople|What We Do in the Shadows|Parasite|Back to the Future|Isle of Dogs|My Neighbor Totoro|Clue|Jurassic Park|The Truman Show|Coraline|Some Like It Hot|Moonstruck|Alien|Mamma Mia!|Spider-Man: Into the Spider-Verse|Best in Show|Rear Window|Chungking Express|Singin' in the Rain|Kiki's Delivery Service|The Fifth Element|Galaxy Quest|Wallace & Gromit: The Wrong Trousers|Little Miss Sunshine|Get Out|School of Rock|The Birdcage|A heist movie|A nature documentary with whales|+A movie from the year one of you was born|+A film in a language neither of you speaks|The first episode of something new|Three episodes of an old favorite|A black-and-white movie|A terrible disaster movie|A baking competition|A stand-up special|A concert film|A musical, singing allowed|A murder mystery, guess out loud|An animated film for grown-ups|A film under 90 minutes|A movie with a dog in it|A movie you loved at age ten|A documentary about something tiny|A courtroom drama|A western|+A movie one of you can't believe the other hasn't seen|Short films until you're sleepy|A travel show, then plan the trip|A spooky one with the lights off|A quiz show, keep score|A space movie|A rom-com with an airport scene|A film by a director you've never tried|A film picked only by its poster`.split('|');
+// f funny, c cozy, e exciting, s scary, b short, n something new. Then |, then the title. Films from IMDb's lists can't go here, see films.js.
+const WATCH = `c|Spirited Away
+fc|Paddington 2
+f|The Grand Budapest Hotel
+fe|Knives Out
+fe|Everything Everywhere All at Once
+fc|The Princess Bride
+c|Amélie
+c|Ratatouille
+fc|Hunt for the Wilderpeople
+fs|What We Do in the Shadows
+se|Parasite
+fe|Back to the Future
+c|Isle of Dogs
+cb|My Neighbor Totoro
+f|Clue
+es|Jurassic Park
+c|The Truman Show
+s|Coraline
+f|Some Like It Hot
+c|Moonstruck
+se|Alien
+fc|Mamma Mia!
+e|Spider-Man: Into the Spider-Verse
+fb|Best in Show
+se|Rear Window
+cn|Chungking Express
+c|Singin' in the Rain
+c|Kiki's Delivery Service
+e|The Fifth Element
+fe|Galaxy Quest
+fbe|Wallace & Gromit: The Wrong Trousers
+fc|Little Miss Sunshine
+s|Get Out
+f|School of Rock
+f|The Birdcage
+s|The Others
+s|The Sixth Sense
+s|A Quiet Place
+fs|Ghostbusters
+fs|Beetlejuice
+fcb|Toy Story
+fcb|Fantastic Mr. Fox
+cb|Frances Ha
+e|A heist movie
+cn|A nature documentary with whales
+n|+A movie from the year one of you was born
+n|+A film in a language neither of you speaks
+nb|The first episode of something new
+cb|Three episodes of an old favorite
+n|A black-and-white movie
+fe|A terrible disaster movie
+cb|A baking competition
+fb|A stand-up special
+n|A concert film
+fc|A musical, singing allowed
+e|A murder mystery, guess out loud
+n|An animated film for grown-ups
+b|A film under 90 minutes
+c|A movie with a dog in it
+c|A movie you loved at age ten
+nb|A documentary about something tiny
+e|A courtroom drama
+e|A western
+n|+A movie one of you can't believe the other hasn't seen
+bn|Short films until you're sleepy
+c|A travel show, then plan the trip
+s|A spooky one with the lights off
+fb|A quiz show, keep score
+e|A space movie
+fc|A rom-com with an airport scene
+n|A film by a director you've never tried
+n|A film picked only by its poster`.split('\n');
 
-const HANG = `Walk Niki somewhere new|Make pancakes for dinner|Find the best dumplings within 20 minutes|Picnic on the living room floor|Go to a museum and pick one thing to steal|+Board game, loser does the dishes|Take a bus to the last stop|Cook something from a country you've never been to|+Bookshop: choose a book for each other|Get ice cream, whatever the weather|Build a blanket fort|Watch the sunset from a high place|Do a jigsaw puzzle|Visit a flea market with a tiny budget|Make pizza from scratch|Go swimming|+Play cards in a café|Bake cookies and give half away|Photo walk: only red things|Karaoke in the kitchen|+Try a sport neither of you is good at|Go to a plant shop and name what you buy|Phones off, records on|Write postcards to three friends|Find a playground and use the swings|+Cocktails or mocktails you invent yourselves|Take the train one town over|Teach Niki a new trick|Breakfast at a place you've never tried|Stargazing with a thermos|Rearrange one room|Go bowling|+Make a playlist together, one song each|Visit the oldest building nearby|Hot chocolate and a long walk|Dress up for dinner at home|Go to the cinema without checking what's on|Make a time capsule|Paint something small in the house|A long bath and early bed|+Call someone you both miss|Try a pottery or craft class|Eat only snacks, arranged beautifully|Go to the market and cook what looks best|Have a tiny dance party|+Swap phones and take ten portraits|Visit an aquarium or a zoo|Follow a random street until it ends|+Do a big puzzle book together|Host friends with one hour's notice|+Read out loud to each other|Fix the thing you keep not fixing|Mini golf|Go somewhere by water|Tea tasting with every tea you own|Plan a trip you can't afford yet|Ride bikes with no destination|+Make dumplings together|Look through old photos|Learn one magic trick|Get noodles at the busiest place|+Give each other a haircut, or just threaten to|Write a silly song about Niki|Do absolutely nothing, on purpose`.split('|');
+// i at home, o out. Then |, then the idea.
+const HANG = `o|Walk Niki somewhere new
+i|Make pancakes for dinner
+o|Find the best dumplings within 20 minutes
+i|Picnic on the living room floor
+o|Go to a museum and pick one thing to steal
+i|+Board game, loser does the dishes
+o|Take a bus to the last stop
+i|Cook something from a country you've never been to
+o|+Bookshop: choose a book for each other
+o|Get ice cream, whatever the weather
+i|Build a blanket fort
+o|Watch the sunset from a high place
+i|Do a jigsaw puzzle
+o|Visit a flea market with a tiny budget
+i|Make pizza from scratch
+o|Go swimming
+o|+Play cards in a café
+i|Bake cookies and give half away
+o|Photo walk: only red things
+i|Karaoke in the kitchen
+o|+Try a sport neither of you is good at
+o|Go to a plant shop and name what you buy
+i|Phones off, records on
+i|Write postcards to three friends
+o|Find a playground and use the swings
+i|+Cocktails or mocktails you invent yourselves
+o|Take the train one town over
+io|Teach Niki a new trick
+o|Breakfast at a place you've never tried
+o|Stargazing with a thermos
+i|Rearrange one room
+o|Go bowling
+i|+Make a playlist together, one song each
+o|Visit the oldest building nearby
+o|Hot chocolate and a long walk
+i|Dress up for dinner at home
+o|Go to the cinema without checking what's on
+i|Make a time capsule
+i|Paint something small in the house
+i|A long bath and early bed
+i|+Call someone you both miss
+o|Try a pottery or craft class
+i|Eat only snacks, arranged beautifully
+o|Go to the market and cook what looks best
+i|Have a tiny dance party
+io|+Swap phones and take ten portraits
+o|Visit an aquarium or a zoo
+o|Follow a random street until it ends
+i|+Do a big puzzle book together
+i|Host friends with one hour's notice
+i|+Read out loud to each other
+i|Fix the thing you keep not fixing
+o|Mini golf
+o|Go somewhere by water
+i|Tea tasting with every tea you own
+i|Plan a trip you can't afford yet
+o|Ride bikes with no destination
+i|+Make dumplings together
+i|Look through old photos
+i|Learn one magic trick
+o|Get noodles at the busiest place
+i|+Give each other a haircut, or just threaten to
+i|Write a silly song about Niki
+i|Do absolutely nothing, on purpose`.split('\n');
 
 // level | prompt | what Niki draws | her twist
 const PROMPTS = `0|A snail moving house|snail|house
@@ -249,6 +385,30 @@ const FETCH = {
   only: 'I only found this one.',
   yes: "Let's do it",
   no: 'Fetch another ({n} left)',
+  mood: 'What are you in the mood for?',
+  moods: { f: 'Funny', c: 'Cozy', e: 'Exciting', s: 'Scary', b: 'Short', n: 'Something new' },
+  place: 'Stay in or go out?',
+  places: { i: 'At home', o: 'Out' },
+  surprise: 'Surprise us',
+  surpriseAlone: 'Surprise me',
+  events: 'Look up events nearby',
+  eventsWhere: 'Opens a web search in your browser.',
+  eventsSearch: 'events near me this weekend',
+  films: 'Our own films',
+  filmsCount: 'Our own films ({n})',
+  filmsNone: 'Tell me films you want to see. I keep them on this device.',
+  filmsSome: '{n} films of your own. Shall I fetch one?',
+  filmGo: 'Fetch a film, Niki',
+  filmType: 'A film title',
+  filmFile: 'Add films from a file',
+  filmFileHint: 'Your IMDb list, or a list with one title on each line.',
+  filmGot: 'Got it: {t}.',
+  filmAdded: 'Got it! New films: {n}.',
+  filmNoneNew: 'No new films in there.',
+  filmUnread: "I can't read that file. Try a CSV or text file.",
+  minutes: '{n} min',
+  imdb: 'See it on IMDb',
+  noFilms: 'Nothing left for that. Try another mood.',
 };
 
 // Draw. {t} is what to draw, {r} is the rule.
