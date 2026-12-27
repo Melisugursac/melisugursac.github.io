@@ -14,6 +14,14 @@ const LANGUAGES=[['en','English'],['it','Italiano']];
 let lang='en',T=WORDS.en;
 function speak(){lang=[G.lang,...(navigator.languages||[navigator.language])].map(l=>String(l||'').slice(0,2).toLowerCase()).find(l=>Object.hasOwn(WORDS,l))||'en';T=WORDS[lang];document.documentElement.lang=lang}
 const fill=(line,v)=>line.replace(/\{(\w+)\}/g,(all,k)=>v[k]??all);
+// The players' own films have their own place, because a long list would slow down every save
+let films=[];
+const setFilms=l=>{films=l;try{localStorage.setItem(KEY+'-films',JSON.stringify(l))}catch{}};
+const filmName=f=>FILMS.name(f,lang);
+// Our own films for this mood, without those already watched
+const filmsFor=mood=>{const done=new Set(Object.values(G.picks).filter(p=>p.did).map(p=>p.what));return films.filter(f=>FILMS.fits(f,mood)).map(filmName).filter(t=>!done.has(t))};
+// Lines such as 'fc|Title' or 'o|+Title': those with this letter, or all of them without one
+const tagged=(list,tag='')=>list.flatMap(l=>{const at=l.indexOf('|');return l.slice(0,at).includes(tag)?[l.slice(at+1)]:[]});
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({G,S,at:Date.now()}))}catch{}};
 const visitor=()=>G.visitor&&G.visitor.day===today()?G.visitor.kind:null;
 // One or two players; "vis" joins when a visitor is here.
@@ -51,7 +59,7 @@ function say(t){if(t===full)return;full=t;shown=still.matches?t.length:0;$('#liv
 // Uses the browser's own listener. Where there is none, Niki points at the keyboard's microphone.
 let ear=null,deaf=false;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const clean=t=>{t=t.trim().replace(/[.!?\s]+$/,'');return t.charAt(0).toUpperCase()+t.slice(1)};
-const splitOr=t=>t.split(new RegExp('\\s*[,;]\\s*|\\s+(?:'+T.OR.map(o=>o.replace('.','\\.')).join('|')+')\\s+','i')).map(clean).filter(Boolean);
+const splitOr=t=>{const or='(?:'+T.OR.map(o=>o.replace('.','\\.')).join('|')+')\\s+';return t.split(new RegExp('\\s*[,;]\\s*(?:'+or+')?|\\s+'+or,'i')).map(clean).filter(Boolean)};
 function micUI(on){const m=$('[data-do="mic"]');if(m){m.classList.toggle('live',on);m.lastChild.textContent=on?T.VOICE.listening:m.dataset.label}}
 function hear(done){
   if(ear){ear.stop();return}
@@ -214,7 +222,7 @@ function toss(again,voted){const win=rnd(2),fall=rnd(2)?1:-1,turns=14+((win+(fal
 
 // ---------- screens ----------
 // Where Back goes from each screen. Anything not listed goes home.
-const BACK={vote:'flip','flip.toss':'flip','flip.end':'flip','ask.roll':'ask','ask.end':'ask','fetch.own':'fetch','fetch.dig':()=>S.kind==='own'?'fetch.own':'fetch','fetch.one':()=>S.kind==='own'?'fetch.own':'fetch','draw.cards':'draw','draw.mix':'draw','draw.time':()=>S.from||'draw','draw.run':'draw.time','draw.show':'draw.run','draw.niki':'draw.show',players:'menu',things:'menu',scenes:'menu'};
+const BACK={vote:'flip','flip.toss':'flip','flip.end':'flip','ask.roll':'ask','ask.end':'ask','fetch.own':'fetch','fetch.films':'fetch.watch','fetch.watch':'fetch','fetch.hang':'fetch','fetch.dig':()=>'fetch.'+S.kind,'fetch.one':()=>'fetch.'+S.kind,'draw.cards':'draw','draw.mix':'draw','draw.time':()=>S.from||'draw','draw.run':'draw.time','draw.show':'draw.run','draw.niki':'draw.show',players:'menu',things:'menu',scenes:'menu'};
 const b=(act,text,cls='',arg='')=>`<button id="b-${act}${arg}" class="${cls}" data-do="${act}" data-arg="${esc(arg)}">${text}</button>`;
 const ic=(id,k=2)=>`<canvas data-spr="${id}" width="24" height="30" style="width:${24*k}px;height:${30*k}px"></canvas>`;
 const mic=t=>`<button id="b-mic" class="mic" data-do="mic" data-label="${t}"><svg width="18" height="24" viewBox="0 0 9 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 0h3v6H3zM1 4h1v3H1zM7 4h1v3H7zM2 7h5v1H2zM4 8h1v2H4zM2 10h5v1H2z"/></svg><span>${t}</span></button>`;
@@ -253,12 +261,20 @@ const VIEWS={
  // While the coin turns, the result's place is kept free but hidden, so nothing moves when it lands
  'flip.toss'(){say(T.FLIP.air);return result()},
  'flip.end'(){say([T.FLIP.heads,T.FLIP.tails][S.win]+(S.voted?' '+T.FLIP.secret:''));return result()},
- fetch(){const W=T.FETCH;say(W.ask);return b('dig',W.watch,'tall blue','watch')+b('dig',W.hang,'tall red','hang')+b('own',W.own+(G.own.length?` (${G.own.length})`:''))},
+ fetch(){const W=T.FETCH;say(W.ask);return b('watch',W.watch,'tall blue')+b('hang',W.hang,'tall red')+b('own',W.own+(G.own.length?` (${G.own.length})`:''))},
+ 'fetch.watch'(){const W=T.FETCH;say(W.mood);return`<div class="two moods">${Object.entries(W.moods).map(([k,t])=>b('mood',t,'mid blue',k)).join('')}</div>`+b('mood',alone()?W.surpriseAlone:W.surprise,'tall yellow')+b('films',films.length?fill(W.filmsCount,{n:films.length}):W.films)},
+ 'fetch.hang'(){const W=T.FETCH;say(W.place);return`<div class="two">${b('place',W.places.i,'tall blue','i')}${b('place',W.places.o,'tall red','o')}</div>`+b('place',alone()?W.surpriseAlone:W.surprise,'tall yellow')+`<button id="b-events" role="link" data-do="events" title="${esc(W.eventsWhere)}">${W.events}</button>`},
+ // The last 30 films, each with a button to remove it. More would be slow to show
+ 'fetch.films'(){const W=T.FETCH,n=films.length;say(S.said||(n?fill(W.filmsSome,{n}):W.filmsNone));
+  return`<div class="row name"><label>${W.filmType}<input id="f-film" maxlength="120" autocomplete="off" enterkeyhint="done"></label><button id="b-addfilm" data-do="addfilm">${W.add}</button></div>`+
+  (n?b('dig',W.filmGo,'tall yellow','films'):'')+b('file',W.filmFile,'blue')+`<input id="f-file" type="file" accept=".csv,.txt,text/csv,text/plain" hidden><p class="note">${W.filmFileHint}</p>`+
+  (n?`<div class="chips">${films.map((f,i)=>[f,i]).slice(-30).reverse().map(([f,i])=>`<button id="b-film${i}" data-do="unfilm" data-arg="${i}" aria-label="${esc(fill(W.remove,{t:filmName(f)}))}">${esc(filmName(f))} ×</button>`).join('')}</div>`:'')},
  'fetch.own'(){const W=T.FETCH;say(G.own.length>1?W.ownMany:W.ownFew);return mic(W.say)+`<div class="row name"><label>${W.label}<input id="f-own" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="${W.type}"></label><button id="b-add" data-do="add">${W.add}</button></div>
   ${G.own.length?`<div class="chips">${G.own.map((t,i)=>`<button id="b-own${i}" data-do="unown" data-arg="${i}" aria-label="${esc(fill(W.remove,{t}))}">${esc(t)} ×</button>`).join('')}</div>`:''}${b('dig',W.go,'tall yellow','own')}`},
  'fetch.dig'(){say(T.FETCH.dig);return''},
- 'fetch.one'(){const W=T.FETCH,left=S.tries.length-1-S.n;say(left?W.first:S.tries.length>1?W.last:W.only);
-  return`<p class="idea">${esc(S.tries[S.n])}</p>`+b('keep',W.yes,'tall yellow')+(left?b('nope',fill(W.no,{n:left})):'')},
+ 'fetch.one'(){const W=T.FETCH,left=S.tries.length-1-S.n;if(!S.tries.length){say(W.noFilms);return''}
+  const f=/^(watch|films)$/.test(S.kind)&&films.find(f=>filmName(f)===S.tries[S.n]);say(left?W.first:S.tries.length>1?W.last:W.only);
+  return`<p class="idea">${esc(S.tries[S.n])}</p>`+(f&&f.minutes?`<p class="note mins">${fill(W.minutes,{n:f.minutes})}</p>`:'')+b('keep',W.yes,'tall yellow')+(f&&f.id?`<button id="b-imdb" role="link" data-do="imdb" data-arg="${esc(f.id)}">${W.imdb}</button>`:'')+(left?b('nope',fill(W.no,{n:left})):'')},
  draw(){const W=T.DRAW;say(W.ask);return[['chal','red','pencil',W.challenge],['mix','blue','duck',W.mixer]].map(([k,c,i,[t,s]])=>`<button id="b-${k}" class="big ${c}" data-do="${k}">${ic(i)}<span><b>${t}</b>${s}</span></button>`).join('')},
  'draw.cards'(){const W=T.DRAW;say(W.dare);return S.cards.map((c,i)=>`<button id="b-card${i}" class="card ${cols[i]}" data-do="card" data-arg="${i}"><small>${W.levels[i]}</small>${esc(c.text)}<small>${esc(fill(W.rule,{r:c.rule}))}</small></button>`).join('')+b('chal',W.others)},
  'draw.mix'(){const W=T.DRAW;say(W.tapLine);return mixText().map((t,i)=>b('spin',`<small>${W.parts[i]}</small>${esc(t)}`,'card '+['red','yellow','blue'][i],i)).join('')+`<div class="two">${b('mix',W.mixAll)}${b('usemix',W.useMix,'yellow')}</div>`},
@@ -294,7 +310,7 @@ function clock(){const c=$('#clock');if(!c)return;const now=Date.now(),show=t=>{
   if(S.mins){const left=(S.end-now)/1000;show(mmss(left));if(left<=0&&S.v==='draw.run'){snd.bark();ping.hop=now+1200;go('draw.show')}}else show(mmss((now-S.start)/1000));
   if(S.swap&&now>=S.swap&&S.v==='draw.run'){while(S.swap<=now)S.swap+=120000;S.line=T.DRAW.swap;snd.bark();ping.hop=now+1200;say(S.line);store()}}
 
-const seen=l=>{G.recent=[...G.recent,...l].slice(-60)};
+const seen=l=>{G.recent=[...G.recent.filter(t=>!l.includes(t)),...l].slice(-200)};
 const deal=()=>{const rules=sample(forUs(T.CARD_RULES),3).map(plain),all=forUs(T.PROMPTS,p=>p.text).map(p=>({...p,text:plain(p.text)})),c=[0,1,2].map(l=>{const p=all.filter(p=>p.level===l),f=p.filter(p=>!G.recent.includes(p.text));return{...sample(f.length?f:p,1)[0],rule:rules[l]}});seen(c.map(p=>p.text));return c};
 const spinTo=(i,not)=>{const n=[T.MIX.who,T.MIX.what,T.MIX.where][i].length;let k=rnd(n);if(k===not)k=(k+1)%n;return k};
 // Each treat belongs to one game and arrives when that game has been played this many times
@@ -312,12 +328,18 @@ function reward(what,mode){const id='p'+Date.now();G.picks[id]={what,mode,did:tr
 const putAway=slot=>TREATS.forEach(t=>{if(t[1]===slot&&has(t[0])){G.treats[t[0]]={...G.treats[t[0]],on:false}}});
 const fresh=v=>{S={v:'home'};go(v)};
 
+function addFilms(text){const W=T.FETCH,had=films.length;setFilms(FILMS.merge(films,FILMS.read(text)));const n=films.length-had;
+  go('fetch.films',{said:n===1?fill(W.filmGot,{t:filmName(films.at(-1))}):n?fill(W.filmAdded,{n}):W.filmNoneNew})}
+// A spreadsheet or a picture isn't text. The file never leaves the browser
+async function readFile(file){let text='';try{text=await file.text()}catch{}if(S.v!=='fetch.films')return;
+  if(text.includes('\0')||!FILMS.read(text).length)go('fetch.films',{said:T.FETCH.filmUnread});else addFilms(text)}
+
 const DO={
  home(){fresh('home')},
  back(){let v=BACK[S.v]||'home';if(typeof v==='function')v=v();
   if(v==='home'||v==='menu'||v==='fetch'||v==='draw'&&S.v!=='draw.time')return fresh(v);
   if(S.v==='draw.show')return go(v,{line:T.DRAW.more,end:Math.max(S.end||0,Date.now()+120000)});
-  go(v,{line:'',taps:[],i:0})},
+  go(v,{line:'',said:'',taps:[],i:0})},
  menu(){fresh('menu')},players(){go('players',{who:S.who||'a'})},who(p){go('players',{who:p,sure:0,list:0})},
  next(){remember();DO.who('b')},
  ready2(){saveCast();fresh('home')},
@@ -354,8 +376,14 @@ const DO={
  did(){reward(G.pending.text,G.pending.mode)},
  skipped(){const id='p'+Date.now();G.picks[id]={what:G.pending.text,mode:G.pending.mode,did:false,at:Date.now()};G.pending=null;S={v:'home',msg:T.HOME.notDone};draw()},
  fetch(){fresh('fetch')},own(){go('fetch.own')},add(){const f=$('#f-own');addOwn(f.value);draw();$('#f-own').focus()},unown(i){G.own.splice(+i,1);saveCast();draw()},
+ watch(){go('fetch.watch')},hang(){go('fetch.hang')},mood(k){DO.dig('watch',k)},place(k){DO.dig('hang',k)},
+ // Both open a page in a new tab
+ events(){open('https://www.google.com/search?q='+encodeURIComponent(T.FETCH.eventsSearch),'_blank','noopener')},imdb(id){open(`https://www.imdb.com/title/${id}/`,'_blank','noopener')},
+ films(){go('fetch.films',{said:''})},file(){$('#f-file').click()},unfilm(i){setFilms(films.filter((f,k)=>k!==+i));go('fetch.films',{said:''})},
+ addfilm(){const t=$('#f-film').value.trim();if(t)addFilms(t);$('#f-film').focus()},
  // Up to ten ideas a round, never the same one twice; new ones come first, then those shown longest ago
- dig(k){const pool=[...new Set(k==='own'?G.own:forUs(k==='watch'?T.WATCH:T.HANG).map(plain))],old=t=>k!=='own'&&G.recent.includes(t),tries=[...sample(pool.filter(t=>!old(t)),10),...pool.filter(old).sort((x,y)=>G.recent.lastIndexOf(x)-G.recent.lastIndexOf(y))].slice(0,10);
+ dig(k,tag){const from={own:()=>G.own,films:()=>filmsFor(),hang:()=>forUs(tagged(T.HANG,tag)).map(plain),watch:()=>[...filmsFor(tag),...forUs(tagged(T.WATCH,tag)).map(plain)]}[k];
+  const pool=[...new Set(from())],old=t=>k!=='own'&&G.recent.includes(t),tries=[...sample(pool.filter(t=>!old(t)),10),...pool.filter(old).sort((x,y)=>G.recent.lastIndexOf(x)-G.recent.lastIndexOf(y))].slice(0,10);
   snd.dig();go('fetch.dig',{kind:k,tries,n:0,until:Date.now()+(still.matches?200:900)})},
  nope(){snd.dig();go('fetch.dig',{n:S.n+1,until:Date.now()+(still.matches?200:900)})},
  draw(){fresh('draw')},chal(){go('draw.cards',{cards:deal()})},card(i){go('draw.time',{card:S.cards[i],from:'draw.cards'})},
@@ -371,8 +399,8 @@ const DO={
 const hurry=()=>{const by=FILM.edge-(Date.now()-S.start);if(by>0){S.start-=by;S.land-=by}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-do]');if(!t&&S.v==='flip.toss'&&!still.matches)return hurry();if(!t||t.disabled)return;if(!['pet','sound','mic'].includes(t.dataset.do))snd.tap();DO[t.dataset.do](t.dataset.arg)});
 document.addEventListener('input',e=>{if(e.target.id==='f-name'){G.cast[S.who].name=e.target.value.trim();people();const w=$('#b-who'+S.who);if(w)w.textContent=label(S.who)}store()});
-document.addEventListener('change',e=>{if(e.target.id==='f-name'){remember();store()}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='f-name')e.target.blur();if(e.target.id==='f-own')DO.add();}
+document.addEventListener('change',e=>{if(e.target.id==='f-name'){remember();store()}if(e.target.id==='f-file'&&e.target.files[0])readFile(e.target.files[0])});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='f-name')e.target.blur();if(e.target.id==='f-own')DO.add();if(e.target.id==='f-film')DO.addfilm();}
   if((e.key==='Enter'||e.key===' ')&&S.v==='flip.toss'&&!e.target.closest?.('button')&&!still.matches)hurry();
   if(e.key==='Escape'&&$('#b-back'))DO.back()});
 
@@ -380,7 +408,7 @@ function step(){tick++;const now=Date.now();
   if(shown<full.length){shown=Math.min(full.length,shown+4);$('#txt').textContent=full.slice(0,shown)}
   if(ping.until&&now>=ping.until){ping.until=0;if(S.v==='home'&&!G.pending)VIEWS.home()}
   if(S.v==='flip.toss'&&now>=S.land)go('flip.end',{got:played('flip')});
-  if(S.v==='fetch.dig'&&now>=S.until){ping.hop=now+700;if(S.kind!=='own')seen([S.tries[S.n]]);go('fetch.one')}
+  if(S.v==='fetch.dig'&&now>=S.until){ping.hop=now+700;if(S.kind!=='own'&&S.tries.length)seen([S.tries[S.n]]);go('fetch.one')}
   if(S.v==='ask.roll'&&now>=S.until){snd.win();ping.hop=now+700;go('ask.end',{got:played('ask')})}
   if(G.visitor&&!visitor()&&S.v==='home'){G.visitor=null;draw()}
   clock();if(!document.hidden)paint()}
@@ -388,6 +416,7 @@ function step(){tick++;const now=Date.now();
 const usable=s=>s&&VIEWS[s.v]&&!(/^draw\.(time|run|show|niki)/.test(s.v)&&!s.card)&&!(s.v==='draw.cards'&&!s.cards?.[0]?.rule)&&!(/^fetch\.(dig|one)$/.test(s.v)&&!s.tries);
 function start(){
   try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){G={...G,...o.G};if(!SCENES.includes(G.scene))G.scene='park';if(usable(o.S)&&(Date.now()-o.at<3*3600e3||o.S.v.startsWith('draw.')))S=o.S}}catch{}
+  try{const l=JSON.parse(localStorage.getItem(KEY+'-films')||'[]');if(Array.isArray(l))films=l}catch{}
   catchUp();speak();
   // The very first time, the players introduce themselves
   if(!G.cast.at){if(!S.first)S={v:'players',who:'a',first:1}}else if(S.v==='home')S={v:'home',hi:true};

@@ -7,7 +7,8 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 html{-webkit-text-size-adjust:100%;background:var(--ink)}
-body{margin:0;font-variant-ligatures:none;color:var(--white);font:18px/1.35 "Pixelify Sans","Courier New",monospace}
+/* The font joins "fi" into a shape that reads as an A. This must come after font, which resets it */
+body{margin:0;color:var(--white);font:18px/1.35 "Pixelify Sans","Courier New",monospace;font-variant-ligatures:none}
 canvas{image-rendering:pixelated;display:block}
 #c{position:fixed;left:0;top:0}
 #app{position:relative;height:100%;height:100dvh;max-width:520px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -66,6 +67,7 @@ input::placeholder{color:#a898b4;opacity:1}
 .name button{min-height:64px}
 .note{margin:0;padding:8px 12px;color:var(--dim);font-size:16px}
 .idea{margin:0;padding:14px;border:3px solid var(--white);font-size:26px;line-height:1.15;text-align:center;font-weight:600;overflow-wrap:anywhere;color:var(--yellow)}
+.mins{text-align:center}
 .gift{display:grid;justify-items:center}
 .news{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--yellow);font-size:18px;text-align:start}
 .film .news{margin-top:10px}
@@ -118,6 +120,7 @@ noscript{position:fixed;inset:0;display:grid;place-items:center;padding:24px;tex
   #ui>.idea,#ui>.side,#ui>.note{flex-basis:100%}
   #ui>button:only-child{flex-grow:0;flex-basis:420px}
   #ui>.two:only-child,#ui>.three:only-child{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  #ui>.moods{flex-basis:100%;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   #ui>.three{flex:3 1 560px;grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
   #ui>.done{position:static;min-width:240px;flex-basis:240px}
   #ui>.note:has(+.chips){flex-basis:200px}

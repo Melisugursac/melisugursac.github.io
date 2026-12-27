@@ -2,9 +2,145 @@
 // Le parole tra {parentesi graffe} le riempie il gioco: lasciale come sono.
 {
 // Un'idea che comincia con + ha bisogno di almeno due persone. Niki la salta quando si gioca da soli.
-const WATCH = `La città incantata|Paddington 2|Grand Budapest Hotel|Cena con delitto|Everything Everywhere All at Once|La storia fantastica|Il favoloso mondo di Amélie|Ratatouille|Selvaggi in fuga|Vita da vampiro|Parasite|Ritorno al futuro|L’isola dei cani|Il mio vicino Totoro|Signori, il delitto è servito|Jurassic Park|The Truman Show|Coraline e la porta magica|A qualcuno piace caldo|Stregata dalla luna|Alien|Mamma Mia!|Spider-Man: Un nuovo universo|Campioni di razza|La finestra sul cortile|Hong Kong Express|Cantando sotto la pioggia|Kiki: consegne a domicilio|Il quinto elemento|Galaxy Quest|Wallace & Gromit: I pantaloni sbagliati|Little Miss Sunshine|Scappa: Get Out|School of Rock|Piume di struzzo|Un film su una rapina|Un documentario con le balene|+Un film dell’anno in cui è nata una persona di voi due|+Un film in una lingua che non parlate|Il primo episodio di qualcosa di nuovo|Tre episodi di una vecchia serie preferita|Un film in bianco e nero|Un pessimo film catastrofico|Una gara di torte|Uno spettacolo comico|Il film di un concerto|Un musical, cantare è permesso|Un giallo, con ipotesi ad alta voce|Un film d’animazione per grandi|Un film sotto i 90 minuti|Un film con un cane|Un film che amavi a dieci anni|Un documentario su qualcosa di minuscolo|Un film in tribunale|Un western|+Un film che l’altra persona deve assolutamente vedere|Cortometraggi finché arriva il sonno|Un programma di viaggi, poi si organizza il viaggio|Un film di paura a luci spente|Un quiz, contando i punti|Un film nello spazio|Una commedia romantica con la scena in aeroporto|Un film di chi non hai mai visto niente|Un film scelto solo dalla locandina`.split('|');
+// f divertente, c rilassante, e avvincente, s di paura, b breve, n diverso. Poi |, poi il titolo. Stesso ordine dell'inglese. I film delle liste di IMDb non possono stare qui, vedi films.js.
+const WATCH = `c|La città incantata
+fc|Paddington 2
+f|Grand Budapest Hotel
+fe|Cena con delitto
+fe|Everything Everywhere All at Once
+fc|La storia fantastica
+c|Il favoloso mondo di Amélie
+c|Ratatouille
+fc|Selvaggi in fuga
+fs|Vita da vampiro
+se|Parasite
+fe|Ritorno al futuro
+c|L’isola dei cani
+cb|Il mio vicino Totoro
+f|Signori, il delitto è servito
+es|Jurassic Park
+c|The Truman Show
+s|Coraline e la porta magica
+f|A qualcuno piace caldo
+c|Stregata dalla luna
+se|Alien
+fc|Mamma Mia!
+e|Spider-Man: Un nuovo universo
+fb|Campioni di razza
+se|La finestra sul cortile
+cn|Hong Kong Express
+c|Cantando sotto la pioggia
+c|Kiki: consegne a domicilio
+e|Il quinto elemento
+fe|Galaxy Quest
+fbe|Wallace & Gromit: I pantaloni sbagliati
+fc|Little Miss Sunshine
+s|Scappa: Get Out
+f|School of Rock
+f|Piume di struzzo
+s|The Others
+s|Il sesto senso
+s|A Quiet Place
+fs|Ghostbusters
+fs|Beetlejuice
+fcb|Toy Story
+fcb|Fantastic Mr. Fox
+cb|Frances Ha
+e|Un film su una rapina
+cn|Un documentario con le balene
+n|+Un film dell’anno in cui è nata una persona di voi due
+n|+Un film in una lingua che non parlate
+nb|Il primo episodio di qualcosa di nuovo
+cb|Tre episodi di una vecchia serie preferita
+n|Un film in bianco e nero
+fe|Un pessimo film catastrofico
+cb|Una gara di torte
+fb|Uno spettacolo comico
+n|Il film di un concerto
+fc|Un musical, cantare è permesso
+e|Un giallo, con ipotesi ad alta voce
+n|Un film d’animazione per grandi
+b|Un film sotto i 90 minuti
+c|Un film con un cane
+c|Un film che amavi a dieci anni
+nb|Un documentario su qualcosa di minuscolo
+e|Un film in tribunale
+e|Un western
+n|+Un film che l’altra persona deve assolutamente vedere
+bn|Cortometraggi finché arriva il sonno
+c|Un programma di viaggi, poi si organizza il viaggio
+s|Un film di paura a luci spente
+fb|Un quiz, contando i punti
+e|Un film nello spazio
+fc|Una commedia romantica con la scena in aeroporto
+n|Un film di chi non hai mai visto niente
+n|Un film scelto solo dalla locandina`.split('\n');
 
-const HANG = `Portare Niki a passeggio in un posto nuovo|Pancake per cena|Cercare i ravioli più buoni a meno di 20 minuti|Picnic sul pavimento del salotto|Andare in un museo e scegliere una cosa da rubare|+Gioco da tavolo, chi perde lava i piatti|Prendere un autobus fino al capolinea|Cucinare un piatto di un paese mai visitato|+In libreria: scegliete un libro l’uno per l’altra|Un gelato, con qualsiasi tempo|Costruire una capanna di coperte|Guardare il tramonto da un posto alto|Fare un puzzle|Un mercatino con pochissimi soldi|Pizza fatta in casa|Andare a nuotare|+Giocare a carte in un bar|Fare i biscotti e regalarne metà|Passeggiata fotografica: solo cose rosse|Karaoke in cucina|+Provare uno sport in cui siete negati|Andare in un vivaio e dare un nome alla pianta|Telefoni spenti, dischi accesi|Scrivere cartoline a tre amici|Trovare un parco giochi e salire sull’altalena|+Inventare un cocktail, anche senza alcol|Prendere il treno fino al paese vicino|Insegnare a Niki un trucco nuovo|Colazione in un posto mai provato|Guardare le stelle con un thermos|Cambiare la disposizione di una stanza|Andare al bowling|+Una playlist insieme, una canzone a testa|Visitare l’edificio più antico della zona|Cioccolata calda e una lunga passeggiata|Vestirsi eleganti per cenare in casa|Andare al cinema senza guardare cosa danno|Preparare una capsula del tempo|Dipingere una piccola cosa in casa|Un bagno lungo e a letto presto|+Chiamare qualcuno che manca a tutti e due|Provare un corso di ceramica|Solo stuzzichini, disposti benissimo|Andare al mercato e cucinare la cosa più bella|Una piccolissima festa da ballo|+Scambiarsi il telefono e fare dieci ritratti|Visitare un acquario|Seguire una strada a caso fino in fondo|+Un cruciverba enorme insieme|Invitare amici con un’ora di preavviso|+Leggere ad alta voce l’uno per l’altra|Riparare quella cosa che rimandi sempre|Minigolf|Andare da qualche parte via acqua|Assaggiare tutti i tè che ci sono in casa|Organizzare un viaggio che ancora non ti puoi permettere|In bici senza meta|+Fare i ravioli insieme|Guardare vecchie foto|Imparare un gioco di prestigio|Mangiare nel posto più affollato|+Tagliarsi i capelli a vicenda, o almeno minacciarlo|Scrivere una canzone sciocca su Niki|Non fare assolutamente niente, apposta`.split('|');
+// i a casa, o fuori. Poi |, poi l'idea. Stesso ordine dell'inglese.
+const HANG = `o|Portare Niki a passeggio in un posto nuovo
+i|Pancake per cena
+o|Cercare i ravioli più buoni a meno di 20 minuti
+i|Picnic sul pavimento del salotto
+o|Andare in un museo e scegliere una cosa da rubare
+i|+Gioco da tavolo, chi perde lava i piatti
+o|Prendere un autobus fino al capolinea
+i|Cucinare un piatto di un paese mai visitato
+o|+In libreria: scegliete un libro l’uno per l’altra
+o|Un gelato, con qualsiasi tempo
+i|Costruire una capanna di coperte
+o|Guardare il tramonto da un posto alto
+i|Fare un puzzle
+o|Un mercatino con pochissimi soldi
+i|Pizza fatta in casa
+o|Andare a nuotare
+o|+Giocare a carte in un bar
+i|Fare i biscotti e regalarne metà
+o|Passeggiata fotografica: solo cose rosse
+i|Karaoke in cucina
+o|+Provare uno sport in cui siete negati
+o|Andare in un vivaio e dare un nome alla pianta
+i|Telefoni spenti, dischi accesi
+i|Scrivere cartoline a tre amici
+o|Trovare un parco giochi e salire sull’altalena
+i|+Inventare un cocktail, anche senza alcol
+o|Prendere il treno fino al paese vicino
+io|Insegnare a Niki un trucco nuovo
+o|Colazione in un posto mai provato
+o|Guardare le stelle con un thermos
+i|Cambiare la disposizione di una stanza
+o|Andare al bowling
+i|+Una playlist insieme, una canzone a testa
+o|Visitare l’edificio più antico della zona
+o|Cioccolata calda e una lunga passeggiata
+i|Vestirsi eleganti per cenare in casa
+o|Andare al cinema senza guardare cosa danno
+i|Preparare una capsula del tempo
+i|Dipingere una piccola cosa in casa
+i|Un bagno lungo e a letto presto
+i|+Chiamare qualcuno che manca a tutti e due
+o|Provare un corso di ceramica
+i|Solo stuzzichini, disposti benissimo
+o|Andare al mercato e cucinare la cosa più bella
+i|Una piccolissima festa da ballo
+io|+Scambiarsi il telefono e fare dieci ritratti
+o|Visitare un acquario
+o|Seguire una strada a caso fino in fondo
+i|+Un cruciverba enorme insieme
+i|Invitare amici con un’ora di preavviso
+i|+Leggere ad alta voce l’uno per l’altra
+i|Riparare quella cosa che rimandi sempre
+o|Minigolf
+o|Andare da qualche parte via acqua
+i|Assaggiare tutti i tè che ci sono in casa
+i|Organizzare un viaggio che ancora non ti puoi permettere
+o|In bici senza meta
+i|+Fare i ravioli insieme
+i|Guardare vecchie foto
+i|Imparare un gioco di prestigio
+o|Mangiare nel posto più affollato
+i|+Tagliarsi i capelli a vicenda, o almeno minacciarlo
+i|Scrivere una canzone sciocca su Niki
+i|Non fare assolutamente niente, apposta`.split('\n');
 
 // livello | cosa disegnare | cosa disegna Niki | il suo tocco (le ultime due parole restano in inglese)
 const PROMPTS = `0|Una lumaca che trasloca|snail|house
@@ -249,6 +385,30 @@ const FETCH = {
   only: 'Ho trovato solo questa.',
   yes: 'Facciamolo',
   no: 'Riportane un’altra (ancora {n})',
+  mood: 'Che voglia c’è stasera?',
+  moods: { f: 'Divertente', c: 'Rilassante', e: 'Avvincente', s: 'Di paura', b: 'Breve', n: 'Diverso' },
+  place: 'Si resta a casa o si esce?',
+  places: { i: 'A casa', o: 'Fuori' },
+  surprise: 'Sorprendici',
+  surpriseAlone: 'Sorprendimi',
+  events: 'Cerca eventi qui vicino',
+  eventsWhere: 'Apre una ricerca web nel browser.',
+  eventsSearch: 'eventi vicino a me questo weekend',
+  films: 'I nostri film',
+  filmsCount: 'I nostri film ({n})',
+  filmsNone: 'Dimmi i film che volete vedere. Li tengo su questo dispositivo.',
+  filmsSome: 'I vostri film sono {n}. Ne riporto uno?',
+  filmGo: 'Portaci un film, Niki',
+  filmType: 'Il titolo di un film',
+  filmFile: 'Aggiungi film da un file',
+  filmFileHint: 'La tua lista di IMDb, o un elenco con un titolo per riga.',
+  filmGot: 'Preso: {t}.',
+  filmAdded: 'Presi! Film nuovi: {n}.',
+  filmNoneNew: 'Lì dentro non ci sono film nuovi.',
+  filmUnread: 'Non riesco a leggere quel file. Prova con un file CSV o di testo.',
+  minutes: '{n} min',
+  imdb: 'Apri su IMDb',
+  noFilms: 'Per questo non ho più niente. Prova con un’altra voglia.',
 };
 
 // Disegna. {t} è cosa disegnare, {r} è la regola.
