@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="case-study.css?v=10">
-<link rel="stylesheet" href="case-coffeehouse.css?v=34">
+<link rel="stylesheet" href="case-coffeehouse.css?v=35">
 <link rel="stylesheet" href="nav.css?v=13">
 <link rel="stylesheet" href="ending.css?v=11">
 <link rel="prefetch" href="index.html">
@@ -41,7 +41,7 @@
         </div>
         <dl class="meta">
           <div><dt>Role</dt><dd>Co-founder, Brand &amp; <br>Product Design, <br>Frontend Development</dd></div>
-          <div><dt>Scope</dt><dd>Product design, UX, UI, <br>design system, <br>React Native frontend</dd></div>
+          <div><dt>Scope</dt><dd>Product strategy, UX, UI, <br>design system, <br>React Native frontend</dd></div>
           <div><dt>Timeline</dt><dd>First version 2022, <br>new version Feb 2027</dd></div>
           <div><dt>Live on</dt><dd>iOS, Android <br>and web</dd></div>
         </dl>
@@ -60,6 +60,12 @@
 <section id="film" aria-label="The app in 35 seconds">
   <div class="wrap">
     <video class="film" src="img/coffeehouse/film.mp4" poster="img/coffeehouse/film-poster.webp" width="1920" height="1080" controls muted playsinline preload="none" aria-label="A 35 second film of the app: find people who love what you love, join their Coffeehouse, get the Token, take part in the Channel and build a collection"></video>
+  </div>
+</section>
+
+<section class="ask" id="question">
+  <div class="wrap">
+    <h2 class="rv">How do you build a social network around an idea people don’t know yet?</h2>
   </div>
 </section>
 
@@ -82,13 +88,24 @@
   <div class="wrap">
     <h2 class="rv">It was a social network, but it didn’t look like one.</h2>
     <p class="lead rv d1">We weren’t making a financial product look more social. We were clarifying a social product whose mechanics had made it look financial.</p>
-    <h3 class="rv paths__h">What should people see first?</h3>
+    <div class="jobs rv">
+      <div>
+        <h3>A Token does two jobs</h3>
+        <p>It makes you a member, and its price can change. Show the price too much and Coffeehouse feels financial. Hide it and people can’t see how joining works.</p>
+      </div>
+      <div class="jobs__pic" role="img" aria-label="The $FILM Token: it makes you a member of The Film Club, and its price is 11.80 Coins, up 8.1% today">
+        <span class="yes">Member of The Film Club</span>
+        <span class="tok"><img src="img/coffeehouse/ch-film.webp" alt="" loading="lazy"><b>$FILM</b></span>
+        <span class="num">11.80 Coins <i>+8.1% today</i></span>
+      </div>
+    </div>
+    <h3 class="rv paths__h">So what should people see first?</h3>
     <ol class="paths">
       <li class="rv"><div class="bit"><img src="img/coffeehouse/app-post.webp" width="724" height="760" alt="A post by clararossi in The Reading Room" loading="lazy"></div><h4>First, a social network</h4><p>You discover people through shared interests.</p></li>
       <li class="rv d1"><div class="bit"><img src="img/coffeehouse/app-page.webp" width="722" height="647" alt="The card of Slow Makers, with its host and 86 members" loading="lazy"></div><h4>Then, a community</h4><p>Each Coffeehouse is a place where people gather.</p></li>
       <li class="rv d2"><div class="bit"><img src="img/coffeehouse/app-amount.webp" width="708" height="814" alt="The card where people choose how many Coins to spend" loading="lazy"></div><h4>Then, a membership</h4><p>A Token is how you join.</p></li>
     </ol>
-    <p class="lead rv mine">I helped reshape how the product explained itself, how people discovered and joined Coffeehouses, and how the whole experience was expressed and built.</p>
+    <p class="lead rv mine">With my co-founder I defined what Coffeehouse is and how membership works. I designed its structure, words, brand and interface, and built the frontend.</p>
   </div>
 </section>
 
@@ -132,10 +149,11 @@
     <p class="chap"><b>3</b>They didn’t know what would happen next</p>
     <h2>Explain membership before payment.</h2>
     <p class="lead">The flow explains what membership includes before asking people to join.</p>
-    <div class="gallery three">
+    <div class="gallery four">
       <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/film-join.webp?v=3" alt="The Join Coffeehouse screen: the Token price, 120 members, the choice to buy or add to the Watchlist, and a list of what members get" loading="lazy"><div class="choose"><span style="background-image:url(img/coffeehouse/film-join-free.webp)"></span><i></i></div></div></div><h3>What membership opens</h3><p>A plain list of what members get, next to the price. Not ready? The Watchlist is free.</p></div>
       <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/film-amount.webp?v=2" alt="The payment screen: 20 Coins, the Tokens they buy, the 10 percent that goes to the host and the total" loading="lazy"></div></div><h3>What it costs</h3><p>There is no fixed amount: whatever people choose makes them members. They see what goes to the host before they confirm.</p></div>
       <div class="item rv d2"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/film-member.webp?v=3" alt="The welcome screen: You’re in, with the latest post from the Channel" loading="lazy"></div></div><h3>What happens after</h3><p>Members land on the latest conversation, ready to take part.</p></div>
+      <div class="item rv d3"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/film-leave.webp" alt="The sheet that opens when someone sells all their Tokens: Leave The Film Club? You lose the Channel and the members-only Series, and it leaves your Collection. You can join again anytime." loading="lazy"></div></div><h3>What leaving means</h3><p>Selling all your Tokens means leaving, so the app says it before you confirm.</p></div>
     </div>
   </div>
 </section>
@@ -144,7 +162,7 @@
   <div class="wrap">
     <p class="chap">Building a consistent product</p>
     <h2 class="rv">One language, from the logo to the last button.</h2>
-    <p class="lead rv d1">I worked with my co-founder to define the product, designed its brand and interface as one system, and built the frontend in React Native with Expo and TypeScript. A teammate developed the backend.</p>
+    <p class="lead rv d1">I designed the brand and interface as one system and built the frontend in React Native with Expo and TypeScript. A teammate developed the backend.</p>
 
     <div class="sys">
       <div class="p draw half rv">
