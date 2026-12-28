@@ -340,33 +340,14 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
   .tone .screen{border-radius:22px}
   .tone figcaption{font-size:14px}
 }
-/* the join card people can try */
-.try{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:64px;align-items:center;margin-top:72px;padding:56px 64px;border-radius:28px;background:#f7e6d6}
-.try__say p{max-width:20em;margin:14px 0 0;font-size:20px;line-height:1.5}
-.try__card{display:grid;grid-template-columns:minmax(0,1fr);padding:24px;border-radius:28px;background:#fff;box-shadow:0 18px 40px -18px rgb(90 50 20/.35);font-size:16px}
-.try__top{display:flex;gap:14px;align-items:center;margin-bottom:22px}
-.try__top img{width:60px;height:60px;border-radius:18px;border:3px solid #fff;box-shadow:0 3px 10px rgb(54 89 102/.25);transform:rotate(-3deg)}
-.try__top span{color:#626f7a;font-size:15px}.try__top b{display:block;color:#3b3a40;font-size:18px;font-weight:600}
-.try fieldset{margin:0;padding:0;border:0}.try legend{margin-bottom:12px;padding:0;font-weight:600}
-.try__pick{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:26px;background:#e2e8ee}
-.try__pick label{position:relative;cursor:pointer}
-.try__pick input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-.try__pick span{display:grid;place-items:center;height:44px;border-radius:22px;font-weight:600;transition:background-color .18s ease-out,box-shadow .18s ease-out}
-.try__pick input:checked+span{background:#fff;box-shadow:0 2px 8px rgb(54 89 102/.18)}
-.try__pick input:focus-visible+span{outline:3px solid #3b3a40;outline-offset:2px}
-.try__own{display:flex;align-items:center;gap:10px;margin:14px 0 18px;padding:0 20px;height:64px;border:1px solid #7e8d9b;border-radius:20px;color:#626f7a}
-.try__own:focus-within{border-color:#3b3a40;box-shadow:0 0 0 2px #3b3a40}
-.try__own input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;color:#3b3a40;font:600 26px/1 var(--font);font-variant-numeric:tabular-nums}
-.try dl{margin:0}.try dl div{display:flex;justify-content:space-between;padding:6px 0}.try dt{color:#626f7a}.try dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
-.try__err{min-height:1.5em;margin:4px 0 8px;color:#b83a31;font-size:15px}
-.try button{width:100%;height:52px;border:0;border-radius:26px;font:600 16px/1 var(--font);cursor:pointer;transition:transform .16s ease-out;-webkit-tap-highlight-color:transparent}
-.try button:active{transform:scale(.98)}.try button:focus-visible{outline:3px solid #3b3a40;outline-offset:3px}
-.try__go{color:#fff;background:#bd5528}.try__again{color:#3b3a40;background:#e2e8ee;box-shadow:inset 0 0 0 1px #7e8d9b}
-.try__a,.try__b{grid-area:2/1}.try__a[inert]{visibility:hidden}
-.try__b:not([hidden]){display:grid;align-content:center;text-align:center;animation:tryin .32s cubic-bezier(.2,.8,.3,1)}
-.try__b h4{margin:0 0 10px;font:400 48px/1 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;outline:0}.try__b p{margin:0 auto 28px;max-width:17em;line-height:1.5}
-@keyframes tryin{from{opacity:0;transform:translateY(12px)}}
-@media (prefers-reduced-motion:reduce){.try__b:not([hidden]){animation:none}.try *{transition:none!important}}
+/* how the amount card was designed */
+.ixd{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:72px;align-items:center;margin-top:72px;padding:56px 64px;border-radius:28px;background:#f7e6d6}
+.ixd>img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 18px 40px -18px rgb(90 50 20/.35)}
+.ixd dl{display:grid;grid-template-columns:1fr 1fr;gap:28px 36px;margin:32px 0 0}
+.ixd dt{font-weight:600;font-size:18px}.ixd dd{margin:6px 0 0;font-size:17px;line-height:1.45}
+/* what I did */
+.did{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;list-style:none;margin:44px 0 0;padding:0}
+.did li{padding-top:16px;border-top:2px solid #3b3a40;font-size:17px;line-height:1.45}.did b{display:block;margin-bottom:4px;font-size:18px;font-weight:600}
 /* accessibility */
 .acc ul,.hand ol{list-style:none;margin:36px 0 0;padding:0}
 .acc ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -391,12 +372,11 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .hand figure{margin:0;padding:28px;border-radius:20px;background:#fff;box-shadow:0 12px 28px -14px rgb(54 89 102/.3)}
 .hand figcaption{font-weight:600;font-size:18px}.hand dl{margin:14px 0 0}.hand dl div{padding:16px 0 0;margin-top:16px;border-top:1px solid #d0d8e0}.hand dt{color:#626f7a;font-size:15px}.hand dd{margin:4px 0 0;font-size:17px;line-height:1.45}
 @media (max-width:1100px){
-  .try{gap:36px;padding:40px 36px}.sys .hand{grid-template-columns:minmax(0,1fr);gap:36px}
+  .ixd{gap:40px;padding:40px 36px}.ixd dl{grid-template-columns:minmax(0,1fr);gap:20px}.did{grid-template-columns:1fr 1fr}.sys .hand{grid-template-columns:minmax(0,1fr);gap:36px}
   .plat__s{grid-template-columns:repeat(2,minmax(0,220px));justify-content:center}.plat .web{grid-column:1/-1}
 }
 @media (max-width:860px){
-  .try{grid-template-columns:minmax(0,1fr);padding:28px 18px 18px;margin-top:48px;gap:24px}.try__say{padding:0 6px}.try__card{padding:20px 16px;width:100%;max-width:420px;margin:0 auto}
-  .try__say p{font-size:18px}
+  .ixd{grid-template-columns:minmax(0,1fr);gap:28px;padding:18px 18px 28px;margin-top:48px}.ixd>img{max-width:420px;margin:0 auto}.ixd>div{padding:0 6px}
   .acc ul{grid-template-columns:minmax(0,1fr)}.acc__v{height:170px}
   .plat__s{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
   .plat .phone{max-width:220px;margin:0 auto}
@@ -404,3 +384,4 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 @media (max-width:480px){.hand ol{gap:18px 16px}.hand figure{padding:20px}.acc__c span{font-size:13px;padding:0 11px}}
 @media (max-width:1100px){.sys .own{grid-template-columns:minmax(0,1fr)}}
 .sys h3{text-wrap:balance}
+@media (max-width:480px){.did{gap:22px 16px}.did li{font-size:16px}}
