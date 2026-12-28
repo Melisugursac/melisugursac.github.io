@@ -34,7 +34,7 @@
     e.preventDefault();
     if (!amount()) { $('#tryE').textContent = 'Type a number of Coins, from 1.'; own.setAttribute('aria-invalid', 'true'); own.focus(); return; }
     const n = amount();
-    $('#tryY').textContent = `You joined Slow Makers with ${n} ${n === 1 ? 'Coin' : 'Coins'}, and the host got ${(n - n / 1.1).toFixed(2)} of it.`;
+    $('#tryY').textContent = `You joined Slow Makers with ${n} ${n === 1 ? 'Coin' : 'Coins'}. ${(n - n / 1.1).toFixed(2)} went to the host.`;
     a.inert = true; b.hidden = false; b.querySelector('h4').focus({ preventScroll: true });
   });
   $('.try__again').addEventListener('click', () => { b.hidden = true; a.inert = false; own.focus({ preventScroll: true }); own.select(); });
