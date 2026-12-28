@@ -310,5 +310,35 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
   .words s{font-size:24px}
   .words dd{margin-top:10px;font-size:18px}
 }
+/* phones: every mock is seen whole, two side by side, and nothing scrolls sideways or traps the finger */
 @media (max-width:760px){
+  .gallery:has(.item),.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px;margin:36px 0 0;padding:0;overflow:visible}
+  .split{margin-top:0}
+  .split__say{grid-column:1/-1}
+  .gallery .item,.split figure{width:auto;max-width:none;margin:0}
+  .gallery .item .phone,.split .phone,.kit .phone{width:100%;max-width:220px;border-radius:27px;padding:5px;box-shadow:0 18px 32px -14px rgb(20 24 28/.4),0 6px 14px -6px rgb(20 24 28/.22)}
+  .split .phone,.kit .phone{margin:0 auto}
+  .gallery .item .screen,.split .screen,.kit .screen{border-radius:22px}
+  .chapter .gallery h3{font-size:25px;margin-top:4px}
+  .gallery .item{gap:10px}
+  .gallery .item p,.split figure p{font-size:15px}
+  .split figcaption{margin-bottom:12px;font-size:15px}
+  .split figure p{margin-top:16px}
+  .ring{border-width:2px}
+  .goals .bit{height:auto;padding:20px 40px}
+  .goals .bit img{display:block;width:100%;height:auto}
+  /* the third phone sits beside its words */
+  .gallery.three .item:last-child{grid-column:1/-1;display:grid;grid-template-columns:subgrid;grid-template-rows:auto auto;align-items:start;column-gap:16px}
+  .gallery.three .item:last-child .phone{grid-row:1/3}
+  .gallery.three .item:last-child h3{align-self:end}
+  .sys .kit{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;padding:24px 18px 28px}
+  .kit__say{grid-column:1/-1;padding:0 6px}
+  .kit figure,.kit .android{width:auto;margin:0}
+  .kit .android .phone{border-radius:21px}
+  .kit .android .screen{border-radius:16px}
+  .hero-phones{height:500px}
+  .hero-phones .p2{width:200px;margin-left:-100px;bottom:32px;translate:none!important;border-radius:33px;padding:7px}
+  .hero-phones .p2 .screen{border-radius:27px}
 }
+@media (min-width:761px) and (max-width:980px){.gallery.three .item{width:auto;min-width:0}}
+@media (max-width:350px){.spec em{display:none}}
