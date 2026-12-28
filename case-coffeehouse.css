@@ -105,6 +105,7 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .b{display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 20px;border-radius:999px;font:500 15px/20px var(--font);white-space:nowrap}
 .b .ic{font-size:18px}
 .b.m{height:40px;padding:0 16px}.b.s{height:32px;padding:0 12px}
+.gho{color:#3b3a40;background:#fff;border:1.5px solid #3b3a40}.ter{color:#3b3a40;background:#e2e8ee;border:1px solid #7e8d9b}.dan{color:#fff;background:#cf483e}.off{color:#626f7a;background:#e2e8ee}
 .pri{color:#fff;background:linear-gradient(170deg,#f96541 37%,#ee3d50 95%);box-shadow:0 8px 14px rgb(249 101 65/.22)}
 .sec2{background:#3b3a40;color:#fff}.ter{background:#e2e8ee;border:1.5px solid #6d6c78}
 .pair{background:#d5dde5}.gho{background:#fff;border:1.5px solid #3b3a40}.dan{background:#cf483e;color:#fff}
@@ -342,3 +343,46 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 }
 @media (min-width:761px) and (max-width:980px){.gallery.three .item{width:auto;min-width:0}}
 @media (max-width:350px){.spec em{display:none}}
+
+/* colours from the picture, and what each button is for */
+.sys .tone{display:grid;grid-template-columns:minmax(0,1fr) 250px 250px;gap:0 36px;align-items:center;background:color-mix(in srgb,var(--bg) 55%,#fff);transition:background-color .26s ease-out}
+.tone__say>p{max-width:30em}
+.tone__pick{display:flex;gap:12px;margin:28px 0 20px}
+.tone__pick button{flex:0 1 76px;min-width:0;padding:4px;border:0;border-radius:22px;background:#fff;box-shadow:0 3px 10px rgb(54 89 102/.2);cursor:pointer;outline:3px solid transparent;outline-offset:3px;transition:transform .16s ease-out;-webkit-tap-highlight-color:transparent}
+.tone__pick button:active{transform:scale(.96)}
+.tone__pick button[aria-pressed=true]{outline-color:var(--btn)}
+.tone__pick button:focus-visible{outline-color:#3b3a40}
+.tone__pick img{display:block;width:100%;height:auto;border-radius:18px}
+.tone__why{min-height:3.2em}.tone__why b{display:block;font-weight:600}
+.tone__set{display:flex;gap:12px 24px;list-style:none;margin:16px 0 0;padding:0;font-size:15px}
+.tone__set li{display:flex;align-items:center;gap:10px}
+.tone__set i{display:grid;place-items:center;width:56px;height:44px;border-radius:14px;font:600 17px/1 var(--font);transition:background-color .26s ease-out}
+.tone__say{align-self:end}.tone__note{grid-column:1;align-self:start;margin-top:22px}.tone__note p{max-width:30em;margin:0 0 12px}
+.tone figure{margin:0;grid-row:1/3}@media (min-width:1101px){.tone .f1{grid-column:2}.tone .f2{grid-column:3}}
+.tone figcaption{margin-bottom:14px;text-align:center;font-weight:600;font-size:15px}
+.tone .phone{width:100%;border-radius:40px;padding:8px}
+.tone .screen{border-radius:32px;background-size:cover}
+.jobs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.jobs li{display:grid;justify-items:start;align-content:start;font-size:15px}
+.jobs__list b{margin-top:18px;font-size:17px;font-weight:600}
+.jobs__list p{margin:4px 0 0;font-size:15px}
+.jobs h4{margin:40px 0 20px;padding-top:32px;border-top:1px solid #d8dfe4;font:600 17px/1.3 var(--font)}
+.states li{gap:12px}.states .b{width:132px;justify-content:center}
+.dn{background:linear-gradient(170deg,#e04a1e 37%,#d0283c 95%);box-shadow:none}
+.spin{width:20px;height:20px;border:2px solid rgb(255 255 255/.4);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{rotate:1turn}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+@media (min-width:761px) and (max-width:1100px){.sys .tone{grid-template-columns:repeat(2,minmax(0,250px));justify-content:center;row-gap:28px}.tone__say,.tone__note{grid-column:1/-1}.tone__note{margin:0}.tone figure.tone__f{grid-row:auto}.jobs ul{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .sys .tone{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;padding:24px 18px 28px}
+  .tone__say,.tone__note{grid-column:1/-1;padding:0 6px}.tone__note{margin:0}.tone figure.tone__f{grid-row:auto}
+  .tone__set{gap:14px}.tone__set i{width:46px;height:40px}
+  .tone__pick{gap:10px}
+  .tone__pick button{border-radius:18px}.tone__pick img{border-radius:14px}
+  .tone .phone{max-width:220px;margin:0 auto;border-radius:27px;padding:5px;box-shadow:0 18px 32px -14px rgb(20 24 28/.4),0 6px 14px -6px rgb(20 24 28/.22)}
+  .tone .screen{border-radius:22px}
+  .jobs ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+  .jobs__list .b{padding:0 13px;font-size:14px}
+  .states .b{width:100%;max-width:140px}
+}
+@media (max-width:350px){.tone__set{gap:10px;font-size:13px}.tone__set i{width:36px;height:34px}.tone__set li{gap:6px}.jobs .jobs__list{grid-template-columns:1fr}.tone figcaption{font-size:13px}}

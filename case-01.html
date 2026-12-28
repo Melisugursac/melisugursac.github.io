@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="case-study.css?v=10">
-<link rel="stylesheet" href="case-coffeehouse.css?v=39">
+<link rel="stylesheet" href="case-coffeehouse.css?v=40">
 <link rel="stylesheet" href="nav.css?v=13">
 <link rel="stylesheet" href="ending.css?v=11">
 <link rel="prefetch" href="index.html">
@@ -66,7 +66,7 @@
 <section class="chapter" id="product">
   <div class="wrap">
     <h2 class="rv">Find your people, then join in.</h2>
-    <p class="lead rv d1">Sophie loves film photography, so she opens The Film Club. Anyone can look around for free. To join the conversation, you buy its Token.</p>
+    <p class="lead rv d1">Say you love film photography. On Coffeehouse you find The Film Club and look around for free. To join the conversation, you buy its Token.</p>
     <div class="gallery three">
       <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/first-welcome.webp" alt="The welcome screen: four Coffeehouses with their hosts, and the line Build your collection of Coffeehouses" loading="lazy"></div></div><h3>Meet the hosts</h3><p>The first screen shows Coffeehouses and the people behind them.</p></div>
       <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/first-topics.webp" alt="The last step of signing up: What are you interested in? Photography and Crafts and Making are picked" loading="lazy"></div></div><h3>Pick your interests</h3><p>Choose at least two topics. They shape what you see.</p></div>
@@ -114,7 +114,7 @@
     <h2>Let people look around first.</h2>
     <p class="lead">Who hosts it, who is in it and a preview of the conversation come before any decision. The price is one small line.</p>
     <div class="gallery four">
-      <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/film-page.webp?v=4" alt="The Film Club as a visitor sees it: the host, 120 members, the price on one line and short previews of Channel posts" loading="lazy"></div></div><h3>The Coffeehouse</h3><p>Visitors see the host, the members and short previews of the Channel.</p></div>
+      <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/film-page.webp?v=5" alt="The Film Club as a visitor sees it: the host, 120 members, the price on one line and short previews of Channel posts" loading="lazy"></div></div><h3>The Coffeehouse</h3><p>Visitors see the host, the members and short previews of the Channel.</p></div>
       <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/page-2.webp?v=3" alt="Slow Makers as a member sees it, open on a full post in the Channel" loading="lazy"></div></div><h3>The Channel</h3><p>Members get the full conversation. The Token has its own tab, for when you need it.</p></div>
       <div class="item rv d2"><div class="phone sm"><div class="screen"><img src="img/coffeehouse/series.webp?v=2" alt="Notes from the Kiln, a Series with public and members-only posts" loading="lazy"></div></div><h3>The Series</h3><p>Series organise related content into parts, from short courses to ongoing projects.</p></div>
       <div class="item rv d3"><div class="phone sm"><div class="screen feed"><img class="feed__list" src="img/coffeehouse/journal-list.webp" width="780" height="1895" alt="Three Journal Posts in the feed: a Sneak Peek open to everyone, one for members, and one that costs 10 Coins" loading="lazy"><img src="img/coffeehouse/journal-frame.webp" alt="" loading="lazy"></div></div><h3>The Journal Posts</h3><p>Some are for members, others can be purchased with Coins. Sneak Peeks let everyone preview a Series.</p></div>
@@ -139,10 +139,61 @@
 <section class="chapter" id="system">
   <div class="wrap">
     <p class="chap">Building a consistent product</p>
-    <h2 class="rv">One language, from the logo to the last button.</h2>
+    <h2 class="rv">One system, a different look for every community.</h2>
     <p class="lead rv d1">I defined the product with my co-founder, designed the brand and interface as one system, and built the frontend in React Native with Expo and TypeScript. A teammate developed the backend.</p>
 
     <div class="sys">
+      <div class="p tone rv" style="--btn:#1C8239;--bg:#C9F7D6;--ink:#10411E">
+        <div class="tone__say">
+          <h3>Every Coffeehouse gets its colours from its picture</h3>
+          <p>Hosts can upload any picture. The system finds its main colour and makes a matching button, background and text.</p>
+          <div class="tone__pick" role="group" aria-label="Choose a Coffeehouse picture">
+            <button type="button" aria-pressed="true" aria-label="The Plant Room" data-k="plant" data-say="The leaves give a deep green." data-c="#1C8239,#C9F7D6,#10411E"><img src="img/coffeehouse/ch-plant.webp" width="300" height="300" alt=""></button>
+            <button type="button" aria-pressed="false" aria-label="Market Mornings" data-k="market" data-say="The strawberries give a strong red." data-c="#D23D2D,#F7DCC9,#491812"><img src="img/coffeehouse/ch-market.webp" width="300" height="300" alt=""></button>
+            <button type="button" aria-pressed="false" aria-label="Slow Makers" data-k="slow" data-say="Beige would make a brown button, so it becomes a warm orange." data-c="#BD5528,#F7E0C9,#492E12"><img src="img/coffeehouse/ch-slow.webp" width="300" height="300" alt=""></button>
+            <button type="button" aria-pressed="false" aria-label="Sunday Runners" data-k="run" data-say="The mountains give the blue, and the hill adds a touch of orange." data-c="#2D74D2,#C9DDF7,#122A49"><img src="img/coffeehouse/ch-run.webp" width="300" height="300" alt=""></button>
+            <button type="button" aria-pressed="false" aria-label="Late Keys" data-k="keys" data-say="There is no colour in the picture, so the page stays grey." data-c="#474747,#E0E0E0,#2E2E2E"><img src="img/coffeehouse/ch-keys.webp" width="300" height="300" alt=""></button>
+          </div>
+          <p class="tone__why" aria-live="polite"><b>The Plant Room</b><span>The leaves give a deep green.</span></p>
+          <ul class="tone__set"><li><i style="background:var(--btn);color:#fff">Aa</i>Button</li><li><i style="background:var(--bg);color:var(--ink)">Aa</i>Background</li></ul>
+        </div>
+        <figure class="tone__f f1"><figcaption>Its page</figcaption><div class="phone"><div class="screen"><img data-s="page" src="img/coffeehouse/tone-plant-page.webp" width="640" height="1392" alt="The Coffeehouse page, with its button, tab line and background in the picture’s colours" loading="lazy"></div></div></figure>
+        <figure class="tone__f f2"><figcaption>Buying its Token</figcaption><div class="phone"><div class="screen"><img data-s="join" src="img/coffeehouse/tone-plant-join.webp" width="640" height="1392" alt="The Join screen of the same Coffeehouse, with the button in the same colour" loading="lazy"></div></div></figure>
+        <div class="tone__note"><p>White text stays readable on every button. The rule is tested on all 360 hues.</p><p>These colours appear only on Coffeehouse pages and when you buy or sell a Token. The rest of the app keeps its own.</p></div>
+      </div>
+
+      <div class="p jobs rv">
+        <h3>Every button has one job</h3>
+        <ul class="jobs__list">
+          <li><span class="b pri">New Journal Post</span><b>The main action</b><p>Only one on each screen.</p></li>
+          <li><span class="b gho">New Series</span><b>Its partner</b><p>Sits next to the main action without competing.</p></li>
+          <li><span class="b ter">Add to Watchlist</span><b>An extra option</b><p>Quiet, with an outline so it never looks switched off.</p></li>
+          <li><span class="b dan">Delete</span><b>No way back</b><p>Red is kept for things you can’t undo.</p></li>
+        </ul>
+        <h4>One button, every moment</h4>
+        <ul class="states">
+          <li><span class="b pri">Post</span>Ready</li>
+          <li><span class="b pri dn">Post</span>Pressed</li>
+          <li><span class="b pri"><i class="spin"></i></span>Sending</li>
+          <li><span class="b off">Post</span>Not ready yet</li>
+        </ul>
+      </div>
+
+      <div class="p kit rv">
+        <div class="kit__say">
+          <h3>Designed once, built for both phones</h3>
+          <p>I designed and built a shared button component with three heights, a pill shape and a minimum 44-point touch target.</p>
+          <div class="spec" role="img" aria-label="The New Journal Post button drawn in its three heights, 48, 40 and 32 points. The two smaller ones keep a touch area of 44 points.">
+            <div><i>48</i><span class="b pri">New Journal Post</span></div>
+            <div><i>40</i><span class="b pri m hit">New Journal Post</span></div>
+            <div><i>32</i><span class="b pri s hit">New Journal Post</span><em>44 to touch</em></div>
+          </div>
+          <p>The same system carries through buttons, tabs, chips and stickers on both iOS and Android.</p>
+        </div>
+        <figure class="ios"><figcaption>iOS</figcaption><div class="phone"><div class="screen"><img src="img/coffeehouse/film-page.webp?v=5" alt="The Film Club page on iOS, with a green Join Coffeehouse button and the phone’s own typeface" loading="lazy"></div></div></figure>
+        <figure class="android"><figcaption>Android</figcaption><div class="phone"><div class="screen"><img src="img/coffeehouse/page-android.webp?v=4" alt="The Slow Makers page on Android, with the same button in burnt orange and text in Noto Sans" loading="lazy"></div></div></figure>
+      </div>
+
       <div class="p draw half rv">
         <h3>Drawn from circles</h3>
         <svg viewBox="-70 -90 600 440" role="img" aria-label="The Coffeehouse logo drawn from circles and ellipses">
@@ -162,21 +213,6 @@
         <p class="bayon" aria-hidden="true">Get closer.</p>
         <p>Bayon gives the brand its voice. System type on iOS and Noto Sans on Android keep the interface familiar and readable.</p>
         <div class="dots" aria-hidden="true"><i style="background:#fb8751"></i><i style="background:#f06769"></i><i style="background:#0092ca"></i><i style="background:#3b3a40"></i><i style="background:#f8eee4"></i></div>
-      </div>
-
-      <div class="p kit rv">
-        <div class="kit__say">
-          <h3>Designed once, built for both phones</h3>
-          <p>I designed and built a shared button component with three heights, a pill shape and a minimum 44-point touch target.</p>
-          <div class="spec" role="img" aria-label="The Join Coffeehouse button drawn in its three heights, 48, 40 and 32 points. The two smaller ones keep a touch area of 44 points.">
-            <div><i>48</i><span class="b pri">Join Coffeehouse</span></div>
-            <div><i>40</i><span class="b pri m hit">Join Coffeehouse</span></div>
-            <div><i>32</i><span class="b pri s hit">Join Coffeehouse</span><em>44 to touch</em></div>
-          </div>
-          <p>The same system carries through buttons, tabs, chips and stickers on both iOS and Android.</p>
-        </div>
-        <figure class="ios"><figcaption>iOS</figcaption><div class="phone"><div class="screen"><img src="img/coffeehouse/film-page.webp?v=4" alt="The Film Club page on iOS, with a green Join Coffeehouse button and the phone’s own typeface" loading="lazy"></div></div></figure>
-        <figure class="android"><figcaption>Android</figcaption><div class="phone"><div class="screen"><img src="img/coffeehouse/page-android.webp?v=3" alt="The Slow Makers page on Android, with the same button in burnt orange and text in Noto Sans" loading="lazy"></div></div></figure>
       </div>
 
       <div class="p own rv">
@@ -231,7 +267,7 @@
 <script src="nav.js?v=12"></script>
 <script src="ending.js?v=10"></script>
 <script src="case-study.js?v=11"></script>
-<script src="story.js?v=9"></script>
+<script src="story.js?v=10"></script>
 <script>
 /* the film plays while it is on screen, without sound until someone turns it on; it never restarts by itself */
 (() => {
