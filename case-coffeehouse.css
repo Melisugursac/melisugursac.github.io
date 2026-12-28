@@ -184,7 +184,7 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .journal{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;list-style:none;margin:40px 0 0;padding:44px 36px;border-radius:10px 22px 22px 10px;background:radial-gradient(#d9d3c6 1.200px,transparent 1.400px) 0 0/20px 20px,#fdfaf3;box-shadow:inset 12px 0 14px -12px rgb(20 24 28/.28),0 14px 34px -14px rgb(20 24 28/.3)}
 .journal li{display:grid;grid-template-columns:40% 1fr;align-items:center;background:#fff;filter:drop-shadow(0 3px 6px rgb(54 89 102/.26));border-radius:14px;padding:10px}
 .journal li:nth-child(1){transform:rotate(-3deg)}.journal li:nth-child(2){transform:translateY(16px) rotate(2.500deg)}.journal li:nth-child(3){transform:rotate(1.500deg)}.journal li:nth-child(4){transform:translateY(12px) rotate(-3deg)}.journal li:nth-child(5){transform:rotate(-1.500deg)}.journal li:nth-child(6){transform:translateY(14px) rotate(3deg)}
-.journal img{display:block;width:100%;height:auto;border-radius:9px}
+.journal img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:30%}
 .journal span{display:grid;gap:6px;justify-items:start;margin-left:12px;padding-left:14px;border-left:2px dashed #d5dce1;font-size:14px;line-height:18px;color:#65717b}
 .journal .tk{position:static;transform:rotate(-4deg);font-size:34px;line-height:1.100;margin:0}
 .outcome{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 40px;list-style:none;margin:56px 0 0;padding:0}
