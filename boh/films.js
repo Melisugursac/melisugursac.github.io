@@ -1,6 +1,6 @@
 // The players' own films: reading a file or a typed title, and which mood a film fits. Ported from the phone app (csv.ts, films.ts).
 // The phone app's own film list and its scores come from IMDb, whose terms don't allow publishing them, so they must not be added here.
-{
+(()=>{
 // The column names are the ones IMDb uses when someone exports their list, so an exported list works as it is
 const COLUMNS={id:['const'],title:['title'],it:['italian title'],year:['year'],minutes:['runtime (mins)','runtime'],genres:['genres']};
 
@@ -48,4 +48,4 @@ const MOODS={
   n:f=>f.year>=new Date().getFullYear()-1
 };
 window.FILMS={read,merge,fits:(f,mood)=>!mood||!!MOODS[mood]?.(f),name:(f,lang)=>((lang==='it'&&f.it)||f.title)+(f.year?` (${f.year})`:'')};
-}
+})();

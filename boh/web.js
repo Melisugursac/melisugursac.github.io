@@ -1,5 +1,5 @@
 // The parts that belong to the browser: the Back button, keeping the screen on while drawing, and playing offline.
-{
+(()=>{
 const $=s=>document.querySelector(s);
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
@@ -26,4 +26,4 @@ async function awake(){
 document.addEventListener('visibilitychange',awake);
 new MutationObserver(()=>{sync();awake()}).observe($('#top'),{childList:true});
 sync();awake();
-}
+})();
