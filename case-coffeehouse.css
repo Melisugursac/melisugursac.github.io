@@ -265,7 +265,9 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .chapter .findings h3{font-size:34px}
 .findings p{margin:8px 0 0;font-size:18px;line-height:1.45}
 .chapter .lead,.jobs p{text-wrap:pretty}
-.ask{padding:130px 0 40px}
+.ask{padding:96px 0 0}
+.ask + .chapter{padding-top:64px}
+@media (min-width:761px){.chapter{padding:92px 0}}
 .ask h2{max-width:15em;font-size:88px;line-height:1.02}
 .jobs{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;margin-top:64px}
 .jobs p{margin:16px 0 0;max-width:25em;font-size:20px;line-height:1.5}
@@ -340,7 +342,8 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
   .words dd{margin-top:10px;font-size:18px}
 }
 @media (max-width:760px){
-  .ask{padding:72px 0 0}
+  .ask{padding:64px 0 0}
+  .ask + .chapter{padding-top:48px}
   .ask h2{font-size:48px}
   .jobs{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:44px}
   .jobs p{font-size:18px}
