@@ -42,7 +42,7 @@
           <div><dt>Year</dt><dd>2020</dd></div>
           <div><dt>Duration</dt><dd>3 months</dd></div>
           <div><dt>My role</dt><dd>UX research, branding, <br>UX/UI design</dd></div>
-          <div><dt>Tools</dt><dd>Figma, Sketch, Miro, <br>Illustrator, InVision</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Sketch, Miro, <br>Illustrator</dd></div>
         </dl>
       </div>
       <div class="hero-phones" aria-hidden="true">
@@ -191,39 +191,6 @@
   </div>
 </section>
 
-<!-- ================= ONBOARDING ================= -->
-<section id="onboarding" style="background:#fff">
-  <div class="wrap">
-    <p class="eyebrow rv">Onboarding</p>
-    <h2 class="rv d1">Three screens, three promises.</h2>
-    <p class="lead rv d2">The welcome screens explain what the app is for in one line each: give away, take for free, and find your people. Then people pick their interests so the feed is about them from the first minute.</p>
-    <div class="ob-row">
-      <div class="item rv"><div class="phone"><div class="screen"><img src="img/useless/onb1.webp" alt="Onboarding: Do you have old unwanted stuff? Don’t throw it away!" loading="lazy"></div></div><p><b>Give.</b> Snap a photo and list it.</p></div>
-      <div class="item rv d1"><div class="phone"><div class="screen"><img src="img/useless/onb2.webp" alt="Onboarding: An easy way to get whatever you need for free" loading="lazy"></div></div><p><b>Take.</b> Get what you need for free.</p></div>
-      <div class="item rv d2"><div class="phone"><div class="screen"><img src="img/useless/onb3.webp" alt="Onboarding: Find or create your network of swappers" loading="lazy"></div></div><p><b>Connect.</b> Join groups that share your interests.</p></div>
-      <div class="item rv d3"><div class="phone"><div class="screen"><img src="img/useless/interests.webp" alt="Choose your interests screen with Outdoors and Photography selected" loading="lazy"></div></div><p><b>Personalise.</b> Pick interests to tune the feed.</p></div>
-    </div>
-    <div class="demo-grid">
-      <div class="demo rv">
-        <span class="label">Interaction · Picking interests</span>
-        <div class="stage"><div class="int-grid" id="intGrid"></div></div>
-        <p class="note" id="intNote" aria-live="polite">Tap a few to try it. 2 selected.</p>
-      </div>
-      <div class="demo rv d1 sheetdemo" id="sheetDemo">
-        <span class="label">Interaction · How swapping works</span>
-        <div class="stage">
-          <div class="phone"><div class="screen">
-            <img src="img/useless/home.webp" alt="Home screen">
-            <div class="scrim"></div>
-            <img class="sheet" src="img/useless/how.webp" alt="Bottom sheet explaining the three steps: find it, meet up, swap and rate">
-          </div></div>
-        </div>
-        <div style="display:flex;gap:12px;align-items:center"><button class="btn sm" id="sheetBtn" aria-expanded="false">Show the sheet</button><p class="note">First visit to Home: three steps, then “Got it”.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= CORE FLOW ================= -->
 <section class="flow" id="flow" style="padding-top:40px">
   <div class="wrap">
@@ -279,70 +246,6 @@
   </div>
 </section>
 
-<!-- ================= GAMIFICATION ================= -->
-<section id="points">
-  <div class="wrap two" style="align-items:center">
-    <div>
-      <p class="eyebrow rv">Gamification</p>
-      <h2 class="rv d1">Give to get. Points keep it fair.</h2>
-      <p class="lead rv d2">People like a challenge, and rewards make it stronger. UseLess has its own currency: you earn points by giving and spend them when you take. Achievements unlock new titles and access to more valuable items, so nobody can only take.</p>
-      <div class="gallery" style="justify-content:flex-start;margin-top:40px">
-        <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/useless/badges.webp" alt="Profile badges tab showing swapper levels and achievements" loading="lazy"></div></div><span>Levels &amp; badges</span></div>
-        <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/useless/listing.webp" alt="List your item form with +100 pts on the submit button" loading="lazy"></div></div><span>Listing earns 100 pts</span></div>
-      </div>
-    </div>
-    <div class="demo rv">
-      <span class="label">Interaction · Unlocking Gold</span>
-      <div class="stage" id="pointsStage">
-        <div class="points">
-          <div class="row"><span class="val" id="ptsVal" aria-live="polite">4,500</span><span class="tier" id="tier">Silver Swapper</span></div>
-          <div class="bar"><i id="ptsBar"></i></div>
-          <small class="muted" id="ptsMsg">100 pts to unlock Gold Swapper items</small>
-          <div class="ladder"><div>Beginner<small>0+ pts</small></div><div class="cur" id="lvSilver">Silver<small>1,000+ pts</small></div><div id="lvGold">Gold<small>4,600+ pts</small></div></div>
-        </div>
-      </div>
-      <div style="display:flex;gap:12px;align-items:center"><button class="btn sm" id="ptsBtn">List an item · +100 pts</button><button class="replay" id="ptsReset" hidden>↺ Reset</button></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= NEARBY ================= -->
-<section id="nearby" style="background:#fff">
-  <div class="wrap">
-    <p class="eyebrow rv">Nearby</p>
-    <h2 class="rv d1">Everything on one map.</h2>
-    <p class="lead rv d2">Listed items, events and SwapPoints (local cafés, campuses and shops chosen as meeting places) pinned in your area. Usability testing showed the first vertical list wasn’t intuitive, so the map leads and cards slide underneath.</p>
-    <div class="mapbox rv" id="map" style="margin-top:48px">
-      <div class="tabs" role="group" aria-label="Show on map"><button aria-pressed="true" data-set="events">Events</button><button aria-pressed="false" data-set="spots">SwapPoints</button><button aria-pressed="false" data-set="items">Items</button></div>
-      <div id="pins"></div>
-      <div class="mapcard" id="mapcard" aria-live="polite"><b id="mcT"></b><small id="mcS"></small><div><button class="btn sm" id="mcB">Join</button></div></div>
-      <span class="attrib">Map data © OpenStreetMap contributors, Overture Maps</span>
-    </div>
-    <p class="note muted rv" style="margin-top:14px;font-size:15px">Tap a pin. Pins drop in when the map comes into view.</p>
-    <div class="gallery">
-      <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/useless/events.webp" alt="Nearby screen: events near you on a map" loading="lazy"></div></div><span>Events</span></div>
-      <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/useless/swappoints.webp" alt="Nearby screen: SwapPoints near you" loading="lazy"></div></div><span>SwapPoints</span></div>
-      <div class="item rv d2"><div class="phone sm"><div class="screen"><img src="img/useless/items.webp" alt="Nearby screen: items near you" loading="lazy"></div></div><span>Items</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= COMMUNITY ================= -->
-<section id="community">
-  <div class="wrap">
-    <p class="eyebrow rv">Groups, messages &amp; profile</p>
-    <h2 class="rv d1">The social layer that builds trust.</h2>
-    <p class="lead rv d2">Groups let people share how-tos and tricks about their hobbies, create events and meet the people they swap with. Profiles show swaps, references and reviews, so trust grows with every exchange.</p>
-    <div class="gallery">
-      <div class="item rv"><div class="phone sm"><div class="screen"><img src="img/useless/groups.webp" alt="Groups and feed with your groups and posts" loading="lazy"></div></div><span>Groups &amp; feed</span></div>
-      <div class="item rv d1"><div class="phone sm"><div class="screen"><img src="img/useless/discover.webp" alt="Discover groups suggested for you" loading="lazy"></div></div><span>Discover groups</span></div>
-      <div class="item rv d2"><div class="phone sm"><div class="screen"><img src="img/useless/messages.webp" alt="Messages list with swap status" loading="lazy"></div></div><span>Messages</span></div>
-      <div class="item rv d3"><div class="phone sm"><div class="screen"><img src="img/useless/notifications.webp" alt="Notifications with friend requests" loading="lazy"></div></div><span>Notifications</span></div>
-      <div class="item rv d4"><div class="phone sm"><div class="screen"><img src="img/useless/profile.webp" alt="Profile with swaps, references and friends" loading="lazy"></div></div><span>Profile</span></div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= TESTING ================= -->
 <section id="testing" style="background:#fff">
   <div class="wrap">
@@ -368,6 +271,19 @@
         </nav>
       </div>
       <p class="note">Tap a tab: the pill slides to it. Every tab has a label, and Post stays a dark pill.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ALSO IN THE APP ================= -->
+<section id="also">
+  <div class="wrap">
+    <h2 class="rv">Also in the app</h2>
+    <div class="ob-row">
+      <div class="item rv"><div class="phone"><div class="screen"><img src="img/useless/interests.webp" alt="Choose your interests screen with Outdoors and Photography selected" loading="lazy"></div></div><p><b>Onboarding.</b> Three welcome screens, then people pick their interests.</p></div>
+      <div class="item rv d1"><div class="phone"><div class="screen"><img src="img/useless/badges.webp" alt="Profile badges tab showing swapper levels and achievements" loading="lazy"></div></div><p><b>Points.</b> You earn points by giving and spend them when you take.</p></div>
+      <div class="item rv d2"><div class="phone"><div class="screen"><img src="img/useless/events.webp" alt="Nearby screen: events near you on a map" loading="lazy"></div></div><p><b>Nearby.</b> Items, events and SwapPoints on one map.</p></div>
+      <div class="item rv d3"><div class="phone"><div class="screen"><img src="img/useless/groups.webp" alt="Groups and feed with your groups and posts" loading="lazy"></div></div><p><b>Groups.</b> People share tips about their hobbies, create events and meet who they swap with.</p></div>
     </div>
   </div>
 </section>
@@ -413,7 +329,7 @@
   <div class="wrap">
     <p class="eyebrow rv">Takeaways</p>
     <h2 class="rv d1" style="max-width:20ch">The first concept I created, and the one I feel most attached to.</h2>
-    <p class="lead rv d2">UseLess taught me how to research a problem from scratch and grow my design process around it. It was also where I learned prototyping in InVision and building a design system. Some features I imagined didn’t fit the time I had, and I’d love to explore them next: SwapPoint partnerships with local businesses, and rewards for inviting friends.</p>
+    <p class="lead rv d2">UseLess taught me how to research a problem from scratch and grow my design process around it. It was also where I learned prototyping in Figma and building a design system. Some features I imagined didn’t fit the time I had, and I’d love to explore them next: SwapPoint partnerships with local businesses, and rewards for inviting friends.</p>
     <div style="margin-top:56px" class="rv d3"><div class="logo white" role="img" aria-label="UseLess" style="font-size:56px"><span class="l1" aria-hidden="true">use<span class="bar"></span></span><span class="l2" aria-hidden="true">Le<span class="s2">s<span class="sg">s</span></span></span></div></div>
   </div>
 </section>
@@ -435,7 +351,7 @@
 <script src="nav.js?v=12"></script>
 <script src="ending.js?v=10"></script>
 <script src="case-study.js?v=11"></script>
-<script src="useless.js?v=9"></script>
+<script src="useless.js?v=10"></script>
 <!-- counts visits, without cookies: https://melisugursac.goatcounter.com -->
 <script data-goatcounter="https://melisugursac.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
