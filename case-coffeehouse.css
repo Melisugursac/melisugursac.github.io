@@ -253,30 +253,16 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
   .sys .kit{grid-template-columns:1fr 250px 250px;gap:24px}
   .sys .own{grid-template-columns:1fr 320px;gap:48px}
 }
-/* the test: the 2025 screen beside its three findings; each number and name comes again on the section that answers it */
 .chap b{color:var(--action)}
-.found{display:grid;grid-template-columns:330px 1fr;gap:96px;align-items:center}
-.found figure{margin:0}
-.found figcaption{margin-top:24px;font-weight:600;font-size:17px;line-height:1.4;text-align:center}
-.found .lead{margin-top:18px}
-.findings{display:block;list-style:none;margin:36px 0 0;padding:0}
-.findings li{display:grid;grid-template-columns:44px 1fr;padding:22px 0;border-top:2px solid var(--ink)}
-.findings b{font:400 34px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;color:var(--action)}
-.chapter .findings h3{font-size:34px}
-.findings p{margin:8px 0 0;font-size:18px;line-height:1.45}
 .chapter .lead{text-wrap:pretty}
-.ask{padding:96px 0 0}
-.ask + .chapter{padding-top:64px}
 @media (min-width:761px){.chapter{padding:92px 0}}
-.ask h2{max-width:15em;font-size:88px;line-height:1.02}
-.first__h{margin-top:72px}
-.chapter .first__p{margin-top:10px}
-.against{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0 0}
-.against div{padding:28px 28px 30px;border-radius:32px;background:#f1f3f5}
-.against dt{font:400 34px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor}
-.against dd{margin:10px 0 0;font-size:18px;line-height:1.45}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;margin:48px 0 0;padding:0}
+.goals li{padding:12px 12px 28px;border-radius:32px;background:#f1f3f5}
+.goals h3{display:flex;gap:12px;margin:26px 16px 8px;font-size:34px}
+.goals h3 b{font-weight:inherit;color:var(--action)}
+.goals p{margin:0 16px;font-size:18px;line-height:1.45}
+@media (max-width:980px){.goals{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px}}
 @media (min-width:761px){.gallery.three:has(.item){display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:space-between;gap:32px}.gallery.three .item .phone{width:100%}}
-.mine{margin-top:56px;max-width:32em;font-size:26px;line-height:1.4}
 .split{display:grid;grid-template-columns:1fr 280px 280px;gap:40px;align-items:start}
 .split__say{align-self:center;padding-right:24px}
 .split .lead{margin-top:18px}
@@ -293,17 +279,10 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
   .gallery.four .item .screen{border-radius:33px}
 }
 @media (min-width:981px) and (max-width:1199px){
-  .ask h2{font-size:68px}
-  .found{grid-template-columns:280px 1fr;gap:56px}
   .split{grid-template-columns:1fr 240px 240px;gap:28px}
   .gallery.four:has(.item){gap:20px}
 }
 @media (max-width:980px){
-  .found{grid-template-columns:minmax(0,1fr);gap:48px}
-  .found figure{order:1;width:min(280px,74vw);margin:0 auto}
-  .first__h{margin-top:48px}
-  .against{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}
-  .mine{margin-top:36px;font-size:21px}
   .split{grid-template-columns:minmax(0,1fr);gap:48px}
   .split__say{padding:0}
   .split figure{width:min(280px,74vw);margin:0 auto}
@@ -332,7 +311,4 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
   .words dd{margin-top:10px;font-size:18px}
 }
 @media (max-width:760px){
-  .ask{padding:64px 0 0}
-  .ask + .chapter{padding-top:48px}
-  .ask h2{font-size:48px}
 }
