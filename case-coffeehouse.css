@@ -16,7 +16,9 @@ h2{-webkit-text-stroke-width:.018em;font-size:clamp(44px,5.600vw,76px);line-heig
 .topbar,.meta dt{opacity:1}
 .topbar a.back{color:inherit}
 .wordmark{width:min(100%,380px);height:auto}
-.phone .screen{background:#f1f3f5}
+/* the screen has the exact shape of the app images, so their sides are never cut */
+.phone{aspect-ratio:auto;height:auto}
+.phone .screen{height:auto;aspect-ratio:780/1695;background:#f1f3f5}
 .leave .leave__page{background:#fff}
 .stats{background:none;color:var(--ink);padding-top:0}
 .stats .eyebrow{color:var(--action)}
