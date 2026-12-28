@@ -1,5 +1,7 @@
+// Must run on older iPhones (iOS 13.4 and up): no ??=, Object.hasOwn or .at(),
+// and functions go in (()=>{ })() and not in a bare { }, where Safari of that time loses their variables. The other files too.
 // Boh, the web version: the rules, the scene and the screens. Words are in words-en.js and words-it.js, pictures in art.js.
-{
+(()=>{
 const $=s=>document.querySelector(s), esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
@@ -12,7 +14,7 @@ let G={treats:{},picks:{},recent:[],visitor:null,sound:true,pending:null,scene:'
 // The language chosen in Menu, or else the first one of the phone's that Niki speaks
 const LANGUAGES=[['en','English'],['it','Italiano']];
 let lang='en',T=WORDS.en;
-function speak(){lang=[G.lang,...(navigator.languages||[navigator.language])].map(l=>String(l||'').slice(0,2).toLowerCase()).find(l=>Object.hasOwn(WORDS,l))||'en';T=WORDS[lang];document.documentElement.lang=lang}
+function speak(){lang=[G.lang,...(navigator.languages||[navigator.language])].map(l=>String(l||'').slice(0,2).toLowerCase()).find(l=>Object.keys(WORDS).includes(l))||'en';T=WORDS[lang];document.documentElement.lang=lang}
 const fill=(line,v)=>line.replace(/\{(\w+)\}/g,(all,k)=>v[k]??all);
 // The players' own films have their own place, because a long list would slow down every save
 let films=[];
@@ -40,10 +42,10 @@ const saveCast=()=>{G.cast.at=Date.now();remember();store()};
 
 // Sound: little square-wave blips, only after a tap
 let ac;
-function beep(notes,type='square'){if(!G.sound)return;try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();let t=ac.currentTime+.01;
+function beep(notes,type='square'){if(!G.sound)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();let t=ac.currentTime+.01;
   for(const[f,d]of notes){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.06,t);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d}}catch{}}
 // Two happy yips: each jumps up in pitch, then drops a little. Soft wave, so it never buzzes
-function yip(){if(!G.sound)return;try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();yips(ac,ac.currentTime+.01)}catch{}}
+function yip(){if(!G.sound)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();yips(ac,ac.currentTime+.01)}catch{}}
 function yips(ac,t){for(const[f,at]of[[620,0],[740,.15]]){const o=ac.createOscillator(),g=ac.createGain(),s=t+at;o.type='triangle';
   o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*1.9,s+.045);o.frequency.exponentialRampToValueAtTime(f*1.25,s+.11);
   g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.16,s+.015);g.gain.exponentialRampToValueAtTime(.0001,s+.12);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.13)}}
@@ -185,7 +187,7 @@ function drawRays(mx,my,open,turnBy,gold){ // gold: how far the golden part reac
   const [d,l,n]=(gold?['#6a4198','#8a5cb8','#f8cc4c']:['#1b1426','#2a1f3d','#3a2c4d']).map(hex),{px,ang,far}=rays,near=gold||Math.min(W,H)*.3;
   for(let i=0;i<px.length;i++)px[i]=far[i]>open?0:(ang[i]+turnBy)*14%1<.5?far[i]<near?n:l:d;
   rays.x.putImageData(rays.img,0,0);cx.drawImage(rays.c,0,0)}
-function coinAt(x,y,r,turned){faces??=[coinFace(0),coinFace(1)];
+function coinAt(x,y,r,turned){faces=faces||[coinFace(0),coinFace(1)];
   const c=Math.cos(turned),h=Math.max(1,Math.round(Math.abs(c)*r*2)),w=Math.round(r*2),thick=Math.round(Math.abs(Math.sin(turned))*r*.2),x0=Math.round(x-r),y0=Math.round(y-h/2);
   // the coin's edge: copies of its outline behind the face
   if(thick){for(let k=thick;k>0;k--){const yy=y0-Math.round(thick/2)+k;cx.fillStyle=k===thick?P.k:k%3?P.O:P.b;
@@ -306,7 +308,7 @@ function draw(){
   $('meta[name=theme-color]').content={park:'#8fd4f2',room:'#f7d9b9',beach:'#6d5a9c',night:'#231d56'}[G.scene];
   clock();store();W=0;fit();
 }
-function clock(){const c=$('#clock');if(!c)return;const now=Date.now(),show=t=>{if(c.ariaLabel!==t){c.ariaLabel=t;digits(c.firstChild,t)}};
+function clock(){const c=$('#clock');if(!c)return;const now=Date.now(),show=t=>{if(c.getAttribute('aria-label')!==t){c.setAttribute('aria-label',t);digits(c.firstChild,t)}};
   if(S.mins){const left=(S.end-now)/1000;show(mmss(left));if(left<=0&&S.v==='draw.run'){snd.bark();ping.hop=now+1200;go('draw.show')}}else show(mmss((now-S.start)/1000));
   if(S.swap&&now>=S.swap&&S.v==='draw.run'){while(S.swap<=now)S.swap+=120000;S.line=T.DRAW.swap;snd.bark();ping.hop=now+1200;say(S.line);store()}}
 
@@ -329,9 +331,9 @@ const putAway=slot=>TREATS.forEach(t=>{if(t[1]===slot&&has(t[0])){G.treats[t[0]]
 const fresh=v=>{S={v:'home'};go(v)};
 
 function addFilms(text){const W=T.FETCH,had=films.length;setFilms(FILMS.merge(films,FILMS.read(text)));const n=films.length-had;
-  go('fetch.films',{said:n===1?fill(W.filmGot,{t:filmName(films.at(-1))}):n?fill(W.filmAdded,{n}):W.filmNoneNew})}
+  go('fetch.films',{said:n===1?fill(W.filmGot,{t:filmName(films[films.length-1])}):n?fill(W.filmAdded,{n}):W.filmNoneNew})}
 // A spreadsheet or a picture isn't text. The file never leaves the browser
-async function readFile(file){let text='';try{text=await file.text()}catch{}if(S.v!=='fetch.films')return;
+async function readFile(file){let text='';try{text=await new Response(file).text()}catch{}if(S.v!=='fetch.films')return;
   if(text.includes('\0')||!FILMS.read(text).length)go('fetch.films',{said:T.FETCH.filmUnread});else addFilms(text)}
 
 const DO={
@@ -360,7 +362,7 @@ const DO={
  arrive(k){G.visitor={kind:k,day:today()};snd.bark();ping.hop=Date.now()+1200;S={v:'home',msg:fill(T.VISITOR.hi,{n:T.NAMES[k]})};draw()},
  bye(){const n=label('vis');G.visitor=null;S={v:'home',msg:fill(T.VISITOR.bye,{n})};draw()},
  trick(p){if(busy()){ping.cheer=Date.now()+900;return}
-  const list=[avatar(p),'throw','dance','love'],n=ping.count??={},act=list[(n[p]??=0)%4],words=T.TRICKS[act];ping.act=act;ping.who=p;ping.from=tick;ping.until=Date.now()+3600;
+  const list=[avatar(p),'throw','dance','love'],n=ping.count=ping.count||{},act=list[(n[p]=n[p]||0)%4],words=T.TRICKS[act];ping.act=act;ping.who=p;ping.from=tick;ping.until=Date.now()+3600;
   (snd[act]||snd.trick)();if(S.v==='home'&&!G.pending)say(words[Math.floor(n[p]/4)%words.length].replaceAll('{n}',label(p)));n[p]++},pet(){if(busy()){ping.hop=Date.now()+900;snd.bark();if(S.v==='draw.run')DO.hint();return}
   ping.act=ping.act==='play'?'nap':'play';const nap=ping.act==='nap';ping.until=Date.now()+(nap?12000:4000);(nap?snd.nap:snd.bark)();
   if(S.v==='home'&&!G.pending)say(nap?T.HOME.nap:T.HOME.play)},
@@ -425,4 +427,4 @@ function start(){
 new ResizeObserver(fit).observe($('#scene'));addEventListener('resize',fit);
 document.fonts?.ready.then(()=>draw());
 start();
-}
+})();

@@ -25,4 +25,15 @@
 <script src="films.js"></script>
 <script src="game.js"></script>
 <script src="web.js"></script>
+<script>
+// Too old for the game: say so instead of leaving the page empty. Plain old code, so that every browser can read it
+if (!document.getElementById('ui').firstChild) {
+  var old = document.createElement('p');
+  old.id = 'old';
+  old.innerHTML = /^it/i.test(navigator.language)
+    ? 'Niki non riesce a partire su questo browser.<br>Su iPhone, aggiornalo da Impostazioni &gt; Generali &gt; Aggiornamento software, poi riapri questa pagina.'
+    : 'Niki can\'t start in this browser.<br>On an iPhone, update it in Settings &gt; General &gt; Software Update, then open this page again.';
+  document.body.appendChild(old);
+}
+</script>
 </body></html>
