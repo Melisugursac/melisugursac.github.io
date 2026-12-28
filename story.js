@@ -14,33 +14,28 @@
   addEventListener('resize', paint);
 })();
 
-/* Colours from the picture: tapping a Coffeehouse changes both phones and the colour samples. */
+/* The join card: choose any number of Coins, see what it gives, join. */
 (() => {
-  const box = document.querySelector('.tone');
-  if (!box) return;
-  const picks = [...box.querySelectorAll('button')];
-  const shots = [...box.querySelectorAll('img[data-s]')];
-  const [name, say] = box.querySelector('.tone__why').children;
-  const src = (k, s) => `img/coffeehouse/tone-${k}-${s}.webp`;
-  let latest;
-  const load = () => picks.forEach((b) => shots.forEach((i) => { new Image().src = src(b.dataset.k, i.dataset.s); }));
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '400px' }).observe(box);
-  picks.forEach((b) => b.addEventListener('click', async () => {
-    latest = b;
-    picks.forEach((x) => x.setAttribute('aria-pressed', x === b));
-    const next = shots.map((i) => { const n = new Image(); n.src = src(b.dataset.k, i.dataset.s); return n; });
-    await Promise.all(next.map((n) => n.decode().catch(() => {})));
-    if (latest !== b) return;
-    const [btn, bg, ink] = b.dataset.c.split(',');
-    box.style.setProperty('--btn', btn);
-    box.style.setProperty('--bg', bg);
-    box.style.setProperty('--ink', ink);
-    name.textContent = b.getAttribute('aria-label');
-    say.textContent = b.dataset.say;
-    shots.forEach((i, n) => {
-      i.parentNode.style.backgroundImage = `url("${i.src}")`;
-      i.src = next[n].src;
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) i.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
-    });
-  }));
+  const form = document.getElementById('try');
+  if (!form) return;
+  const $ = (q) => form.querySelector(q);
+  const own = $('#tryN'), radios = [...form.querySelectorAll('[name=n]')], a = $('.try__a'), b = $('.try__b');
+  const amount = () => (/^\d+$/.test(own.value.trim()) ? +own.value : 0);
+  const show = () => {
+    const n = amount(), rest = n / 1.1;
+    $('#tryT').textContent = `${(rest / 4.2).toFixed(2)} Tokens`;
+    $('#tryH').textContent = `${(n - rest).toFixed(2)} Coins`;
+    radios.forEach((r) => { r.checked = +r.value === n; });
+    if (n) { $('#tryE').textContent = ''; own.removeAttribute('aria-invalid'); }
+  };
+  radios.forEach((r) => r.addEventListener('change', () => { own.value = r.value; show(); }));
+  own.addEventListener('input', show);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!amount()) { $('#tryE').textContent = 'Type a number of Coins, from 1.'; own.setAttribute('aria-invalid', 'true'); own.focus(); return; }
+    const n = amount();
+    $('#tryY').textContent = `You joined Slow Makers with ${n} ${n === 1 ? 'Coin' : 'Coins'}, and the host got ${(n - n / 1.1).toFixed(2)} of it.`;
+    a.inert = true; b.hidden = false; b.querySelector('h4').focus({ preventScroll: true });
+  });
+  $('.try__again').addEventListener('click', () => { b.hidden = true; a.inert = false; own.focus({ preventScroll: true }); own.select(); });
 })();
