@@ -463,3 +463,11 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .price{margin-top:100px}.price h3{margin:0}.price>p{max-width:36em;margin:14px 0 0;font-size:20px;line-height:1.5}
 .price .moves{margin-top:36px}.price+.split{margin-top:110px}.split__say h3{margin:0}
 @media (max-width:860px){.coins{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:32px}.coins .bit{height:auto;padding:28px 24px}.coins h3{font-size:28px}.price,.price+.split{margin-top:72px}.price>p{font-size:18px}}
+
+/* one page became two places: 2025 next to the new version */
+.split.three{grid-template-columns:repeat(3,280px);justify-content:space-between;gap:56px 24px}
+.three .split__say{grid-column:1/-1;padding:0}
+.split.three figure{width:100%;max-width:280px;margin:0 auto}
+.three .before{width:116%;margin-left:-8%}
+@media (max-width:1000px){.split.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.split.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}.split.three .was{grid-column:1/-1}.split.three .was{max-width:206px}}
