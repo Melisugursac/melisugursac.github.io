@@ -471,17 +471,15 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 
 /* the three ideas stay at the bottom of the screen while their chapters go by */
 .ideas__bar{position:sticky;z-index:6;bottom:max(24px,env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 24px);margin:0 auto 24px}
-.ideas__bar ol{position:relative;display:flex;gap:4px;margin:0;padding:8px;list-style:none;border-radius:26px;background:#2a292e;box-shadow:0 24px 48px -14px rgb(20 20 24/.6),0 6px 16px -4px rgb(20 20 24/.3)}
-.ideas__bar ol>i{position:absolute;left:0;top:8px;bottom:8px;border-radius:18px;background:#47464d;transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1)}
-.ideas__bar a{position:relative;display:flex;align-items:baseline;gap:10px;padding:13px 24px 20px;border-radius:18px;color:#d3d2d8;font:400 25px/1.1 Bayon,var(--font);-webkit-text-stroke:.018em currentColor;text-decoration:none;white-space:nowrap;transition:color .25s}
-.ideas__bar b{font-weight:inherit;color:var(--coral)}
-.ideas__bar a:hover,.ideas__bar a[aria-current]{color:#fff}
-.ideas__bar a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.ideas__bar a::before,.ideas__bar a::after{content:"";position:absolute;left:24px;right:24px;bottom:11px;height:4px;border-radius:4px;background:rgb(255 255 255/.18)}
-.ideas__bar a::after{background:var(--coral);transform:scaleX(var(--p,0));transform-origin:0 50%}
+.ideas__bar ol{position:relative;display:flex;gap:2px;margin:0;padding:7px;list-style:none;border-radius:99px;background:#fff;box-shadow:0 0 0 1px rgb(59 58 64/.1),0 22px 44px -12px rgb(20 24 28/.42),0 4px 12px -2px rgb(20 24 28/.14)}
+.ideas__bar ol>i{position:absolute;left:0;top:7px;bottom:7px;border-radius:99px;background:#fde8da;transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1)}
+.ideas__bar a{position:relative;display:flex;align-items:center;gap:11px;min-height:48px;padding:0 24px 0 8px;border-radius:99px;color:#59646d;font:600 17px/1.15 var(--font);text-decoration:none;white-space:nowrap;transition:color .25s}
+.ideas__bar b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--ink);font-weight:700;font-size:15px;background:radial-gradient(closest-side,#fff 0 80%,transparent 83%),conic-gradient(#ee5a3a calc(var(--p,0)*1turn),#dfe4e8 0)}
+.ideas__bar a:hover,.ideas__bar a[aria-current]{color:var(--ink)}
+.ideas__bar a:focus-visible{outline:3px solid #0076a4;outline-offset:2px}
 .ideas__bar.js{opacity:0;visibility:hidden;transform:translateY(28px) scale(.92);transition:opacity .25s,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .3s}
 .ideas__bar.js.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-@media (max-width:860px){.ideas__bar ol>i{display:none}.ideas__bar a{padding:12px 16px 19px;font-size:21px;gap:8px;transition:background .25s,color .25s}.ideas__bar a::before,.ideas__bar a::after{left:16px;right:16px}.ideas__bar a[aria-current]{background:#47464d}.ideas__bar a:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (max-width:860px){.ideas__bar ol>i{display:none}.ideas__bar a{padding:0 7px;font-size:16px;transition:background .25s,color .25s}.ideas__bar a[aria-current]{padding-right:20px;background:#fde8da}.ideas__bar a:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (prefers-reduced-motion:reduce){.ideas__bar.js,.ideas__bar ol>i,.ideas__bar a{transition:none}}
 
 /* a title over each flow */
@@ -503,7 +501,7 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .doc.one{grid-template-columns:minmax(0,1fr)}
 #build .split{margin-top:96px}
 @media (max-width:860px){.chapter .flow__h{margin-top:64px}.stages{grid-template-columns:1fr 1fr;font-size:17px}.stage{margin-top:80px}.stage>h3.words__h{margin-top:72px}.say{font-size:18px}.told{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:64px}#build .split{margin-top:72px}}
-@media (max-width:370px){.ideas__bar a{padding:12px 12px 19px;font-size:19px}.ideas__bar a::before,.ideas__bar a::after{left:12px;right:12px}.ideas__bar ol{gap:0}}
+@media (max-width:370px){.ideas__bar a{gap:7px;padding:0 4px;font-size:15px}.ideas__bar a[aria-current]{padding-right:14px}.ideas__bar b{width:30px;height:30px}}
 .moves .key{display:none}
 @media (max-width:760px){.moves .key{display:flex;justify-content:center;gap:20px;font-weight:600}.key span{display:flex;align-items:center;gap:8px}.key i{width:10px;height:10px;border-radius:50%}}
 

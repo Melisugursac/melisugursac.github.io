@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="case-study.css?v=10">
-<link rel="stylesheet" href="case-coffeehouse.css?v=71">
+<link rel="stylesheet" href="case-coffeehouse.css?v=72">
 <link rel="stylesheet" href="nav.css?v=13">
 <link rel="stylesheet" href="ending.css?v=11">
 <link rel="prefetch" href="index.html">
@@ -155,12 +155,12 @@
     <ul class="coins token">
       <li class="rv"><div class="bit"><img src="img/coffeehouse/ticket.webp?v=2" width="720" height="983" alt="The ticket a member shares to invite friends to Slow Makers" loading="lazy"></div><h3>Invite friends</h3><p>Share this ticket. Every new member makes the price go up.</p></li>
       <li class="rv d1"><div class="bit"><img src="img/coffeehouse/grow-own.webp" width="708" height="478" alt="The Token in the Wallet: 4.33 SLOW Token, now worth 21.65 Coins, 3.47 more than before" loading="lazy"></div><h3>See what it’s worth</h3><p>Follow its value in your Wallet, from the day you bought it.</p></li>
-      <li class="rv d2"><div class="bit"><img src="img/coffeehouse/grow-sell.webp" width="708" height="476" alt="Selling a part of the Token: 2 SLOW for 10 Coins" loading="lazy"></div><h3>Sell some, or all of it</h3><p>You get Coins to use anywhere in the app. Keep a part, and you’re still a member. Sell it all, and you leave the Coffeehouse.</p></li>
+      <li class="rv d2"><div class="bit"><img src="img/coffeehouse/grow-sell.webp" width="708" height="476" alt="Selling a part of the Token: 2 SLOW for 10 Coins" loading="lazy"></div><h3>Keep, sell or buy again</h3><p>Sell some and stay a member. Sell all and leave. Use your Coins to buy more Tokens or unlock content anywhere in the app.</p></li>
     </ul>
   </div>
 </section>
 
-<nav class="ideas__bar" aria-label="The three ideas"><ol><li><a href="#join" aria-current="true"><b>01</b><span>Flexible membership</span></a></li><li><a href="#people"><b>02</b><span>One currency</span></a></li><li><a href="#fans"><b>03</b><span>A Token that grows</span></a></li></ol></nav>
+<nav class="ideas__bar" aria-label="The three ideas"><ol><li><a href="#join" aria-current="true"><b>1</b><span>Flexible membership</span></a></li><li><a href="#people"><b>2</b><span>One currency</span></a></li><li><a href="#fans"><b>3</b><span>A Token that grows</span></a></li></ol></nav>
 
 </div>
 
@@ -310,7 +310,7 @@
 <script>
 /* the bar of the three ideas marks the one on screen */
 (() => {
-  /* a dark island: each idea fills up while you read it, and the light behind the current one slides along */
+  /* the ring around each number fills up while you read that idea, and the light behind the current one slides along */
   const bar = document.querySelector('.ideas__bar'), links = [...bar.querySelectorAll('a')], parts = links.map((a) => document.querySelector(a.hash)), light = document.createElement('i');
   bar.classList.add('js'); bar.firstElementChild.prepend(light);
   let now = -1, waiting = false;
