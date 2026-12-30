@@ -408,7 +408,7 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 }
 @media (min-width:761px) and (max-width:980px){.sys .own{grid-template-columns:minmax(0,1fr) 230px;gap:28px}}
 .moves{margin:72px 0 0;padding:40px 48px 36px;border-radius:28px;background:#f1f3f5}
-.moves svg{display:block;width:100%;height:auto;overflow:visible}.moves text{font:600 17px/1 var(--font)}
+.moves svg{display:block;width:100%;height:auto;overflow:visible}.moves text{font:600 16px/1 var(--font)}
 .moves figcaption{margin-top:24px;font-size:17px;text-align:center}
 @media (max-width:760px){.moves{margin-top:44px;padding:28px 16px 22px}.moves text{display:none}.moves circle{r:14px}.moves path{stroke-width:6}.moves figcaption{font-size:15px;margin-top:16px}}
 
