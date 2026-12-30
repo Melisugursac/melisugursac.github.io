@@ -9,7 +9,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:4px}
-.wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(20px,4vw,56px)}
+.wrap{width:100%;max-width:1760px;margin-inline:auto;padding-inline:clamp(20px,3.35vw,56px)}
 .skip{position:absolute;left:-999px;z-index:9}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px}
 h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 .btn{display:inline-block;padding:12px 24px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:17px;line-height:1.5;white-space:nowrap}
@@ -117,6 +117,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 
 /* the text runs up to the photo, so the two read as one */
 .about{grid-template-columns:minmax(0,1fr) clamp(280px,31vw,420px);gap:clamp(24px,3vw,48px);align-items:center;padding-block:clamp(48px,5vw,76px) 0}
+.about__text p{max-width:42em}
 .about img{width:100%;height:auto;mix-blend-mode:multiply}
 .about__text p{font-size:clamp(18px,1.400vw,20px);margin-top:16px;text-wrap:pretty}
 .about__text h2+p{margin-top:22px}
