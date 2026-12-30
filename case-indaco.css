@@ -63,8 +63,12 @@ h3{font-weight:400}
 .live .tap-tab{left:0;top:46%;width:14%;height:17%;border-radius:0 12px 12px 0;transition:translate .6s var(--ease)}
 .open .live .tap-tab{left:38%}
 
-.invite .gallery{margin-top:0;flex-wrap:nowrap}
-.invite .phone.sm{width:236px;border-radius:38px}.invite .phone.sm .screen{border-radius:31px}
+/* the invitation closes the redesign, in a card like the two demos above it */
+.invite{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px clamp(32px,5vw,72px);align-items:center;margin-top:24px;padding:40px clamp(24px,4vw,56px);border-radius:var(--r-l);background:#fff;box-shadow:var(--shadow)}
+.invite .label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.invite h3{font-size:30px;margin-top:14px}.invite p{margin-top:12px;color:var(--ink-2);max-width:44ch}
+.invite .gallery{margin-top:0;flex-wrap:nowrap;gap:24px}
+.invite .phone.sm{width:180px;border-radius:31px;padding:6px}.invite .phone.sm .screen{border-radius:25px}
 .swatches.five{grid-template-columns:repeat(5,1fr)}
 .wf img{height:auto}
 .wf .swipe{display:none}
@@ -84,7 +88,6 @@ h3{font-weight:400}
   .old .home+ol{align-self:center}
 }
 @media (max-width:980px){
-  .invite .gallery{margin-top:8px}
   .site{grid-template-columns:1fr}
   .site figure{height:auto;max-height:560px}
 }
@@ -102,7 +105,8 @@ h3{font-weight:400}
   .matrix{grid-template-columns:1fr;gap:14px;margin-top:40px}
   .matrix .ax{display:none}
   .quad{min-height:0;padding:22px}
-  .invite .gallery .phone.sm{width:210px}
+  .invite{grid-template-columns:minmax(0,1fr);padding:28px 20px 24px}.invite h3{font-size:26px}
+  .invite .gallery{margin:0;padding:0;gap:14px;overflow:visible;justify-content:center}.invite .phone.sm{width:min(150px,36vw);border-radius:27px;padding:5px}.invite .phone.sm .screen{border-radius:22px}
   .swatches.five{grid-template-columns:repeat(5,1fr);gap:8px}
   .swatches.five .sw{height:110px;writing-mode:vertical-rl;padding:0 0 14px;align-items:center;justify-content:flex-end}
   .demo .phone{width:min(260px,100%)}
@@ -111,5 +115,4 @@ h3{font-weight:400}
 /* beside the index the old app has less room, so its four columns share it */
 @media (min-width:1200px) and (max-width:1439px){
   .old{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
-  .invite .gallery{gap:20px}.invite .phone.sm{width:clamp(180px,15.5vw,236px)}
 }

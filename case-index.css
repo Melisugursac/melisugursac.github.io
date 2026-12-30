@@ -2,6 +2,7 @@
    in a bar at the bottom on small ones. The colour bands of these pages stay full width, so the index lies over them. */
 .indexed{position:relative}
 .indexed section[style*="padding-top:40px"]{scroll-margin-top:64px}
+.personas[id]{scroll-margin-top:116px}
 .index{display:none}
 .index ol,.ideas__list ol{margin:0;padding:0;list-style:none}
 .index b,.ideas__list li>b{display:block;font:400 13px/20px var(--font);color:var(--ink-2)}

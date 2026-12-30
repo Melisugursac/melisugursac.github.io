@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case-study.css?v=13">
-<link rel="stylesheet" href="case-index.css?v=1">
+<link rel="stylesheet" href="case-index.css?v=2">
 <link rel="stylesheet" href="nav.css?v=14">
 <link rel="stylesheet" href="ending.css?v=11">
 <link rel="prefetch" href="index.html">
@@ -57,13 +57,13 @@
 
 <main id="main" data-ending="useless">
 <div class="indexed">
-<nav class="index" aria-label="On this page"><ol><li><b>The app</b><ol><li><a href="#overview">The idea</a></li><li><a href="#why">Why freecycle</a></li></ol></li><li><b>My work</b><ol><li><a href="#research">Research</a></li><li><a href="#structure">Structure</a></li><li><a href="#flow">The core flow</a></li><li><a href="#testing">Usability testing</a></li><li><a href="#also">Also in the app</a></li><li><a href="#system">UI kit</a></li></ol></li></ol></nav>
+<nav class="index" aria-label="On this page"><ol><li><b>The idea</b><ol><li><a href="#overview">Where it started</a></li><li><a href="#why">Why it matters</a></li></ol></li><li><b>Research</b><ol><li><a href="#research">What already exists</a></li><li><a href="#people">James and Jane</a></li></ol></li><li><b>Design</b><ol><li><a href="#structure">App structure</a></li><li><a href="#flow">A swap in five steps</a></li><li><a href="#testing">What testing changed</a></li><li><a href="#system">Visual style</a></li></ol></li></ol></nav>
 
 <!-- ================= OVERVIEW ================= -->
 <section id="overview">
   <div class="wrap two">
     <div class="rv">
-      <p class="eyebrow">The idea</p>
+      <p class="eyebrow">Where it started</p>
       <h2>A community built on swapping, not shopping.</h2>
     </div>
     <div class="rv d1">
@@ -83,7 +83,7 @@
 <!-- ================= STATS ================= -->
 <section class="stats" id="why">
   <div class="wrap">
-    <p class="eyebrow rv">Why freecycle?</p>
+    <p class="eyebrow rv">Why it matters</p>
     <h2 class="rv d1">Most of what we throw away still has a life ahead of it.</h2>
     <div class="stat-grid two-up">
       <div class="stat rv"><div class="big"><span data-count="22">0</span>M</div><p>pieces of furniture are thrown away each year in the UK alone. Much of it goes straight to landfill.</p></div>
@@ -96,9 +96,9 @@
 <!-- ================= RESEARCH ================= -->
 <section id="research">
   <div class="wrap">
-    <p class="eyebrow rv">Research</p>
+    <p class="eyebrow rv">What already exists</p>
     <h2 class="rv d1">Nobody combines sharing things with sharing interests.</h2>
-    <p class="lead rv d2">I compared the places people already go to give things away with Couchsurfing, which proved that strangers will trust each other when a community and reviews stand behind them.</p>
+    <p class="lead rv d2">Swapping with a stranger only works if you trust them. I compared the places people already go to give things away with Couchsurfing, which proved that strangers will trust each other when a community and reviews stand behind them.</p>
     <div class="table-wrap rv">
       <table>
         <caption class="sr-only">Competitor analysis: networking and sharing features</caption>
@@ -121,7 +121,7 @@
     </div>
     <p class="insight rv"><strong>Gap:</strong>&nbsp;the freecycle tools have no reviews and no shared interests. Couchsurfing has both, but not for things.</p>
 
-    <div class="personas">
+    <div class="personas" id="people">
       <article class="persona rv">
         <header><img src="img/useless/persona-james.webp" alt="Portrait of James Collins"><div><h3>James Collins</h3><p class="muted" style="font-size:15px">27 · Marketing graduate · Works remotely</p><div class="tags"><span class="tag">Photography</span><span class="tag">Travelling</span><span class="tag">Collecting</span></div></div></header>
         <div class="body">
@@ -175,7 +175,7 @@
 <!-- ================= IA + WIREFRAMES ================= -->
 <section id="structure" style="padding-top:40px">
   <div class="wrap">
-    <p class="eyebrow rv">Structure</p>
+    <p class="eyebrow rv">App structure</p>
     <h2 class="rv d1">Five places, one bottom bar.</h2>
     <p class="lead rv d2">After the research I mapped the app around the three things people come to do: give, take and connect. Everything else hangs off those.</p>
     <div class="ia rv" role="img" aria-label="Information architecture: Login and interest form lead to Home. Home connects to Groups and feed, Create a post, Nearby, Messages and My profile. Search and the product screen hang off Home.">
@@ -249,6 +249,19 @@
   </div>
 </section>
 
+<!-- ================= ALSO IN THE APP ================= -->
+<section id="also">
+  <div class="wrap">
+    <h2 class="rv">Also in the app</h2>
+    <div class="ob-row">
+      <div class="item rv"><div class="phone"><div class="screen"><img src="img/useless/interests.webp" alt="Choose your interests screen with Outdoors and Photography selected" loading="lazy"></div></div><p><b>Onboarding.</b> Three welcome screens, then people pick their interests.</p></div>
+      <div class="item rv d1"><div class="phone"><div class="screen"><img src="img/useless/badges.webp" alt="Profile badges tab showing swapper levels and achievements" loading="lazy"></div></div><p><b>Points.</b> You earn points by giving and spend them when you take.</p></div>
+      <div class="item rv d2"><div class="phone"><div class="screen"><img src="img/useless/events.webp" alt="Nearby screen: events near you on a map" loading="lazy"></div></div><p><b>Nearby.</b> Items, events and SwapPoints on one map.</p></div>
+      <div class="item rv d3"><div class="phone"><div class="screen"><img src="img/useless/groups.webp" alt="Groups and feed with your groups and posts" loading="lazy"></div></div><p><b>Groups.</b> People share tips about their hobbies, create events and meet who they swap with.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= TESTING ================= -->
 <section id="testing" style="background:#fff">
   <div class="wrap">
@@ -278,23 +291,10 @@
   </div>
 </section>
 
-<!-- ================= ALSO IN THE APP ================= -->
-<section id="also">
-  <div class="wrap">
-    <h2 class="rv">Also in the app</h2>
-    <div class="ob-row">
-      <div class="item rv"><div class="phone"><div class="screen"><img src="img/useless/interests.webp" alt="Choose your interests screen with Outdoors and Photography selected" loading="lazy"></div></div><p><b>Onboarding.</b> Three welcome screens, then people pick their interests.</p></div>
-      <div class="item rv d1"><div class="phone"><div class="screen"><img src="img/useless/badges.webp" alt="Profile badges tab showing swapper levels and achievements" loading="lazy"></div></div><p><b>Points.</b> You earn points by giving and spend them when you take.</p></div>
-      <div class="item rv d2"><div class="phone"><div class="screen"><img src="img/useless/events.webp" alt="Nearby screen: events near you on a map" loading="lazy"></div></div><p><b>Nearby.</b> Items, events and SwapPoints on one map.</p></div>
-      <div class="item rv d3"><div class="phone"><div class="screen"><img src="img/useless/groups.webp" alt="Groups and feed with your groups and posts" loading="lazy"></div></div><p><b>Groups.</b> People share tips about their hobbies, create events and meet who they swap with.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= DESIGN SYSTEM ================= -->
 <section id="system">
   <div class="wrap">
-    <p class="eyebrow rv">UI kit</p>
+    <p class="eyebrow rv">Visual style</p>
     <h2 class="rv d1">A small, friendly system.</h2>
     <p class="lead rv d2">Four colours, one typeface, pill shapes everywhere. Dark ink for text, coral for warmth, mint for the brand, yellow for points and selected states. Filled buttons use a deeper green so white text stays readable.</p>
     <div class="ds">
