@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="case-study.css?v=10">
-<link rel="stylesheet" href="case-coffeehouse.css?v=72">
+<link rel="stylesheet" href="case-coffeehouse.css?v=73">
 <link rel="stylesheet" href="nav.css?v=13">
 <link rel="stylesheet" href="ending.css?v=11">
 <link rel="prefetch" href="index.html">
@@ -236,17 +236,37 @@
         <p>Bold headlines make Coffeehouse recognisable. Inside the app the type stays calm, so people’s own words and pictures stand out.</p>
         <div class="dots" aria-hidden="true"><i style="background:#fb8751"></i><i style="background:#f06769"></i><i style="background:#0092ca"></i><i style="background:#3b3a40"></i><i style="background:#f8eee4"></i></div>
       </div>
-      <div class="p parts rv">
+      <div class="p docs rv">
         <h3>Components for every screen</h3>
-        <div class="parts__s">
-          <div><p class="doc__t">Buttons</p><ul class="rules"><li><i class="k k1" aria-hidden="true">Start Writing</i><div><b>Main</b>The one action a screen is for</div></li><li><i class="k k2" aria-hidden="true">New Series</i><div><b>Partner</b>Sits next to the main one</div></li><li><i class="k k3" aria-hidden="true">Go Back</i><div><b>Other choices</b>Everything else</div></li><li><i class="k k4" aria-hidden="true">Delete</i><div><b>Delete</b>For what can’t be undone</div></li></ul></div>
-          <div><p class="doc__t">Also in the design system</p><ul class="kit__n"><li>Text fields</li><li>Search</li><li>Switches</li><li>Radio buttons</li><li>Tabs</li><li>Chips</li><li>Badges</li><li>Avatars</li><li>Post cards</li><li>Series cards</li><li>Sheets</li><li>Dialogs</li><li>Links</li><li>Messages</li><li>Dividers</li><li>and more</li></ul></div>
+        <p>I documented how each part is used and how it behaves. Buttons are one example: each type has one job, so actions stay clear across the app.</p>
+        <div class="docs__s">
+          <div class="doc one">
+            <p class="doc__t">Buttons</p>
+            <ul class="rules">
+              <li><i class="k k1" aria-hidden="true">Start Writing</i><div><b>Main</b>The primary action on a screen. Only one per screen.</div></li>
+              <li><i class="k k2" aria-hidden="true">New Series</i><div><b>Partner</b>A secondary action next to the main one.</div></li>
+              <li><i class="k k3" aria-hidden="true">Go Back</i><div><b>Other choices</b>Other actions, and finished ones like Following.</div></li>
+              <li><i class="k k4" aria-hidden="true">Delete</i><div><b>Delete</b>For what can’t be undone. Never next to the main action.</div></li>
+            </ul>
+            <div class="more"><b>Also in the guide</b><ul><li>Text fields</li><li>Search</li><li>Switches</li><li>Radio buttons</li><li>Tabs</li><li>Chips</li><li>Badges</li><li>Avatars</li><li>Post cards</li><li>Series cards</li><li>Sheets</li><li>Dialogs</li><li>Links</li><li>Messages</li><li>Dividers</li><li>and more</li></ul></div>
+          </div>
         </div>
+        <p class="note">Redrawn from the design guide of the app.</p>
       </div>
-      <div class="p half ticks rv">
-        <h3>Tickers to collect</h3>
-        <p>Every Coffeehouse has a short name. Collecting them should feel like keeping tickets in a journal.</p>
-        <ul class="journal">
+      <div class="p acc rv">
+        <h3>Accessibility from the start</h3>
+        <p>I made accessibility part of the design system, not a final check. These are three of my requirements, with the WCAG 2.2 criterion each one answers.</p>
+        <ul>
+          <li><div class="acc__v acc__c" aria-hidden="true"><span style="background:#D53949">Trade</span><span style="background:#CA4B2B">Trade</span><span style="background:#4F821C">Trade</span><span style="background:#1C8282">Trade</span><span style="background:#2C75CE">Trade</span><span style="background:#7E57DB">Trade</span><span style="background:#D22D88">Trade</span><span class="n">+17</span></div><b>Text on every host’s button</b><dl><div><dt>My spec</dt><dd>At least 4.5:1, for any host’s colour</dd></div><div><dt>WCAG</dt><dd>1.4.3 Contrast, level AA: 4.5:1</dd></div></dl></li>
+          <li><div class="acc__v acc__t" aria-hidden="true"><span><i>Follow</i></span></div><b>Room to tap</b><dl><div><dt>My spec</dt><dd>44 points, even around smaller buttons</dd></div><div><dt>WCAG</dt><dd>2.5.8 Target size, level AA: 24 by 24 pixels, with exceptions</dd></div></dl></li>
+          <li><div class="acc__v acc__w" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/></svg>Sneak Peek</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1Zm2 0h6V7a3 3 0 0 0-6 0v3Z"/></svg>For Members</span></div><b>Who can read a post</b><dl><div><dt>My spec</dt><dd>An icon and a label, never colour alone</dd></div><div><dt>WCAG</dt><dd>1.4.1 Use of colour, level A</dd></div></dl></li>
+        </ul>
+      </div>
+      <div class="p own rv">
+        <div>
+          <h3>Tickers to collect</h3>
+          <p>Every Coffeehouse has a ticker, a short name like $FILM. I wanted collecting them to feel like keeping tickets in a journal: a reminder of the places you’re part of.</p>
+          <ul class="journal">
             <li><img src="img/coffeehouse/ch-film.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$FILM</b>The Film Club</span></li>
             <li><img src="img/coffeehouse/ch-slow.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$SLOW</b>Slow Makers</span></li>
             <li><img src="img/coffeehouse/ch-read.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$READ</b>The Reading Room</span></li>
@@ -254,11 +274,8 @@
             <li><img src="img/coffeehouse/ch-pour.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$POUR</b>Slow Pour</span></li>
             <li><img src="img/coffeehouse/ch-keys.webp" width="300" height="300" alt="" loading="lazy"><span><b class="tk">$KEYS</b>Late Keys</span></li>
           </ul>
-      </div>
-      <div class="p half rules3 rv d1">
-        <h3>Accessibility from the start</h3>
-        <p>Rules built into every part, based on WCAG 2.2.</p>
-        <ul class="kit__a"><li><div class="acc__v acc__c" aria-hidden="true"><span style="background:#D53949">Trade</span><span style="background:#CA4B2B">Trade</span><span style="background:#4F821C">Trade</span><span style="background:#1C8282">Trade</span><span style="background:#2C75CE">Trade</span><span style="background:#7E57DB">Trade</span><span style="background:#D22D88">Trade</span><span class="n">+17</span></div><b>Easy to read</b><span>Text on every Coffeehouse’s button has at least 4.5:1 contrast.</span></li><li><div class="acc__v acc__t" aria-hidden="true"><span><i>Follow</i></span></div><b>Easy to tap</b><span>The tap area is at least 44 points, even around smaller buttons.</span></li><li><div class="acc__v acc__w" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/></svg>Sneak Peek</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1Zm2 0h6V7a3 3 0 0 0-6 0v3Z"/></svg>For Members</span></div><b>Never colour alone</b><span>An icon and a label say who can read a post.</span></li></ul>
+        </div>
+        <img src="img/coffeehouse/ticket.webp?v=2" width="720" height="983" alt="The ticket people share to invite others to Slow Makers" loading="lazy">
       </div>
     </div>
     <h3 class="flow__h rv">Everything together</h3>
