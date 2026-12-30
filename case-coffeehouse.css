@@ -504,3 +504,5 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 #build .split{margin-top:96px}
 @media (max-width:860px){.chapter .flow__h{margin-top:64px}.stages{grid-template-columns:1fr 1fr;font-size:17px}.stage{margin-top:80px}.stage>h3,.stage .split__say h3{font-size:34px}.stage>.words__h{margin-top:72px}.say{font-size:18px}.told{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:64px}#build .split{margin-top:72px}}
 @media (max-width:370px){.ideas__bar a{padding:0 10px;font-size:14px;gap:6px}.ideas__bar ol{gap:0}}
+.moves .key{display:none}
+@media (max-width:760px){.moves .key{display:flex;justify-content:center;gap:20px;font-weight:600}.key span{display:flex;align-items:center;gap:8px}.key i{width:10px;height:10px;border-radius:50%}}
