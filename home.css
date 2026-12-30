@@ -151,7 +151,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
   .work:nth-of-type(even) .work__text{order:0}
   .phones{width:min(100%,460px);margin-inline:auto}
   .phones img{border-radius:clamp(18px,5.200vw,34px)}
-  .set{width:min(100%,520px);margin-inline:auto}
+  .set,.scene{width:min(100%,520px);margin-inline:auto}
   .set .phone{border-radius:clamp(16px,4.600vw,28px)}
   .about{gap:28px}
   .about img{width:240px;justify-self:start}

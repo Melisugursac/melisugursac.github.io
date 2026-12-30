@@ -1,0 +1,12 @@
+/* Coffeehouse on the landing page: the app's ticket, with the members looking out from behind it.
+   Sizes are in hundredths of the picture's width. */
+.scene{position:relative;display:block;aspect-ratio:1/.9;container-type:inline-size;perspective:1200px;user-select:none;-webkit-user-select:none}
+.ticket,.ticket__card,.guest{display:block}
+.ticket{position:absolute;left:50%;bottom:3%;width:58cqw;margin-left:-29cqw;transform-origin:50% -30%}
+.ticket__card{position:relative;filter:drop-shadow(0 0 1px rgb(59 58 64/.3)) drop-shadow(0 2.4cqw 3cqw rgb(59 58 64/.2))}
+.ticket__card img{width:100%}
+.guest{position:absolute;bottom:100%;margin-bottom:-6cqw}
+.guest img{width:100%;height:auto;filter:drop-shadow(0 1px 1px rgb(40 30 20/.35)) drop-shadow(0 1.4cqw 2cqw rgb(40 30 20/.2))}
+.guest--camila{left:0;width:19cqw;margin-bottom:-9cqw}
+.guest--leila{left:18cqw;width:25cqw;margin-bottom:-3cqw}
+.guest--maeve{right:1cqw;width:14cqw;margin-bottom:-9cqw}
