@@ -158,3 +158,13 @@ body>footer,.leave__page>footer{background:#5d3b37;color:rgba(255,255,255,.7);fo
   .browser__bar{height:36px}
   .btn{white-space:nowrap}
 }
+
+/* beside the index: the moods and the Stories picture start after it, and still reach the right edge */
+:root{--here:#8a4836;--here-dark:var(--lotus)}
+@media (min-width:1200px){
+  .moods{padding-left:max(248px,calc((100% - 1440px)/2 + 248px));background:#f3ece4}
+  .mood img{width:clamp(180px,14vw,300px)}
+  .mood h2{font-size:clamp(52px,4.8vw,88px)}
+  .stories{margin-left:max(304px,calc((100% - 1440px)/2 + 304px))}
+}
+@media (max-width:980px){.moods{scroll-margin-top:36px}}

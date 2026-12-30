@@ -107,3 +107,9 @@ h3{font-weight:400}
   .swatches.five .sw{height:110px;writing-mode:vertical-rl;padding:0 0 14px;align-items:center;justify-content:flex-end}
   .demo .phone{width:min(260px,100%)}
 }
+
+/* beside the index the old app has less room, so its four columns share it */
+@media (min-width:1200px) and (max-width:1439px){
+  .old{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
+  .invite .gallery{gap:20px}.invite .phone.sm{width:clamp(180px,15.5vw,236px)}
+}

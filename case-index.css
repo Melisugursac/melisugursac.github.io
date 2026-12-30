@@ -1,0 +1,51 @@
+/* The index of a case (Indaco, Beautyline, UseLess), the same as on Coffeehouse: beside the page on wide screens,
+   in a bar at the bottom on small ones. The colour bands of these pages stay full width, so the index lies over them. */
+.indexed{position:relative}
+.indexed section[style*="padding-top:40px"]{scroll-margin-top:64px}
+.index{display:none}
+.index ol,.ideas__list ol{margin:0;padding:0;list-style:none}
+.index b,.ideas__list li>b{display:block;font:400 13px/20px var(--font);color:var(--ink-2)}
+.index a,.ideas__list a{color:var(--ink);font-family:var(--font);font-weight:500;text-decoration:none}
+
+@media (min-width:1200px){
+  :root{--beside:max(48px,calc((100% - 1440px)/2 + 48px))}
+  .hero .wrap,.indexed .wrap{max-width:1440px;padding-inline:48px}
+  .indexed .wrap{padding-left:304px}
+  .index{display:block;position:absolute;z-index:2;inset:0 auto 0 var(--beside);width:200px;padding:116px 0 92px;pointer-events:none}
+  .index>ol{position:sticky;top:128px;display:grid;gap:24px;max-height:calc(100vh - 152px);overflow-y:auto;pointer-events:auto}
+  .index b{margin-bottom:4px}
+  .index a{display:block;padding:7px 0;font-size:15px;line-height:20px}
+  .index :is(a,b){transition:color .2s}
+  .index a:hover{color:var(--ink-2)}
+  .index a[aria-current]{color:var(--here,var(--action));font-weight:600}
+  .index a:focus-visible{outline:3px solid currentColor;outline-offset:-1px;border-radius:4px}
+  .index b.dark{color:rgb(255 255 255/.7)}.index a.dark{color:#fff}.index a.dark:hover{color:rgb(255 255 255/.7)}.index a.dark[aria-current]{color:var(--here-dark,var(--sun))}
+  .ideas__bar,.ideas__bar.js{display:none}
+}
+
+/* small laptops: wide rows fit the narrower page beside the index */
+@media (min-width:1200px) and (max-width:1439px){
+  .two{gap:56px}
+  .ia{padding:36px 20px}.ia-inner,.journey-inner{min-width:0}.ia-row{gap:10px}.ia .node{min-width:0;padding:12px}
+  .ob-row{flex-wrap:nowrap;gap:24px}.ob-row .item{flex:1 1 0;min-width:0}.ob-row .phone{width:min(100%,210px)}
+}
+
+/* the bar, measured on Dynamic Island TOC (21st.dev): 280 x 52, 14px text, a 24px ring; opens into the list */
+.ideas__bar{position:sticky;z-index:6;bottom:max(24px,env(safe-area-inset-bottom));width:280px;height:52px;margin:-76px auto 24px}
+.ideas__box{position:absolute;left:50%;bottom:0;width:280px;height:52px;translate:-50% 0;overflow:hidden;border-radius:26px;background:#fff;box-shadow:0 0 0 1px rgb(59 58 64/.12),0 25px 50px -12px rgb(20 24 28/.3);transition:width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1)}
+.ideas__now{position:absolute;inset:0;display:flex;align-items:center;gap:16px;width:100%;padding:0 20px;border:0;border-radius:26px;background:none;color:var(--ink);font:500 14px/20px var(--font);text-align:left;cursor:pointer;transition:opacity .25s}
+.ideas__now i{flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}.ideas__now span{flex:1;white-space:nowrap}
+.ideas__now svg{flex:none;transform:rotate(-90deg)}.ideas__now circle{fill:none;stroke:var(--line);stroke-width:2.5}.ideas__now circle+circle{stroke:currentColor;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0))}
+.ideas__list{position:absolute;left:50%;bottom:0;width:min(320px,calc(100vw - 32px));max-height:calc(100dvh - 124px);overflow-y:auto;translate:-50% 0;padding:12px;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.ideas__list>button{position:absolute;top:10px;right:10px;z-index:1;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.ideas__list path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ideas__list ol{display:grid;gap:2px}
+.ideas__list li>b{padding:10px 12px 4px}
+.ideas__list a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px 0 12px;border-radius:10px;font-size:14px;line-height:20px;transition:background .2s}
+.ideas__list a:hover{background:var(--paper)}
+.ideas__list a[aria-current]{background:var(--mint-soft)}.ideas__list a[aria-current]:after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.ideas__bar :focus-visible{outline:3px solid var(--action);outline-offset:-3px}
+.ideas__bar.open .ideas__box{width:min(320px,calc(100vw - 32px))}.ideas__bar.open .ideas__now{opacity:0}.ideas__bar.open .ideas__list{opacity:1;visibility:visible;transition-delay:.1s,0s}
+.ideas__bar{opacity:0;visibility:hidden;transform:translateY(28px) scale(.92);transition:opacity .25s,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .3s}
+.ideas__bar.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.ideas__bar,.ideas__bar *{transition:none!important}}
