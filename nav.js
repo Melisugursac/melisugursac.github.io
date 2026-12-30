@@ -45,7 +45,7 @@
       const shift = wide ? x + w[i] / 2 - starts[i] - cells[i] / 2 : 0;
       x += w[i];
       pics[i].style.transform = `translate3d(${shift.toFixed(2)}px,0,0) scale(${k.toFixed(4)})`;
-      names[i].style.transform = wide ? `translate3d(${shift.toFixed(2)}px,${(50 * (k - 1) - 4).toFixed(2)}px,0)` : '';
+      names[i].style.transform = wide ? `translate3d(${shift.toFixed(2)}px,${(sizes[i] * (k - 1) - 4).toFixed(2)}px,0)` : '';
       links[i].style.setProperty('--x', `${shift.toFixed(2)}px`);
     });
     if (wide) {

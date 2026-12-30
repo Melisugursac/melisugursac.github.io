@@ -592,7 +592,9 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
   .gallery:is(.three,.four) .item .screen,.split.three .screen,.kit__all .screen{border-radius:calc(var(--phone)*.122)}
   .split.three .phone,.kit__all .phone{margin-inline:auto}
   .split.three .was .before{width:calc(min(280px,var(--phone))*1.16);margin-inline:auto}
-  .gallery.three:has(.item){grid-template-columns:repeat(3,minmax(0,300px))}
+  /* smaller phones stay as close to each other as the big ones were */
+  .gallery.three:has(.item),.split.three{--col:max(250px,var(--phone));grid-template-columns:repeat(3,minmax(0,var(--col)));justify-content:start;column-gap:calc(var(--phone) + 113px - var(--col))}
+  .gallery.four:has(.item){--col:max(225px,var(--phone));grid-template-columns:repeat(4,minmax(0,var(--col)));justify-content:start;column-gap:max(24px,var(--phone) + 48px - var(--col))}
 }
 
 /* the film: no shadow; on a computer it fits on the screen as a whole, under the menu */
