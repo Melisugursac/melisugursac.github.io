@@ -509,12 +509,10 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .heard th:first-child,.heard td:first-child{padding-left:0}
 .sys .own p{text-wrap:pretty}
 
-/* a Token that grows: four steps in order */
-@media (min-width:861px){.coins.chain{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 28px}.chain .bit img{width:100%;max-width:380px}.chain p{max-width:26em}}
-.chain h3{display:flex;gap:10px}.chain h3 b{font-weight:inherit;color:var(--action)}
+/* what you can do with a Token */
 .goals li:nth-child(3) .bit{display:grid;place-items:center;align-content:center}
-.chain li:nth-child(2) .bit{place-items:start center}
-@media (max-width:860px){.chain li:nth-child(2) .bit{height:340px}}
+.token li:first-child .bit{place-items:start center}
+@media (max-width:860px){.token li:first-child .bit{height:340px}}
 @media (max-width:760px){.moves .key{flex-wrap:wrap;gap:8px 16px}}
 .path h3{text-wrap:balance}
 
