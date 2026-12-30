@@ -595,7 +595,7 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
   .gallery.three:has(.item){grid-template-columns:repeat(3,minmax(0,300px))}
 }
 
-/* the film runs from edge to edge */
+/* the film: no shadow; on a computer it fits on the screen as a whole, under the menu */
 #film{position:relative;padding:0}
 .film__do{position:absolute;right:20px;bottom:20px;display:flex;gap:8px}.film__do[hidden]{display:none}
 .film__do button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid #d0d8e0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
@@ -610,3 +610,7 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .ideas__list a,.index a{color:var(--ink);font-weight:500}
 .ideas__list>button{position:absolute;top:10px;right:10px;z-index:1;color:var(--ink)}
 @media (min-width:1200px){.index b{margin-bottom:4px}.index>ol{gap:24px}.index a:hover{color:#6b7680}.index a[aria-current]{color:var(--action);font-weight:600}}
+@media (min-width:761px){
+  #film{width:min(100% - 96px,1100px,(100svh - 200px)*16/9);margin:56px auto 0}
+  .film{border-radius:24px}
+}
