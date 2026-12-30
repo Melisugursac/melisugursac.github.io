@@ -1,5 +1,5 @@
 /* Landing page. SUSE for names and titles, Figtree for the rest, on white. */
-:root{--ink:#1c1b1a;--soft:#66625d;--line:#e4e1dd;--grid:#dedede;--red:oklch(52% .2 22);--tint:oklch(52% .2 22/.17);--head:'SUSE',system-ui,sans-serif;--sans:'Figtree',system-ui,sans-serif;--ease:cubic-bezier(.65,0,.2,1)}
+:root{--ink:#1c1b1a;--soft:#66625d;--line:#e4e1dd;--grid:#dedede;--grid-soft:#e6e6e6;--red:oklch(52% .2 22);--tint:oklch(52% .2 22/.17);--head:'SUSE',system-ui,sans-serif;--sans:'Figtree',system-ui,sans-serif;--ease:cubic-bezier(.65,0,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -82,7 +82,11 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
    The sides swap from one project to the next. The layout follows the project sheets of "Marginalia" by
    Kedhareswer Naidu (MIT), https://21st.dev/@kedhareswer/templates/designer-cv-portfolio-template */
 .work,.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,5vw,80px)}
-.work{grid-template-columns:minmax(0,1fr) var(--shot);column-gap:var(--gap);align-items:center;padding-block:clamp(48px,5vw,76px)}
+/* between two sections the grid of the hero comes back, lighter, and fades into the white of both */
+.work+.work,.about,.contact{position:relative}
+.work+.work::before,.about::before,.contact::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:100vw;height:clamp(240px,24vw,360px);transform:translate(-50%,-50%);pointer-events:none;background:linear-gradient(90deg,var(--grid-soft) 1px,transparent 1px) 50% 50%/64px 64px,linear-gradient(var(--grid-soft) 1px,transparent 1px) 50% 50%/64px 64px;-webkit-mask-image:radial-gradient(ellipse 58% 50% at 50% 50%,#000 25%,transparent 100%);mask-image:radial-gradient(ellipse 58% 50% at 50% 50%,#000 25%,transparent 100%)}
+.contact::before{top:clamp(40px,4.500vw,68px)}
+.work{grid-template-columns:minmax(0,1fr) var(--shot);column-gap:var(--gap);align-items:center;padding-block:clamp(52px,5.6vw,84px)}
 .work:nth-of-type(even){grid-template-columns:var(--shot) minmax(0,1fr)}
 .work:nth-of-type(even) .work__text{order:1}
 .work__text{isolation:isolate}
