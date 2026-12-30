@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="case-study.css?v=10">
-<link rel="stylesheet" href="case-coffeehouse.css?v=74">
+<link rel="stylesheet" href="case-coffeehouse.css?v=75">
 <link rel="stylesheet" href="nav.css?v=13">
 <link rel="stylesheet" href="ending.css?v=11">
 <link rel="prefetch" href="index.html">
@@ -160,7 +160,7 @@
   </div>
 </section>
 
-<nav class="ideas__bar" aria-label="The three ideas"><ol><li><a href="#join" aria-current="true"><b>1</b><span>Flexible membership</span></a></li><li><a href="#people"><b>2</b><span>One currency</span></a></li><li><a href="#fans"><b>3</b><span>A Token that grows</span></a></li></ol></nav>
+<nav class="ideas__bar" aria-label="The three ideas"><div class="ideas__box"><button class="ideas__now" type="button" aria-expanded="false" aria-controls="ideas-list"><i></i><span>Flexible membership</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.75"/><circle cx="12" cy="12" r="10.75" pathLength="1"/></svg></button><div class="ideas__list" id="ideas-list"><p>Three ideas<button type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></p><ol><li><a href="#join" aria-current="true">Flexible membership</a></li><li><a href="#people">One currency</a></li><li><a href="#fans">A Token that grows</a></li></ol></div></div></nav>
 
 </div>
 
@@ -293,6 +293,7 @@
     <p class="chap"><b>Step 4</b>Frontend development</p>
     <h2 class="rv">Turning the designs into a working app.</h2>
     <p class="lead rv d1">I built the frontend in React Native for iOS and Android, in close collaboration with backend development.</p>
+    <p class="rv d1" style="margin-top:28px"><a class="btn sec" href="https://coffeehouse.world" target="_blank" rel="noopener">Visit website <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
     <div class="now rv d1">
       <div><h3>In the stores today</h3><p>The earlier version, live on iOS and Android.</p>
     <div class="stores">
@@ -302,7 +303,6 @@
       </div>
       <div><h3>Next version</h3><p>The one on this page. Designed and built, and planned for February 2027, after beta testing.</p></div>
     </div>
-    <p class="rv d2" style="margin-top:20px"><a class="btn sec" href="https://coffeehouse.world" target="_blank" rel="noopener">Visit website <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
   </div>
 </section>
 </main>
@@ -327,21 +327,30 @@
 <script>
 /* the bar of the three ideas marks the one on screen */
 (() => {
-  /* the ring around each number fills up while you read that idea, and the light behind the current one slides along */
-  const bar = document.querySelector('.ideas__bar'), links = [...bar.querySelectorAll('a')], parts = links.map((a) => document.querySelector(a.hash)), light = document.createElement('i');
-  bar.classList.add('js'); bar.firstElementChild.prepend(light);
+  /* closed: the idea on screen and a ring that fills up over the three; a click opens the list */
+  const bar = document.querySelector('.ideas__bar'), box = bar.firstElementChild, open = bar.querySelector('.ideas__now'), name = open.querySelector('span'), list = bar.querySelector('.ideas__list'), links = [...bar.querySelectorAll('a')], parts = links.map((a) => document.querySelector(a.hash));
+  bar.classList.add('js');
   let now = -1, waiting = false;
-  const place = () => { const li = links[Math.max(now, 0)].parentElement; light.style.cssText = `width:${li.offsetWidth}px;transform:translateX(${li.offsetLeft}px)`; };
+  const show = (yes, focus) => {
+    bar.classList.toggle('open', yes); open.setAttribute('aria-expanded', yes); open.inert = yes; list.inert = !yes;
+    box.style.height = yes ? list.offsetHeight + 'px' : '';
+    if (focus) (yes ? links[Math.max(now, 0)] : open).focus({ preventScroll: true });
+  };
   const read = () => {
     waiting = false;
-    const mid = innerHeight / 2, boxes = parts.map((p) => p.getBoundingClientRect());
-    boxes.forEach((b, n) => links[n].style.setProperty('--p', Math.min(1, Math.max(0, (mid - b.top) / b.height)).toFixed(3)));
-    bar.classList.toggle('on', boxes[0].top < innerHeight * .7 && boxes[2].bottom > innerHeight * .6);
+    const mid = innerHeight / 2, boxes = parts.map((p) => p.getBoundingClientRect()), on = boxes[0].top < innerHeight * .7 && boxes[2].bottom > innerHeight * .6;
+    bar.style.setProperty('--p', Math.min(1, Math.max(0, (mid - boxes[0].top) / (boxes[2].bottom - boxes[0].top))).toFixed(3));
+    bar.classList.toggle('on', on); if (!on && bar.classList.contains('open')) show(false);
     const at = Math.max(0, boxes.findLastIndex((b) => b.top <= mid));
-    if (at !== now) { now = at; links.forEach((a, n) => n === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); place(); }
+    if (at !== now) { now = at; name.textContent = links[at].textContent; links.forEach((a, n) => n === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
   };
   const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(read); } };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { place(); ask(); }); document.fonts?.ready.then(place); read();
+  open.addEventListener('click', () => show(true, true));
+  list.querySelector('button').addEventListener('click', () => show(false, true));
+  links.forEach((a) => a.addEventListener('click', () => show(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('open')) show(false, true); });
+  addEventListener('pointerdown', (e) => { if (bar.classList.contains('open') && !box.contains(e.target)) show(false); });
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); show(false); read();
 })();
 </script>
 <script>
