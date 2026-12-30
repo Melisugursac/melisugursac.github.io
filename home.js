@@ -61,7 +61,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     t += pass; // it grows once, then stays and keeps moving
     if (!hand.state.ready) t = Math.min(t, hand.state.drawn ? TIMES.product - 0.05 : 0); // the drawing waits for the pictures
     clock += pass;
-    hand.look.x += (aim.x - hand.look.x) * Math.min(1, pass * (hold ? 12 : 3));
+    hand.look.x += (aim.x - hand.look.x) * Math.min(1, pass * (hold ? 14 : 3));
     hand.look.y += (aim.y - hand.look.y) * Math.min(1, pass * 3);
     show();
   };
@@ -76,29 +76,57 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     show();
   }));
 
-  // The hand turns towards the pointer
+  // The hand turns towards the cursor, and it can be dragged round sideways with the mouse or a finger
+  // (up and down still scrolls the page). After a drag it stays where it was left, and that difference to
+  // the cursor melts away as the cursor travels on, so it never jumps back.
   let aim = { x: hand.rest, y: 0 };
   let hold = null;
+  let kept = { x: 0, y: 0 };
+  let was = null;
+  const stage = $('.stage');
+  const follow = (e) => {
+    const go = hand.towards(e.clientX, e.clientY);
+    const less = was ? Math.exp(-Math.hypot(e.clientX - was.x, e.clientY - was.y) / 500) : 1;
+    was = { x: e.clientX, y: e.clientY };
+    kept = { x: kept.x * less, y: kept.y * less };
+    aim = { x: go.x + kept.x, y: go.y + kept.y };
+  };
   if (pointer) {
-    addEventListener('pointermove', (e) => { if (seen) aim = hand.towards(e.clientX, e.clientY); }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { aim = { x: hand.rest, y: 0 }; });
-  } else { // with a finger: drag it round sideways; up and down still scrolls the page
-    const stage = $('.stage');
-    stage.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button') || !e.isPrimary) return;
-      hold = { id: e.pointerId, x: e.clientX, from: hand.grab(clock) };
-      aim = { x: hold.from, y: 0 };
-      stage.setPointerCapture(e.pointerId);
+    addEventListener('pointermove', (e) => { if (seen && !hold && e.pointerType !== 'touch') follow(e); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => {
+      if (hold) return;
+      kept = { x: 0, y: 0 };
+      was = null;
+      aim = { x: hand.rest, y: 0 };
     });
-    stage.addEventListener('pointermove', (e) => {
-      if (hold?.id !== e.pointerId) return;
-      aim.x = hand.pull(hold.from, (e.clientX - hold.x) / stage.clientWidth);
-      if (!frame) { hand.look.x = aim.x; show(); }
-    });
-    const drop = () => { hold = null; };
-    stage.addEventListener('pointerup', drop);
-    stage.addEventListener('pointercancel', drop);
   }
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button') || !e.isPrimary || e.button) return;
+    hold = { id: e.pointerId, x: e.clientX, from: hand.grab(clock) };
+    aim = { x: hold.from, y: hand.look.y };
+    stage.setPointerCapture(e.pointerId);
+    stage.classList.add('is-turning');
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (hold?.id !== e.pointerId) return;
+    aim.x = hand.pull(hold.from, (e.clientX - hold.x) / stage.clientWidth);
+    // at either end the grip moves along, so turning back answers at once
+    if (aim.x !== hand.pull(aim.x, 0.001) && aim.x !== hand.pull(aim.x, -0.001)) return paused();
+    hold.from = aim.x;
+    hold.x = e.clientX;
+    paused();
+  });
+  function paused() { if (!frame) { hand.look.x = aim.x; show(); } }
+  const drop = (e) => {
+    if (hold?.id !== e.pointerId) return;
+    hold = null;
+    stage.classList.remove('is-turning');
+    if (!pointer || e.pointerType === 'touch') return;
+    const go = hand.towards(e.clientX, e.clientY);
+    kept = { x: aim.x - go.x, y: aim.y - go.y };
+    was = { x: e.clientX, y: e.clientY };
+  };
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => stage.addEventListener(n, drop));
   new ResizeObserver(() => { hand.resize(); show(); }).observe(canvas);
 
   if (still) {

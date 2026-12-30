@@ -62,6 +62,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 /* The canvas is larger than the stage, so the flowers and the shadow have room */
 .stage__canvas,.stage__still{position:absolute;left:-30%;top:-12%;width:160%;height:124%;max-width:none;z-index:-1;pointer-events:none}
 .stage__still[hidden]{display:none}
+@media (hover:hover){.stage:has(.stage__canvas){cursor:grab}.stage.is-turning{cursor:grabbing}}
 .hero__cap{display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;color:var(--soft)}
 .pause{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
 .pause[hidden]{display:none}
