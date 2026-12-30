@@ -128,7 +128,7 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .intro .lead+.lead{margin-top:18px}
 /* the film */
 #film{padding-bottom:0}
-.film{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:28px;background:#f1f3f5;box-shadow:0 18px 50px -14px rgb(20 24 28/.24),0 0 0 1px rgb(20 24 28/.06)}
+.film{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff;cursor:pointer}
 /* 2025 and today */
 /* one page on the left, the two it became as a smaller pair on the right */
 .versus{display:flex;align-items:flex-start;gap:40px;margin-top:64px}
@@ -199,7 +199,6 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 @media (min-width:1200px){.meta{gap:24px;font-size:14px}.meta dd{white-space:nowrap}}
 @media (max-width:980px){
   .chap{;margin-bottom:20px}
-  .film{border-radius:16px}
   .intro{grid-template-columns:1fr;gap:20px}
   .versus{flex-direction:column;align-items:center;gap:56px;margin-top:40px}
   .versus figure,.versus figure:first-child{width:min(300px,78vw);margin:0}
@@ -595,3 +594,12 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
   .split.three .was .before{width:calc(min(280px,var(--phone))*1.16);margin-inline:auto}
   .gallery.three:has(.item){grid-template-columns:repeat(3,minmax(0,300px))}
 }
+
+/* the film runs from edge to edge */
+#film{position:relative;padding:0}
+.film__do{position:absolute;right:20px;bottom:20px;display:flex;gap:8px}.film__do[hidden]{display:none}
+.film__do button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid #d0d8e0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
+.film__do button:hover{background:#f1f3f5}.film__do :focus-visible{outline:3px solid #0076a4;outline-offset:2px}
+.film__do .b,.film__do .is .a{display:none}.film__do .is .b{display:block}
+@media (max-width:760px){.film__do{position:static;justify-content:flex-end;padding:12px 20px 0}.film__do button{width:44px;height:44px}}
+@media (min-width:1200px){.index{margin-top:92px}}
