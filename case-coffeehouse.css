@@ -616,3 +616,9 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
   #film{width:min(100% - 96px,1100px,(100svh - 200px)*16/9);margin:56px auto 0}
   .film{border-radius:24px}
 }
+
+/* the three ideas sit one step in, under "What makes it different", with the numbers they have on the page */
+.under a:before{content:attr(data-n);flex:none;width:28px;color:#6b7680;font-weight:400}
+.ideas__list .under a{justify-content:flex-start;padding-left:24px}.ideas__list .under a[aria-current]:after{margin-left:auto}
+.index a:has(+.under [aria-current]),.ideas__list a:has(+.under [aria-current]){font-weight:600}
+@media (min-width:1200px){.index .under{padding-left:12px}.index .under a{display:flex;padding:5px 0;font-size:14px}.index .under a[aria-current]:before{color:inherit}}
