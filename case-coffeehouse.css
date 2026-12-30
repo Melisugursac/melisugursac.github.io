@@ -418,7 +418,14 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .why dd{margin:6px 0 0;font-size:21px;line-height:1.45}
 .why.one{grid-template-columns:minmax(0,1fr);gap:22px}
 /* one picture becomes a look: picture, colours, contrast, page */
-@media (max-width:760px){.why{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:24px}.why dd{font-size:18px}}
+.mk{display:grid;justify-items:center;margin-bottom:24px;color:#7e8d9b}
+.mk>img{width:92px;height:92px;object-fit:cover;border:5px solid #fff;border-radius:30%;box-shadow:0 3px 12px rgb(54 89 102/.2)}
+.mk svg{margin:10px 0}
+.mk ul{display:flex;gap:16px;list-style:none;margin:0;padding:0}
+.mk li{display:grid;justify-items:center;gap:6px;font-size:14px;color:#3b3a40}
+.mk i{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 5px rgb(54 89 102/.25)}
+.mk p{margin:16px 0 0;font-size:14px;line-height:1.4;text-align:center;color:#3b3a40}
+@media (max-width:760px){.why{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:24px}.why dd{font-size:18px}.mk>img{width:76px;height:76px}.mk ul{gap:10px}.mk i{width:34px;height:34px}.mk li{font-size:13px}}
 
 /* how I work: documents, difficult moments, accessibility */
 #how,#system,#build{--main:linear-gradient(173deg,#f96541 37%,#ee3d50)}
@@ -508,15 +515,4 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .chain li:nth-child(2) .bit{place-items:start center}
 @media (max-width:860px){.chain li:nth-child(2) .bit{height:340px}}
 @media (max-width:760px){.moves .key{flex-wrap:wrap;gap:8px 16px}}
-
-/* each host's identity: their colours around their page */
-.tone__row{gap:16px}
-.tone figure{padding:24px 20px 28px;border-radius:24px;background:var(--p);color:var(--x)}
-.tone figcaption{margin:0 0 22px;text-align:left}
-.tone figcaption b{display:block;font:400 29px/1.1 Bayon,var(--font);-webkit-text-stroke:.022em currentColor}
-.tone figcaption span{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:16px}
-.tone figcaption i{width:22px;height:22px;margin-right:32px;border-radius:50%;background:var(--c);box-shadow:16px 0 0 var(--x),32px 0 0 #fff}
-@media (max-width:1100px){.tone__row{grid-template-columns:repeat(2,minmax(0,1fr))}.tone .phone{max-width:240px;margin:0 auto}}
-@media (max-width:760px){.tone__row{gap:12px}.tone figure{padding:18px 12px 20px}.tone figcaption b{font-size:24px}.tone figcaption span{font-size:14px}.tone figcaption i{width:16px;height:16px;margin-right:24px;box-shadow:12px 0 0 var(--x),24px 0 0 #fff}}
-@media (max-width:350px){.tone figcaption b{font-size:20px}.tone figcaption i{display:none}}
 .path h3{text-wrap:balance}
