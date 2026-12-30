@@ -9,7 +9,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:4px}
-.wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(20px,4vw,56px)}
+.wrap{width:100%;max-width:1664px;margin-inline:auto;padding-inline:clamp(20px,3.35vw,48px)}
 .skip{position:absolute;left:-999px;z-index:9}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px}
 h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 .btn{display:inline-block;padding:12px 24px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:17px;line-height:1.5;white-space:nowrap}
@@ -80,7 +80,8 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
    The sides swap from one project to the next. The layout follows the project sheets of "Marginalia" by
    Kedhareswer Naidu (MIT), https://21st.dev/@kedhareswer/templates/designer-cv-portfolio-template */
 .work,.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,5vw,80px)}
-.work{align-items:center;padding-block:clamp(48px,5vw,76px)}
+.work{--shot:clamp(46%,60vw - 180px,860px);grid-template-columns:minmax(0,1fr) var(--shot);align-items:center;padding-block:clamp(48px,5vw,76px)}
+.work:nth-of-type(even){grid-template-columns:var(--shot) minmax(0,1fr)}
 .work:nth-of-type(even) .work__text{order:1}
 .work__text{isolation:isolate}
 .work h2{font-size:clamp(57px,6.7vw,102px);line-height:1.02}
@@ -88,7 +89,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 /* a name with a full stop: they stay on one line, and the selection ends before the stop */
 .full{white-space:nowrap}
 .full>.pick.is-on>.sel{width:calc(100% + .07em)}
-.work__text p{max-width:29em;margin-top:22px;text-wrap:pretty}
+.work__text p{font-size:clamp(18px,1.2vw,20px);max-width:29em;margin-top:22px;text-wrap:pretty}
 .work__links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 /* One picture per project: the website on a laptop, the phone in front of it, the logo tucked beside the phone */
 .set{position:relative;display:block;aspect-ratio:1/.78}
@@ -117,6 +118,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
 
 /* the text runs up to the photo, so the two read as one */
 .about{grid-template-columns:minmax(0,1fr) clamp(280px,31vw,420px);gap:clamp(24px,3vw,48px);align-items:center;padding-block:clamp(48px,5vw,76px) 0}
+.about__text p{max-width:42em}
 .about img{width:100%;height:auto;mix-blend-mode:multiply}
 .about__text p{font-size:clamp(18px,1.400vw,20px);margin-top:16px;text-wrap:pretty}
 .about__text h2+p{margin-top:22px}
@@ -142,7 +144,7 @@ h2{font:600 clamp(35px,3.7vw,53px)/1.08 var(--head);letter-spacing:-.03em}
   .stage__canvas{-webkit-mask-image:linear-gradient(transparent 7%,#000 17%);mask-image:linear-gradient(transparent 7%,#000 17%)}
   .hero__lead{order:2;margin-top:0;font-size:18px}
   .cue{order:3;height:160px;margin-top:16px}
-  .work,.about{grid-template-columns:minmax(0,1fr)}
+  .work,.work:nth-of-type(even),.about{grid-template-columns:minmax(0,1fr)}
   .work{padding-block:44px}
   .work__links{gap:10px}
   .work__links .btn{padding-inline:clamp(16px,5.400vw,24px)}

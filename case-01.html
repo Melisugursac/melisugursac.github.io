@@ -17,14 +17,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="case-study.css?v=10">
-<link rel="stylesheet" href="case-coffeehouse.css?v=79">
-<link rel="stylesheet" href="nav.css?v=13">
+<link rel="stylesheet" href="case-coffeehouse.css?v=84">
+<link rel="stylesheet" href="nav.css?v=14">
 <link rel="stylesheet" href="ending.css?v=11">
 <link rel="prefetch" href="index.html">
 <link rel="prefetch" href="home.js?v=24">
 <link rel="prefetch" href="hand.js?v=6" as="script" crossorigin>
 </head>
-<body>
+<body class="case">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="hero">
@@ -56,15 +56,14 @@
 </header>
 
 <main id="main" data-ending="coffeehouse">
-<div class="indexed">
-<nav class="index" aria-label="On this page"><ol><li><b>The app</b><ol><li><a href="#product">Find places you care about</a></li><li><a href="#focus">What makes it different</a></li><li><a href="#join">Flexible membership</a></li><li><a href="#people">One currency</a></li><li><a href="#fans">A Token that grows</a></li></ol></li><li><b>My work</b><ol><li><a href="#how">The problem to solve</a></li><li><a href="#strategy">Product strategy</a></li><li><a href="#ux">UX and interaction design</a></li><li><a href="#system">Brand and design system</a></li><li><a href="#build">Frontend development</a></li></ol></li></ol></nav>
-<div class="indexed__page">
-
 <section id="film" aria-label="The app in 35 seconds">
-  <div class="wrap">
-    <video class="film" src="img/coffeehouse/film.mp4" poster="img/coffeehouse/film-poster.webp" width="1920" height="1080" controls muted playsinline preload="none" aria-label="A 35 second film of the app: find people who love what you love, join their Coffeehouse, get the Token, take part in the Channel and build a collection"></video>
-  </div>
+  <video class="film" src="img/coffeehouse/film.mp4" poster="img/coffeehouse/film-poster.webp" width="1920" height="1080" controls muted playsinline preload="none" aria-label="A 35 second film of the app: find people who love what you love, join their Coffeehouse, get the Token, take part in the Channel and build a collection"></video>
+  <div class="film__do" hidden><button type="button" class="film__play" aria-label="Play the film"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="a" d="M8 5.500v13l11-6.500z"/><path class="b" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button><button type="button" class="film__sound" aria-label="Turn the sound on"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="a" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="b" d="M16 8.500a5 5 0 0 1 0 7M18.500 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 </section>
+
+<div class="indexed">
+<nav class="index" aria-label="On this page"><ol><li><b>The app</b><ol><li><a href="#product">How it works</a></li><li><a href="#focus">What makes it different</a></li></ol></li><li><b>My work</b><ol><li><a href="#how">Problem and strategy</a></li><li><a href="#ux">UX design</a></li><li><a href="#system">Design system</a></li><li><a href="#build">Frontend</a></li></ol></li></ol></nav>
+<div class="indexed__page">
 
 <section class="chapter" id="product">
   <div class="wrap">
@@ -307,7 +306,7 @@
     </div>
   </div>
 </section>
-<nav class="ideas__bar" aria-label="On this page"><div class="ideas__box"><button class="ideas__now" type="button" aria-expanded="false" aria-controls="ideas-list"><i></i><span>On this page</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.75"/><circle cx="12" cy="12" r="10.75" pathLength="1"/></svg></button><div class="ideas__list" id="ideas-list"><p>On this page<button type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></p><ol><li><b>The app</b><ol><li><a href="#product">Find places you care about</a></li><li><a href="#focus">What makes it different</a></li><li><a href="#join">Flexible membership</a></li><li><a href="#people">One currency</a></li><li><a href="#fans">A Token that grows</a></li></ol></li><li><b>My work</b><ol><li><a href="#how">The problem to solve</a></li><li><a href="#strategy">Product strategy</a></li><li><a href="#ux">UX and interaction design</a></li><li><a href="#system">Brand and design system</a></li><li><a href="#build">Frontend development</a></li></ol></li></ol></div></div></nav>
+<nav class="ideas__bar" aria-label="On this page"><div class="ideas__box"><button class="ideas__now" type="button" aria-expanded="false" aria-controls="ideas-list"><i></i><span>On this page</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.75"/><circle cx="12" cy="12" r="10.75" pathLength="1"/></svg></button><div class="ideas__list" id="ideas-list"><button type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><ol><li><b>The app</b><ol><li><a href="#product">How it works</a></li><li><a href="#focus">What makes it different</a></li></ol></li><li><b>My work</b><ol><li><a href="#how">Problem and strategy</a></li><li><a href="#ux">UX design</a></li><li><a href="#system">Design system</a></li><li><a href="#build">Frontend</a></li></ol></li></ol></div></div></nav>
 </div>
 </div>
 </main>
@@ -325,7 +324,7 @@
   </ul>
   </div>
 </nav>
-<script src="nav.js?v=12"></script>
+<script src="nav.js?v=13"></script>
 <script src="ending.js?v=10"></script>
 <script src="case-study.js?v=11"></script>
 <script src="story.js?v=13"></script>
@@ -362,6 +361,18 @@
 /* the film plays while it is on screen, without sound until someone turns it on; it never restarts by itself */
 (() => {
   const film = document.querySelector('.film');
+  /* two small buttons in place of the browser's dark bar */
+  const row = document.querySelector('.film__do'), [go, sound] = row.children;
+  film.controls = false; row.hidden = false;
+  const look = () => {
+    go.classList.toggle('is', !film.paused); go.setAttribute('aria-label', film.paused ? 'Play the film' : 'Pause the film');
+    sound.classList.toggle('is', !film.muted); sound.setAttribute('aria-label', film.muted ? 'Turn the sound on' : 'Turn the sound off');
+  };
+  const flip = () => film.paused ? film.play().catch(() => {}) : film.pause();
+  go.addEventListener('click', flip); film.addEventListener('click', flip);
+  sound.addEventListener('click', () => { film.muted = !film.muted; });
+  for (const e of ['play', 'pause', 'ended', 'volumechange']) film.addEventListener(e, look);
+  look();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let mine = false;
   new IntersectionObserver(([e]) => {
