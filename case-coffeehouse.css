@@ -513,3 +513,4 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 @media (max-width:620px){.terms{grid-template-columns:minmax(0,1fr)}}
 .sys .own.alone{grid-template-columns:minmax(0,1fr)}
 .heard th:first-child,.heard td:first-child{padding-left:0}
+.sys .own p{text-wrap:pretty}
