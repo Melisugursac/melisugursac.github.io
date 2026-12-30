@@ -541,4 +541,4 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .chapter .flow__h,.price h3,.stage>h3:not(.chap),.told h3{font-size:var(--t-sub)}
 .lead{font-size:var(--t-lead)}.sys .p>p:not(.bayon):not(.note):not(.doc__t){font-size:var(--t-body)}
 .topbar .back{font-size:var(--t-small)}.meta dd{font-size:var(--t-small)}.meta dt,.leave__page>footer,body>footer{font-size:var(--t-fine)}
-@media (min-width:1200px){.meta dd{font-size:var(--t-fine)}}
+@media (min-width:1200px){.meta dd{font-size:var(--t-fine)}}@media (max-width:350px){.voice .bayon{font-size:4.25rem}}
