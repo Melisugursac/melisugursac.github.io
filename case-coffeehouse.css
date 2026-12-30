@@ -344,7 +344,7 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
   .tone figcaption{font-size:14px}
 }
 /* how the amount card was designed */
-.ixd{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:72px;align-items:center;margin-top:72px;padding:56px 64px;border-radius:28px;background:#f7e6d6}
+.ixd{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:72px;align-items:center;margin-top:72px;padding:56px 64px;border-radius:28px;background:var(--tint)}
 .ixd>img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 18px 40px -18px rgb(90 50 20/.35)}
 .ixd dl{display:grid;grid-template-columns:1fr 1fr;gap:28px 36px;margin:32px 0 0}
 .ixd dt{font-weight:600;font-size:18px}.ixd dd{margin:6px 0 0;font-size:17px;line-height:1.45}
@@ -389,9 +389,9 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .diff tbody th{font-weight:600}
 .diff tbody td:nth-child(2){color:#626f7a}
 .diff tbody th,.diff tbody td:nth-child(2){border-top:1px solid #d0d8e0}
-.diff thead th:last-child,.diff tbody td:last-child{background:#f7e6d6;color:#3b3a40;font-weight:600}
+.diff thead th:last-child,.diff tbody td:last-child{background:var(--tint);color:#3b3a40;font-weight:600}
 .diff thead th:last-child{padding-top:26px;border-radius:24px 24px 0 0;font-size:var(--t-card);font-weight:400}
-.diff tbody td:last-child{border-top:1px solid #e8cfb8}
+.diff tbody td:last-child{border-top:1px solid #a5d8ee}
 .diff tbody tr:last-child td:last-child{padding-bottom:28px;border-radius:0 0 24px 24px}
 @media (max-width:760px){
   .diff{margin:32px 0 48px;}
@@ -502,7 +502,6 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .terms dd{margin:6px 0 0;font-size:var(--t-body);line-height:1.45}
 @media (max-width:620px){.terms{grid-template-columns:minmax(0,1fr)}}
 .sys .own.alone{grid-template-columns:minmax(0,1fr)}
-.heard th:first-child,.heard td:first-child{padding-left:0}
 .sys .own p{text-wrap:pretty}
 
 /* what you can do with a Token */
@@ -561,4 +560,26 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
   .index a:hover{color:var(--ink)}.index a[aria-current]{color:var(--action);font-weight:600}
   .index a:focus-visible{outline:3px solid #0076a4;outline-offset:2px;border-radius:4px}
   .ideas__bar,.ideas__bar.js{display:none}
+}
+
+/* light blue from the brand blue: stays a colour on pale and on warm screens */
+:root{--tint:#cdebf8}
+/* what we learned and what we changed: one card for each pair */
+.diff.heard{border-spacing:0 14px;margin-top:34px}
+.heard thead th,.heard thead th:last-child{padding:0 32px 4px;border-radius:0;background:none;color:var(--ink)}
+.heard tbody td,.heard tbody td:last-child{padding:28px 32px;border:0;background:var(--tint);color:var(--ink)}
+.heard tbody td:first-child{border-radius:24px 0 0 24px;font-weight:400}
+.heard tbody td:last-child,.heard tbody tr:last-child td:last-child{position:relative;padding:28px 32px 28px 56px;border-radius:0 24px 24px 0;font-weight:600}
+.heard thead th:last-child{padding-left:56px}
+.heard tbody td:last-child:before{content:"";position:absolute;left:4px;top:50%;width:24px;height:24px;translate:0 -50%;background:var(--ink);-webkit-mask:var(--to) center/contain no-repeat;mask:var(--to) center/contain no-repeat}
+.heard{--to:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E")}
+@media (max-width:760px){
+  .diff.heard{margin-top:28px}
+  .heard thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .diff.heard tbody{display:grid;gap:14px}
+  .diff.heard tbody tr{display:block;padding:22px 20px;border-radius:24px;background:var(--tint)}
+  .heard tbody td:first-child,.diff.heard tbody tr td:last-child{display:block;padding:0;border-radius:0;background:none}
+  .diff.heard tbody tr td:last-child{margin-top:20px}
+  .heard tbody td:before,.heard tbody td:last-child:before{content:"What we learned";position:static;display:block;width:auto;height:auto;margin-bottom:6px;translate:none;background:none;-webkit-mask:none;mask:none;font:400 var(--t-label)/1.1 Bayon,var(--font)}
+  .heard tbody td:last-child:before{content:"What we changed"}
 }
