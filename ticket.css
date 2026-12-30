@@ -1,0 +1,8 @@
+/* Coffeehouse on the landing page: a feed that stops on one thing at a time, the app's ticket and its posts.
+   Sizes are in hundredths of the picture's width. */
+.feed{position:relative;display:block;aspect-ratio:1/.9;container-type:inline-size;overflow:clip;user-select:none;-webkit-user-select:none;-webkit-mask:linear-gradient(#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(#0000,#000 12%,#000 88%,#0000)}
+.feed__track{position:absolute;left:20cqw;top:0;width:60cqw;transform:translateY(-48cqw)}
+.feed__track>*{display:block;width:100%;margin-bottom:4cqw}
+.feed .post{border-radius:3cqw;background:#fff;box-shadow:0 0 0 1px rgb(59 58 64/.07),0 1.6cqw 3.4cqw -1.4cqw rgb(59 58 64/.25)}
+.feed .ticket{width:52cqw;margin-left:4cqw;filter:drop-shadow(0 0 1px rgb(59 58 64/.35)) drop-shadow(0 2.4cqw 3cqw rgb(59 58 64/.26))}
+.feed .ticket img{width:100%}
