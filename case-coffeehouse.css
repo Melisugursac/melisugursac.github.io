@@ -493,16 +493,23 @@ h3{font:400 30px/1.05 Bayon,var(--font);-webkit-text-stroke:.022em currentColor;
 .stages li{padding-top:16px;border-top:2px solid #c9d2d9}
 .stages b{display:block;margin-bottom:6px;color:var(--action);font:400 34px/1 Bayon,var(--font)}
 .stage{margin-top:110px}
-.stage>h3,.stage .split__say h3{margin:0;font-size:44px;max-width:22ch;text-wrap:balance}
-.stage>.words__h{margin-top:96px}
+.stage>h3.words__h{margin:96px 0 0}
 .say{max-width:36em;margin:14px 0 0;font-size:20px;line-height:1.5}
 .told{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:center;margin-top:88px}
 .told h3{margin:0}.told p{margin:14px 0 0;font-size:18px;line-height:1.5}
 .told figure{margin:0}.told figure>img{display:block;width:100%;height:auto;border-radius:0 0 16px 16px;box-shadow:0 18px 32px -14px rgb(20 24 28/.3)}
-.stage .split.three{margin-top:0}
+.stage .split.three{margin-top:72px}
 .doc.one{grid-template-columns:minmax(0,1fr)}
 #build .split{margin-top:96px}
-@media (max-width:860px){.chapter .flow__h{margin-top:64px}.stages{grid-template-columns:1fr 1fr;font-size:17px}.stage{margin-top:80px}.stage>h3,.stage .split__say h3{font-size:34px}.stage>.words__h{margin-top:72px}.say{font-size:18px}.told{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:64px}#build .split{margin-top:72px}}
+@media (max-width:860px){.chapter .flow__h{margin-top:64px}.stages{grid-template-columns:1fr 1fr;font-size:17px}.stage{margin-top:80px}.stage>h3.words__h{margin-top:72px}.say{font-size:18px}.told{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:64px}#build .split{margin-top:72px}}
 @media (max-width:370px){.ideas__bar a{padding:0 10px;font-size:14px;gap:6px}.ideas__bar ol{gap:0}}
 .moves .key{display:none}
 @media (max-width:760px){.moves .key{display:flex;justify-content:center;gap:20px;font-weight:600}.key span{display:flex;align-items:center;gap:8px}.key i{width:10px;height:10px;border-radius:50%}}
+
+/* the two words to know before the three ideas */
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;max-width:860px;margin:36px 0 0}
+.terms dt{font:400 30px/1.1 Bayon,var(--font);-webkit-text-stroke:.022em currentColor}
+.terms dd{margin:6px 0 0;font-size:18px;line-height:1.45}
+@media (max-width:620px){.terms{grid-template-columns:minmax(0,1fr)}}
+.sys .own.alone{grid-template-columns:minmax(0,1fr)}
+.heard th:first-child,.heard td:first-child{padding-left:0}
