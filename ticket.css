@@ -1,12 +1,8 @@
-/* Coffeehouse on the landing page: the app's ticket, with the members looking out from behind it.
+/* Coffeehouse on the landing page: a feed that stops on one thing at a time, the app's ticket and its posts.
    Sizes are in hundredths of the picture's width. */
-.scene{position:relative;display:block;aspect-ratio:1/.9;container-type:inline-size;perspective:1200px;user-select:none;-webkit-user-select:none}
-.ticket,.ticket__card,.guest{display:block}
-.ticket{position:absolute;left:50%;bottom:3%;width:58cqw;margin-left:-29cqw;transform-origin:50% -30%}
-.ticket__card{position:relative;filter:drop-shadow(0 0 1px rgb(59 58 64/.3)) drop-shadow(0 2.4cqw 3cqw rgb(59 58 64/.2))}
-.ticket__card img{width:100%}
-.guest{position:absolute;bottom:100%;margin-bottom:-6cqw}
-.guest img{width:100%;height:auto;filter:drop-shadow(0 1px 1px rgb(40 30 20/.35)) drop-shadow(0 1.4cqw 2cqw rgb(40 30 20/.2))}
-.guest--camila{left:0;width:19cqw;margin-bottom:-9cqw}
-.guest--leila{left:18cqw;width:25cqw;margin-bottom:-3cqw}
-.guest--maeve{right:1cqw;width:14cqw;margin-bottom:-9cqw}
+.feed{position:relative;display:block;aspect-ratio:1/.9;container-type:inline-size;overflow:clip;user-select:none;-webkit-user-select:none;-webkit-mask:linear-gradient(#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(#0000,#000 12%,#000 88%,#0000)}
+.feed__track{position:absolute;left:20cqw;top:0;width:60cqw;transform:translateY(-48cqw)}
+.feed__track>*{display:block;width:100%;margin-bottom:4cqw}
+.feed .post{border-radius:3cqw;background:#fff;box-shadow:0 0 0 1px rgb(59 58 64/.07),0 1.6cqw 3.4cqw -1.4cqw rgb(59 58 64/.25)}
+.feed .ticket{width:52cqw;margin-left:4cqw;filter:drop-shadow(0 0 1px rgb(59 58 64/.35)) drop-shadow(0 2.4cqw 3cqw rgb(59 58 64/.26))}
+.feed .ticket img{width:100%}
